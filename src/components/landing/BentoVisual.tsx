@@ -58,21 +58,19 @@ const TrustVisual = () => {
   )
 }
 
+const TRIP_LABELS = ['Recibido', 'Preparando', 'En ruta', 'Entregado']
+
 const TripVisual = () => (
   <span className="bento-visual bento-visual--trip" aria-hidden="true">
-    <span className="bento-trip__rail">
-      <span className="bento-trip__fill" />
-    </span>
-    <span className="bento-trip__box">
-      <Package size={18} strokeWidth={1.8} />
-    </span>
     <span className="bento-trip__nodes">
-      {['Confirmado', 'Preparando', 'En ruta', 'Entregado'].map((label, index) => (
+      <span className="bento-trip__rail"><span className="bento-trip__fill" /></span>
+      {TRIP_LABELS.map((label, index) => (
         <span className={`bento-trip__node bento-trip__node--${index + 1}`} key={label}>
           <i />
           <b>{label}</b>
         </span>
       ))}
+      <span className="bento-trip__box"><Package size={16} strokeWidth={1.8} /></span>
     </span>
   </span>
 )

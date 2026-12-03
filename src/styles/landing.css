@@ -1598,3 +1598,17 @@
   .how-demo__box-mover { width: 44px; height: 36px; }
   .how-demo__box-mover .how-demo__mini-box { width: 40px; height: 40px; left: auto; }
 }
+
+/* Bento «Tu pedido»: 4 col equiespaciadas, línea detrás, caja centrada, etiquetas 1 línea */
+.bento-trip__nodes { padding-top: 22px; gap: 4px; }
+.bento-trip__rail { left: 12.5%; right: 12.5%; top: calc(22px + 20px - 2px); z-index: 0; }
+.bento-trip__node { z-index: 1; }
+.bento-trip__node i { width: 40px; height: 40px; }
+.bento-trip__node b { white-space: nowrap; overflow: visible; max-width: 100%; font-size: clamp(10px, 2.6cqi, 12px); color: var(--text); }
+.bento-trip__box { width: 32px; height: 28px; top: calc(22px + 20px - 15px); left: calc(12.5% - 16px); z-index: 2; }
+@keyframes bento-trip-box {
+  0%, 20% { left: calc(12.5% - 16px); }
+  28%, 45% { left: calc(37.5% - 16px); }
+  53%, 70% { left: calc(62.5% - 16px); }
+  78%, 100% { left: calc(87.5% - 16px); }
+}
