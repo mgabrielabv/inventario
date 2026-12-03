@@ -545,3 +545,4 @@
   }
 }
 }
+.account-back { display: inline-flex; align-items: center; min-height: 44px; margin-bottom: var(--s3); color: var(--primary-text); font-size: 14px; font-weight: 600; }

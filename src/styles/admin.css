@@ -596,3 +596,19 @@
 .admin-user__chevron { transition: transform var(--motion-fast, 180ms) ease; }
 .admin-user__button[aria-expanded='true'] .admin-user__chevron { transform: rotate(180deg); }
 .avatar--lg { width: 44px; height: 44px; font-size: 15px; }
+
+/* PublicLayout */
+.public-layout { min-height: 100svh; display: flex; flex-direction: column; background: var(--bg); }
+.public-header { position: sticky; top: 0; z-index: var(--z-header, 40); border-bottom: 1px solid var(--hairline); background: color-mix(in oklab, var(--surface) 88%, transparent); backdrop-filter: saturate(160%) blur(14px); }
+.public-header__inner { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); width: min(100% - (var(--gutter,16px)*2), 1200px); margin-inline: auto; min-height: 56px; padding-top: var(--safe-top, 0px); }
+.public-brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text); font-weight: 700; font-size: 18px; letter-spacing: -0.02em; min-width: 0; }
+.public-brand__name { overflow-wrap: anywhere; }
+.public-header__actions { display: flex; align-items: center; gap: var(--s2); }
+.public-back { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; border: 1px solid var(--hairline-strong); border-radius: var(--radius-pill); color: var(--text); font-size: 14px; font-weight: 600; }
+.public-theme { min-width: 44px; min-height: 44px; }
+.public-main { flex: 1; width: min(100% - (var(--gutter,16px)*2), 1200px); margin-inline: auto; padding: var(--s5) 0 var(--s7); }
+.public-footer { border-top: 1px solid var(--hairline); padding: var(--s5) 0 calc(var(--s5) + var(--safe-bottom,0px)); }
+.public-footer__inner { display: flex; align-items: center; justify-content: space-between; gap: var(--s4); width: min(100% - (var(--gutter,16px)*2), 1200px); margin-inline: auto; color: var(--text-2); font-size: 13px; flex-wrap: wrap; }
+.public-footer__inner nav { display: flex; gap: var(--s4); }
+.public-footer__inner a { color: var(--text-2); min-height: 44px; display: inline-flex; align-items: center; }
+@media (max-width: 479px) { .public-back__text { display: none; } .public-back { padding: 0; width: 44px; justify-content: center; } }

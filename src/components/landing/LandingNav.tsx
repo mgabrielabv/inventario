@@ -3,6 +3,7 @@ import { Menu, X } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { BRAND, brandInitial } from '../../config/brand'
+import { useCustomer } from '../../app/providers/customer-provider'
 
 const FOCUSABLE = 'a[href],button:not([disabled]),[tabindex]:not([tabindex="-1"])'
 
@@ -25,6 +26,7 @@ const MENU_LINKS = [
  */
 export const LandingNav = () => {
   const reduce = useReducedMotion()
+  const { isAuthenticated, account } = useCustomer()
   const [active, setActive] = useState<string>('escaparate')
   const [scrolled, setScrolled] = useState(false)
   const [progress, setProgress] = useState(0)
@@ -183,14 +185,14 @@ export const LandingNav = () => {
               to="/cuenta/ingresar"
               onClick={markInactive}
             >
-              Ingresar
+              {isAuthenticated && account?.nombre ? account.nombre : 'Ingresar'}
             </Link>
             <Link
               className="btn btn--primary landing-nav__cta"
-              to="/cuenta/registro"
+              to={isAuthenticated ? '/inicio' : '/cuenta/registro'}
               onClick={markInactive}
             >
-              Crear cuenta
+              {isAuthenticated ? 'Ir a la tienda' : 'Crear cuenta'}
             </Link>
             <button
               ref={menuButtonRef}

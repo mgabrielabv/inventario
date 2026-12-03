@@ -1,4 +1,4 @@
-import { Eye, EyeOff, Gift, Heart, MapPin, Package, ShieldCheck } from 'lucide-react'
+import { Eye, EyeOff, Heart, MapPin, Package, ShieldCheck } from 'lucide-react'
 import { useRef, useState, type FormEvent } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useCustomer } from '../../app/providers/customer-provider'
@@ -44,7 +44,7 @@ const benefits = [
   { icon: ShieldCheck, title: 'Tus datos, en tu navegador', detail: 'Nada se envía a ningún servidor.' },
   { icon: Package, title: 'Tus pedidos a la mano', detail: 'Consulta cada compra y su estado.' },
   { icon: MapPin, title: 'Tus direcciones guardadas', detail: 'Prepara tus entregas más rápido.' },
-  { icon: Gift, title: 'Ofertas a tu medida', detail: 'Solo si tú decides recibirlas.' },
+  { icon: Heart, title: 'Tus favoritos guardados', detail: 'Guarda lo que te gusta y vuelve a comprarlo.' },
 ]
 
 export const CustomerSignUpPage = () => {
@@ -139,7 +139,8 @@ export const CustomerSignUpPage = () => {
             </p>
           )}
 
-          <form ref={formRef} className="eshop-account-form" onSubmit={(event) => { void onSubmit(event) }} noValidate>
+                    <Link className="account-back" to="/" aria-label="Volver al inicio">← Volver al inicio</Link>
+<form ref={formRef} className="eshop-account-form" onSubmit={(event) => { void onSubmit(event) }} noValidate>
             <div className="eshop-account-form__grid">
               <Field label="Nombre" required error={errors.nombre}>
                 {(id, describedBy) => (

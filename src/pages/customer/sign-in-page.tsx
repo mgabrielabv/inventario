@@ -100,7 +100,8 @@ export const CustomerSignInPage = () => {
             </p>
           )}
 
-          <form ref={formRef} className="eshop-account-form" onSubmit={(event) => { void onSubmit(event) }} noValidate>
+                    <Link className="account-back" to="/" aria-label="Volver al inicio">← Volver al inicio</Link>
+<form ref={formRef} className="eshop-account-form" onSubmit={(event) => { void onSubmit(event) }} noValidate>
             <Field label="Correo o teléfono" required error={errors.identifier}>
               {(id, describedBy) => (
                 <Input

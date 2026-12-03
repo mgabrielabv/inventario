@@ -1,6 +1,7 @@
 import { createHashRouter, Navigate } from 'react-router-dom'
 import { AdminLayout } from './layouts/admin-layout'
 import { StoreLayout } from './layouts/store-layout'
+import { PublicLayout } from './layouts/public-layout'
 import { CustomerRoute, PermissionRoute, ProtectedRoute } from './protected-route'
 import { LoginPage } from '../pages/auth/login-page'
 import { LandingPage } from '../pages/landing/landing-page'
@@ -49,14 +50,8 @@ export const router = createHashRouter([
       { path: 'tienda/:slug', element: <CustomerRoute><ProductPage /></CustomerRoute> },
       { path: 'carrito', element: <CustomerRoute><CartPage /></CustomerRoute> },
       { path: 'pagar', element: <CustomerRoute><CheckoutPage /></CustomerRoute> },
-      { path: 'pedido/:codigo', element: <OrderPage /> },
-      { path: 'seguimiento', element: <TrackingPage /> },
       { path: 'favoritos', element: <CustomerRoute><FavoritesPage /></CustomerRoute> },
       { path: 'arte', element: <ArtSheetPage /> },
-      { path: 'cuenta/ingresar', element: <CustomerSignInPage /> },
-      { path: 'cuenta/registro', element: <CustomerSignUpPage /> },
-      { path: 'cuenta/registrar', element: <CustomerSignUpPage /> },
-      { path: 'cuenta/recuperar', element: <CustomerRecoverPage /> },
       {
         path: 'cuenta',
         element: <CustomerRoute><AccountPage /></CustomerRoute>,
@@ -77,6 +72,17 @@ export const router = createHashRouter([
         path: 'cuenta/perfil',
         element: <CustomerRoute><ProfilePage /></CustomerRoute>,
       },
+    ],
+  },
+  {
+    element: <PublicLayout />,
+    children: [
+      { path: 'cuenta/ingresar', element: <CustomerSignInPage /> },
+      { path: 'cuenta/registro', element: <CustomerSignUpPage /> },
+      { path: 'cuenta/registrar', element: <CustomerSignUpPage /> },
+      { path: 'cuenta/recuperar', element: <CustomerRecoverPage /> },
+      { path: 'seguimiento', element: <TrackingPage /> },
+      { path: 'pedido/:codigo', element: <OrderPage /> },
     ],
   },
   { path: 'ingresar', element: <LoginPage /> },
