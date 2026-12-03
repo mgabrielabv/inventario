@@ -15,6 +15,8 @@ import { LandingNav } from '../../components/landing/LandingNav'
 import { BentoVisual, type BentoArea } from '../../components/landing/BentoVisual'
 import { ProductImage } from '../../components/store/ProductImage'
 import { Reveal } from '../../motion/components/Reveal'
+import { RollingNumber } from '../../motion/components/RollingNumber'
+import { IsoMiniBox } from '../../components/art/IsoMiniBox'
 import {
   cinematicCopy, cinematicTitle, cinematicVariants,
 } from '../../motion/variants'
@@ -240,6 +242,64 @@ const HowDemoCuenta = ({ reduce }: { reduce: boolean }) => (
   </div>
 )
 
+const FlyProduct = ({ product }: { product: Product }) => {
+  const reduce = useReducedMotion()
+  const ref = useRef<HTMLSpanElement | null>(null)
+  const [delta, setDelta] = useState({ x: 120, y: -30 })
+  useEffect(() => {
+    const measure = () => {
+      const node = ref.current
+      if (!node) return
+      const cart = node.parentElement?.querySelector('.how-demo__cart')
+      const from = node.getBoundingClientRect()
+      const to = cart?.getBoundingClientRect()
+      if (to) {
+        setDelta({
+          x: to.left + to.width / 2 - (from.left + from.width / 2),
+          y: to.top + to.height / 2 - (from.top + from.height / 2),
+        })
+      }
+    }
+    measure()
+    const timer = window.setTimeout(measure, 60)
+    window.addEventListener('resize', measure)
+    return () => { window.clearTimeout(timer); window.removeEventListener('resize', measure) }
+  }, [])
+  return (
+    <motion.span
+      ref={ref}
+      className="how-demo__fly-product"
+      aria-hidden="true"
+      initial={{ x: 0, y: 0, scale: 1, opacity: 1 }}
+      animate={reduce
+        ? { x: 0, y: 0, scale: 1, opacity: 1 }
+        : { x: [0, delta.x * 0.4, delta.x], y: [0, delta.y - 26, delta.y], scale: [1, 0.55, 0.4], opacity: [1, 1, 0.85] }}
+      transition={reduce
+        ? { duration: 0 }
+        : { duration: 0.85, ease: [0.2, 0.8, 0.2, 1], times: [0, 0.55, 1], repeat: Infinity, repeatDelay: 3.75 }}
+    >
+      <ProductImage product={product} />
+    </motion.span>
+  )
+}
+
+const SearchDemoCart = ({ reduce }: { reduce: boolean }) => {
+  const [count, setCount] = useState(reduce ? 1 : 0)
+  useEffect(() => {
+    if (reduce) { setCount(1); return }
+    let cancelled = false
+    let timers: number[] = []
+    const loop = () => {
+      setCount(0)
+      timers.push(window.setTimeout(() => { if (!cancelled) setCount(1) }, 4.6 * 1000 * 0.72))
+      timers.push(window.setTimeout(() => { if (!cancelled) { setCount(0); loop() } }, 4.6 * 1000))
+    }
+    loop()
+    return () => { cancelled = true; timers.forEach((t) => window.clearTimeout(t)) }
+  }, [reduce])
+  return <RollingNumber value={count} className="how-demo__cart-num-live" />
+}
+
 const HowDemoBuscar = ({ reduce }: { reduce: boolean }) => (
   <div className={`how-demo how-demo--search${reduce ? ' is-final' : ''}`} aria-hidden="true">
     <div className="how-demo__search-shell">
@@ -258,14 +318,18 @@ const HowDemoBuscar = ({ reduce }: { reduce: boolean }) => (
               <span className="how-demo__result-price">{formatMoney(product.precio ?? 0)}</span>
             </span>
             {index === 0 && <span className="how-demo__heart"><Heart size={14} /></span>}
-            {index === 1 && <span className="how-demo__fly-tag"><ShoppingBag size={12} /></span>}
           </div>
         ))}
       </div>
       <span className="how-demo__cart">
-        <ShoppingBag size={18} />
-        <span className="how-demo__cart-count"><span className="how-demo__cart-num how-demo__cart-num--zero">0</span><span className="how-demo__cart-num how-demo__cart-num--one">1</span></span>
+        <ShoppingBag size={22} strokeWidth={2} />
+        <span className="how-demo__cart-count"><SearchDemoCart reduce={reduce} /></span>
+        <span className="how-demo__cart-ripple" aria-hidden="true" />
+        <span className="how-demo__cart-toast" aria-hidden="true">
+          Agregado · {formatMoney(SEARCH_PRODUCTS[0]?.precio ?? 549.99)}
+        </span>
       </span>
+      {!reduce && SEARCH_PRODUCTS[0] && <FlyProduct product={SEARCH_PRODUCTS[0]} />}
     </div>
   </div>
 )
@@ -282,17 +346,6 @@ const HowDemoPedido = ({ reduce }: { reduce: boolean }) => (
     <div className="how-demo__track-shell">
       <span className="how-demo__order-chip">Pedido IVO-2026-000123</span>
       <div className="how-demo__track-area">
-        <div className="how-demo__box-runner">
-          <span className="how-demo__box-mover">
-            <svg className="how-demo__mini-box" viewBox="0 0 64 56" fill="none">
-              <path className="how-demo__mini-box-body" d="M8 20l24 12 24-12v20L32 52 8 40V20Z" />
-              <path className="how-demo__mini-box-top" d="M8 20l24-12 24 12-24 12-24-12Z" />
-              <path className="how-demo__mini-box-line" d="M32 32v20M8 20l24 12 24-12" />
-              <path className="how-demo__mini-box-lid how-demo__mini-box-lid--l" d="M8 20L4 12l24-8 4 8" />
-              <path className="how-demo__mini-box-lid how-demo__mini-box-lid--r" d="M56 20l4-8-24-8-4 8" />
-            </svg>
-          </span>
-        </div>
         <div className="how-demo__timeline">
           <span className="how-demo__timeline-base" />
           <span className="how-demo__timeline-fill" />
@@ -302,12 +355,16 @@ const HowDemoPedido = ({ reduce }: { reduce: boolean }) => (
               <span className={`how-demo__node how-demo__node--${index + 1}`} key={step.label}>
                 <span className="how-demo__node-dot">
                   <span className="how-demo__node-fill" />
-                  <Icon size={14} strokeWidth={2.2} />
+                  <Icon size={16} strokeWidth={2.2} />
                 </span>
                 <span className="how-demo__node-label">{step.label}</span>
               </span>
             )
           })}
+          <span className="how-demo__box-mover">
+            <IsoMiniBox size={40} h={0.7} tone="base" />
+            <span className="how-demo__box-check" aria-hidden="true"><Check size={14} strokeWidth={3} /></span>
+          </span>
         </div>
       </div>
     </div>
