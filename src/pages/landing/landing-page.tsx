@@ -1,7 +1,8 @@
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { AnimatePresence, motion, useInView, useReducedMotion } from 'framer-motion'
 import {
-  ArrowRight, BadgeCheck, Boxes, ChevronRight, Compass, Headphones, Heart,
-  MapPin, PackageCheck, ShieldCheck, Sparkles, Tag, type LucideIcon,
+  ArrowRight, Boxes, Check, ChevronRight, Compass, Headphones, Heart,
+  Home, Lock, Mail, MapPin, Package, Search, ShieldCheck, ShoppingBag,
+  Sparkles, Truck, UserRound, type LucideIcon,
 } from 'lucide-react'
 import {
   useCallback, useEffect, useMemo, useRef, useState,
@@ -10,6 +11,8 @@ import {
 import { Link } from 'react-router-dom'
 import { BRAND, brandInitial } from '../../config/brand'
 import { LivingBackground } from '../../components/landing/LivingBackground'
+import { LandingNav } from '../../components/landing/LandingNav'
+import { BentoVisual, type BentoArea } from '../../components/landing/BentoVisual'
 import { ProductImage } from '../../components/store/ProductImage'
 import { Reveal } from '../../motion/components/Reveal'
 import {
@@ -23,40 +26,45 @@ import { DEFAULT_CATEGORIES, type Escenario, type Product } from '../../logic/ty
 import { HeroScene } from './HeroScene'
 
 type Benefit = {
-  icon: LucideIcon
   titulo: string
   texto: string
-  area: 'a' | 'b' | 'c' | 'd' | 'e' | 'f' | 'g'
-  micro: 'viaje' | 'caja' | 'linea' | 'corazon' | 'oferta' | 'escudo' | 'brillo'
+  area: BentoArea
 }
 
 const BENEFICIOS: Benefit[] = [
   {
-    icon: BadgeCheck, titulo: 'Compra con confianza', area: 'a', micro: 'escudo',
+    titulo: 'Compra con confianza',
+    area: 'a',
     texto: 'Precios claros y existencias reales. Lo que ves es lo que hay.',
   },
   {
-    icon: PackageCheck, titulo: 'Tu pedido, siempre a la vista', area: 'b', micro: 'viaje',
+    titulo: 'Tu pedido, siempre a la vista',
+    area: 'b',
     texto: 'Sigue cada avance desde cualquier dispositivo.',
   },
   {
-    icon: Sparkles, titulo: 'Selección que inspira', area: 'c', micro: 'brillo',
+    titulo: 'Selección que inspira',
+    area: 'c',
     texto: 'Novedades cada semana, sin perder lo que ya te gusta.',
   },
   {
-    icon: Boxes, titulo: 'Todo en un solo lugar', area: 'd', micro: 'caja',
+    titulo: 'Todo en un solo lugar',
+    area: 'd',
     texto: 'Seis departamentos reales para casa y día a día.',
   },
   {
-    icon: Tag, titulo: 'Precios que se entienden', area: 'e', micro: 'oferta',
+    titulo: 'Precios que se entienden',
+    area: 'e',
     texto: 'Sin letra pequeña: sabes cuánto pagas desde el principio.',
   },
   {
-    icon: Heart, titulo: 'Guarda lo que te gusta', area: 'f', micro: 'corazon',
+    titulo: 'Guarda lo que te gusta',
+    area: 'f',
     texto: 'Tus favoritos te esperan en tu cuenta.',
   },
   {
-    icon: ShieldCheck, titulo: 'Tus datos bien guardados', area: 'g', micro: 'linea',
+    titulo: 'Tus datos bien guardados',
+    area: 'g',
     texto: 'Direcciones y compras listas para la próxima vez.',
   },
 ]
@@ -92,7 +100,7 @@ const CAPITULOS: Chapter[] = [
     texto: 'Equipos para trabajar, crear y desconectar, elegidos con calma.', id: 'dj-123',
   },
   {
-    categoria: 'Accesorios', titulo: 'El detalle que lo cambia', escenario: 'noche',
+    categoria: 'Accesorios', titulo: 'El detalle que lo cambia', escenario: 'obsidiana',
     texto: 'Audio, relojes y pequeños esenciales que se notan cada día.', id: 'dj-101',
   },
   {
@@ -119,6 +127,11 @@ const chapterProducts = CAPITULOS.map((capitulo) => ({
   ...capitulo,
   product: PRODUCT_BY_ID.get(capitulo.id),
 })).filter((capitulo): capitulo is Chapter & { product: Product } => Boolean(capitulo.product))
+
+const SEARCH_PRODUCTS = ['dj-101', 'dj-123', 'dj-106']
+  .map((id) => PRODUCT_BY_ID.get(id))
+  .filter((product): product is Product => Boolean(product && localImageFor(product.id)))
+  .slice(0, 3)
 
 /**
  * Capítulos del escaparate. El estado del capítulo vive aquí para que el
@@ -197,28 +210,202 @@ const Showcase = ({ reduce }: { reduce: boolean | null }) => {
   )
 }
 
-const demoMarkup: Record<Paso['demo'], ReactNode> = {
-  cuenta: (
-    <div className="landing-demo landing-demo--form">
-      <span className="landing-demo__field" />
-      <span className="landing-demo__field landing-demo__field--short" />
-      <span className="landing-demo__check" aria-hidden="true">✓</span>
+const HowDemoCuenta = ({ reduce }: { reduce: boolean }) => (
+  <div className={`how-demo how-demo--account${reduce ? ' is-final' : ''}`} aria-hidden="true">
+    <div className="how-demo__form-card">
+      <div className="how-demo__form-head">
+        <span className="how-demo__form-dot" /><span className="how-demo__form-dot" /><span className="how-demo__form-dot" />
+      </div>
+      <label className="how-demo__field">
+        <span className="how-demo__field-label"><UserRound size={13} /> Nombre</span>
+        <span className="how-demo__field-input"><span className="how-demo__type how-demo__type--name">María López</span><span className="how-demo__type-cover how-demo__type-cover--name" /><span className="how-demo__caret" /></span>
+      </label>
+      <label className="how-demo__field">
+        <span className="how-demo__field-label"><Mail size={13} /> Correo</span>
+        <span className="how-demo__field-input"><span className="how-demo__type how-demo__type--email">maria@correo.com</span><span className="how-demo__type-cover how-demo__type-cover--email" /><span className="how-demo__caret" /></span>
+      </label>
+      <label className="how-demo__field">
+        <span className="how-demo__field-label"><Lock size={13} /> Contraseña</span>
+        <span className="how-demo__field-input"><span className="how-demo__type how-demo__type--pass">••••••••</span><span className="how-demo__type-cover how-demo__type-cover--pass" /><span className="how-demo__caret" /></span>
+      </label>
+      <span className="how-demo__submit"><span className="how-demo__submit-text">Crear cuenta</span></span>
+      <span className="how-demo__success" aria-hidden="true">
+        <svg className="how-demo__check-svg" viewBox="0 0 52 52">
+          <circle className="how-demo__check-ring" cx="26" cy="26" r="24" />
+          <circle className="how-demo__check-fill" cx="26" cy="26" r="24" />
+          <path className="how-demo__check-mark" d="M15 27l7 7 15-16" />
+        </svg>
+      </span>
     </div>
-  ),
-  buscar: (
-    <div className="landing-demo landing-demo--search">
-      <span className="landing-demo__typing"><i /></span>
-      <span className="landing-demo__chip" />
-      <span className="landing-demo__chip" />
+  </div>
+)
+
+const HowDemoBuscar = ({ reduce }: { reduce: boolean }) => (
+  <div className={`how-demo how-demo--search${reduce ? ' is-final' : ''}`} aria-hidden="true">
+    <div className="how-demo__search-shell">
+      <div className="how-demo__searchbar">
+        <Search size={16} />
+        <span className="how-demo__search-text"><span className="how-demo__type how-demo__type--query">audífonos</span><span className="how-demo__type-cover how-demo__type-cover--query" /><span className="how-demo__caret" /></span>
+      </div>
+      <div className="how-demo__results">
+        {SEARCH_PRODUCTS.map((product, index) => (
+          <div className={`how-demo__result how-demo__result--${index + 1}`} key={product.id}>
+            <span className="how-demo__result-img">
+              <ProductImage product={product} />
+            </span>
+            <span className="how-demo__result-meta">
+              <span className="how-demo__result-name">{product.nombre.slice(0, 28)}</span>
+              <span className="how-demo__result-price">{formatMoney(product.precio ?? 0)}</span>
+            </span>
+            {index === 0 && <span className="how-demo__heart"><Heart size={14} /></span>}
+            {index === 1 && <span className="how-demo__fly-tag"><ShoppingBag size={12} /></span>}
+          </div>
+        ))}
+      </div>
+      <span className="how-demo__cart">
+        <ShoppingBag size={18} />
+        <span className="how-demo__cart-count"><span className="how-demo__cart-num how-demo__cart-num--zero">0</span><span className="how-demo__cart-num how-demo__cart-num--one">1</span></span>
+      </span>
     </div>
-  ),
-  pedido: (
-    <div className="landing-demo landing-demo--order">
-      <span className="landing-demo__bag" />
-      <span className="landing-demo__counter">1</span>
-      <span className="landing-demo__track"><i /></span>
+  </div>
+)
+
+const TRACK_STEPS = [
+  { icon: Check, label: 'Confirmado' },
+  { icon: Package, label: 'Preparando' },
+  { icon: Truck, label: 'Listo' },
+  { icon: Home, label: 'Entregado' },
+]
+
+const HowDemoPedido = ({ reduce }: { reduce: boolean }) => (
+  <div className={`how-demo how-demo--track${reduce ? ' is-final' : ''}`} aria-hidden="true">
+    <div className="how-demo__track-shell">
+      <span className="how-demo__order-chip">Pedido IVO-2026-000123</span>
+      <div className="how-demo__track-area">
+        <div className="how-demo__box-runner">
+          <span className="how-demo__box-mover">
+            <svg className="how-demo__mini-box" viewBox="0 0 64 56" fill="none">
+              <path className="how-demo__mini-box-body" d="M8 20l24 12 24-12v20L32 52 8 40V20Z" />
+              <path className="how-demo__mini-box-top" d="M8 20l24-12 24 12-24 12-24-12Z" />
+              <path className="how-demo__mini-box-line" d="M32 32v20M8 20l24 12 24-12" />
+              <path className="how-demo__mini-box-lid how-demo__mini-box-lid--l" d="M8 20L4 12l24-8 4 8" />
+              <path className="how-demo__mini-box-lid how-demo__mini-box-lid--r" d="M56 20l4-8-24-8-4 8" />
+            </svg>
+          </span>
+        </div>
+        <div className="how-demo__timeline">
+          <span className="how-demo__timeline-base" />
+          <span className="how-demo__timeline-fill" />
+          {TRACK_STEPS.map((step, index) => {
+            const Icon = step.icon
+            return (
+              <span className={`how-demo__node how-demo__node--${index + 1}`} key={step.label}>
+                <span className="how-demo__node-dot">
+                  <span className="how-demo__node-fill" />
+                  <Icon size={14} strokeWidth={2.2} />
+                </span>
+                <span className="how-demo__node-label">{step.label}</span>
+              </span>
+            )
+          })}
+        </div>
+      </div>
     </div>
-  ),
+  </div>
+)
+
+const HOW_DEMOS: Record<Paso['demo'], (reduce: boolean) => ReactNode> = {
+  cuenta: (reduce) => <HowDemoCuenta reduce={reduce} />,
+  buscar: (reduce) => <HowDemoBuscar reduce={reduce} />,
+  pedido: (reduce) => <HowDemoPedido reduce={reduce} />,
+}
+
+const HOW_LABELS: Record<Paso['demo'], string> = {
+  cuenta: 'Demostración: crear una cuenta completando nombre, correo y contraseña',
+  buscar: 'Demostración: buscar audífonos, ver resultados y agregar uno al carrito',
+  pedido: 'Demostración: seguir un pedido desde confirmado hasta entregado',
+}
+
+const HowItWorksSection = ({ reduce }: { reduce: boolean | null }) => {
+  const sectionRef = useRef<HTMLElement | null>(null)
+  const gridRef = useRef<HTMLOListElement | null>(null)
+  const inView = useInView(sectionRef, { amount: 0.2, once: true })
+  const [paused, setPaused] = useState(false)
+
+  useEffect(() => {
+    if (!inView) return
+    const grid = gridRef.current
+    if (!grid) return
+    const update = () => {
+      const hidden = document.hidden
+      const rect = grid.getBoundingClientRect()
+      const offscreen = rect.bottom < 0 || rect.top > window.innerHeight
+      setPaused(hidden || offscreen)
+    }
+    update()
+    const onVis = () => update()
+    const onScroll = () => update()
+    document.addEventListener('visibilitychange', onVis)
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      document.removeEventListener('visibilitychange', onVis)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
+  }, [inView])
+
+  const onCardMove = (event: PointerEvent<HTMLElement>) => {
+    if (event.pointerType !== 'mouse') return
+    const rect = event.currentTarget.getBoundingClientRect()
+    event.currentTarget.style.setProperty('--mx', `${event.clientX - rect.left}px`)
+    event.currentTarget.style.setProperty('--my', `${event.clientY - rect.top}px`)
+  }
+
+  return (
+    <section className="landing-steps" id="como-funciona" aria-labelledby="landing-steps-title" ref={sectionRef}>
+      <div className="landing__wrap">
+        <Reveal className="landing-section__head">
+          <p className="landing-eyebrow">Cómo funciona</p>
+          <h2 className="landing-section__title" id="landing-steps-title">
+            Tres pasos y ya está
+          </h2>
+        </Reveal>
+        <div className={`landing-steps__stage${inView ? ' is-inview' : ''}${paused || reduce ? ' is-paused' : ''}`}>
+          <svg className="landing-steps__connector" viewBox="0 0 1200 24" preserveAspectRatio="none" aria-hidden="true">
+            <line className="landing-steps__connector-base" x1="16.66%" y1="12" x2="83.33%" y2="12" />
+            <line className="landing-steps__connector-fill" x1="16.66%" y1="12" x2="83.33%" y2="12" pathLength="1" />
+            <circle className="landing-steps__connector-dot" cx="16.66%" cy="12" r="4" />
+          </svg>
+          <ol ref={gridRef} className="landing-steps__grid">
+            {PASOS.map((paso, index) => (
+              <li
+                className={`landing-step${inView || reduce ? ' is-inview' : ''}`}
+                key={paso.titulo}
+                style={reduce ? undefined : { transitionDelay: `${index * 80}ms` }}
+                onPointerMove={onCardMove}
+              >
+                <div
+                  className="landing-step__scenario"
+                  role="img"
+                  aria-label={HOW_LABELS[paso.demo]}
+                >
+                  <span className="landing-step__ghost" aria-hidden="true">0{index + 1}</span>
+                  <div className="landing-step__demo">{HOW_DEMOS[paso.demo](Boolean(reduce))}</div>
+                </div>
+                <div className="landing-step__body">
+                  <span className="landing-step__number">0{index + 1} · Paso</span>
+                  <h3>{paso.titulo}</h3>
+                  <p>{paso.texto}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <span className="landing-steps__connector-mobile" aria-hidden="true"><i /></span>
+        </div>
+      </div>
+    </section>
+  )
 }
 
 /**
@@ -229,10 +416,8 @@ const demoMarkup: Record<Paso['demo'], ReactNode> = {
 export const LandingPage = () => {
   const reduce = useReducedMotion()
   const landingRef = useRef<HTMLDivElement | null>(null)
-  const navRef = useRef<HTMLElement | null>(null)
   const bentoRef = useRef<HTMLUListElement | null>(null)
-  const pasosRef = useRef<HTMLDivElement | null>(null)
-  const pasosListaRef = useRef<HTMLOListElement | null>(null)
+  const [bentoPaused, setBentoPaused] = useState(false)
 
   // El tono se aplica al nodo raíz sin provocar un render de la portada.
   const onToneChange = useCallback((next: string) => {
@@ -244,6 +429,29 @@ export const LandingPage = () => {
       behavior: reduce ? 'auto' : 'smooth', block: 'start',
     })
   }
+
+  // El bento se pausa en scroll fuera de pantalla y en pantalla invisible.
+  useEffect(() => {
+    const grid = bentoRef.current
+    if (!grid) return
+    const update = () => {
+      const hidden = document.hidden
+      const rect = grid.getBoundingClientRect()
+      const offscreen = rect.bottom < 0 || rect.top > window.innerHeight
+      setBentoPaused(hidden || offscreen)
+    }
+    update()
+    const onVis = () => update()
+    const onScroll = () => update()
+    document.addEventListener('visibilitychange', onVis)
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      document.removeEventListener('visibilitychange', onVis)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
+  }, [])
 
   const departamentos = useMemo(() => {
     const publicados = realProducts.filter((product) =>
@@ -276,38 +484,6 @@ export const LandingPage = () => {
     return producto && localImageFor(producto.id) ? producto : undefined
   }, [])
 
-  useEffect(() => {
-    const ids = ['escaparate', 'como-funciona', 'departamentos']
-    const observer = new IntersectionObserver((entries) => {
-      const activo = entries.find((entry) => entry.isIntersecting)
-      if (!activo) return
-      for (const button of navRef.current?.querySelectorAll('button') ?? []) {
-        const current = button.dataset.section === activo.target.id
-        button.classList.toggle('is-active', current)
-        if (current) button.setAttribute('aria-current', 'true')
-        else button.removeAttribute('aria-current')
-      }
-    }, { rootMargin: '-28% 0px -62% 0px' })
-    for (const id of ids) {
-      const element = document.getElementById(id)
-      if (element) observer.observe(element)
-    }
-    return () => observer.disconnect()
-  }, [])
-
-  useEffect(() => {
-    const element = pasosRef.current
-    if (!element) return
-    const observer = new IntersectionObserver((entries) => {
-      if (entries.some((entry) => entry.isIntersecting)) {
-        pasosListaRef.current?.classList.add('is-inview')
-        observer.disconnect()
-      }
-    }, { threshold: 0.15 })
-    observer.observe(element)
-    return () => observer.disconnect()
-  }, [])
-
   const onBentoMove = (event: PointerEvent<HTMLUListElement>) => {
     if (event.pointerType !== 'mouse' || !bentoRef.current) return
     const rect = bentoRef.current.getBoundingClientRect()
@@ -315,43 +491,10 @@ export const LandingPage = () => {
     bentoRef.current.style.setProperty('--bento-y', `${event.clientY - rect.top}px`)
   }
 
-  const navIds: Array<{ id: string; label: string }> = [
-    { id: 'escaparate', label: 'Escaparate' },
-    { id: 'como-funciona', label: 'Cómo funciona' },
-    { id: 'departamentos', label: 'Departamentos' },
-  ]
-
   return (
     <div ref={landingRef} className="landing dark" data-tone="accesorios">
       <LivingBackground />
-      <header className="landing-nav">
-        <div className="landing__wrap landing-nav__inner">
-          <Link className="landing-brand" to="/" aria-label={`${BRAND.name}, inicio`}>
-            <span className="landing-brand__mark" aria-hidden="true">{brandInitial()}</span>
-            {BRAND.name}
-          </Link>
-          <nav ref={navRef} className="landing-nav__links" aria-label="Navegación de la portada">
-            {navIds.map(({ id, label }, index) => (
-              <button
-                key={id}
-                type="button"
-                data-section={id}
-                className={index === 0 ? 'is-active' : undefined}
-                aria-current={index === 0 ? 'true' : undefined}
-                onClick={() => irASeccion(id)}
-              >
-                {label}
-              </button>
-            ))}
-          </nav>
-          <div className="landing-nav__actions">
-            <Link className="landing-nav__tracking" to="/seguimiento">Seguir un pedido</Link>
-            <Link className="btn btn--primary landing-cta" to="/cuenta/registro">
-              Crear cuenta
-            </Link>
-          </div>
-        </div>
-      </header>
+      <LandingNav />
 
       <main>
         <motion.section
@@ -411,23 +554,19 @@ export const LandingPage = () => {
           </Reveal>
           <motion.ul
             ref={bentoRef}
-            className="landing-bento__surface"
+            className={`landing-bento__surface${bentoPaused || reduce ? ' is-paused' : ''}`}
             onPointerMove={onBentoMove}
             initial={reduce ? undefined : { opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: reduce ? 0.12 : 0.42, ease: easeOut }}
           >
-            {BENEFICIOS.map(({ icon: Icon, titulo, texto, area, micro }) => (
+            {BENEFICIOS.map(({ titulo, texto, area }) => (
               <li
                 key={titulo}
                 className={`landing-bento__card landing-bento__card--${area}`}
-                data-micro={micro}
               >
-                <span className="landing-bento__icon">
-                  <Icon size={22} strokeWidth={1.6} aria-hidden="true" />
-                </span>
-                <span className="landing-bento__micro" aria-hidden="true"><i /><i /><i /></span>
+                <BentoVisual area={area} />
                 <h3>{titulo}</h3>
                 <p>{texto}</p>
               </li>
@@ -435,31 +574,7 @@ export const LandingPage = () => {
           </motion.ul>
         </section>
 
-        <section className="landing-steps" id="como-funciona" aria-labelledby="landing-steps-title">
-          <div className="landing__wrap" ref={pasosRef}>
-            <Reveal className="landing-section__head">
-              <p className="landing-eyebrow">Cómo funciona</p>
-              <h2 className="landing-section__title" id="landing-steps-title">
-                Tres pasos y ya está
-              </h2>
-            </Reveal>
-            <ol ref={pasosListaRef} className="landing-steps__grid">
-              {PASOS.map((paso, index) => (
-                <li
-                  className={`landing-step${reduce ? ' is-inview' : ''}`}
-                  key={paso.titulo}
-                  style={reduce ? undefined : { transitionDelay: `${index * 80}ms` }}
-                >
-                  <span className="landing-step__ghost" aria-hidden="true">0{index + 1}</span>
-                  <div className="landing-step__demo" aria-hidden="true">{demoMarkup[paso.demo]}</div>
-                  <span className="landing-step__number">0{index + 1} · Paso</span>
-                  <h3>{paso.titulo}</h3>
-                  <p>{paso.texto}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
+        <HowItWorksSection reduce={Boolean(reduce)} />
 
         <section className="landing-departments landing__wrap" id="departamentos" aria-labelledby="landing-departments-title">
           <Reveal className="landing-section__head">

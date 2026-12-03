@@ -41,6 +41,7 @@
 
   /* --- Acción ----------------------------------------------------------- */
   --primary: #890000;
+  --brand-deep: #570000;
   --on-primary: #fff4ed;
   --primary-hover: #a31212;
   --primary-text: #890000;
@@ -127,7 +128,9 @@
   --s8: 64px;
   --s9: 96px;
   --s10: 120px;
-  --section-y: 120px;
+  --section-y: clamp(64px, 10vw, 144px);
+  --gutter: clamp(16px, 4vw, 40px);
+  --content-max: 1200px;
   --store-max: 1080px;
   --detail-max: 1200px;
   --admin-max: 1280px;
