@@ -1,110 +1,173 @@
 import { motion, useReducedMotion } from 'framer-motion'
-import { iso, type Point } from '../art/iso'
-import { boxReveal, spring } from '../../motion/tokens'
+import { spring } from '../../motion/tokens'
 
 interface Props { size?: number; className?: string; float?: boolean }
 
-const fmt = (n: number): string => n.toFixed(2)
+type V = [number, number]
+interface Faces { top: V[]; left: V[]; right: V[]; minX: number; maxX: number; minY: number; maxY: number }
 
-/** Caja isométrica 2:1; tres caras; eje vertical compartido en x=0. */
-const isoBox = (halfW: number, halfD: number, height: number, zBase: number, cell: number) => {
-  const B = iso(halfW, -halfD, zBase, cell)
-  const C = iso(halfW, halfD, zBase, cell)
-  const D = iso(-halfW, halfD, zBase, cell)
-  const A2 = iso(-halfW, -halfD, zBase + height, cell)
-  const B2 = iso(halfW, -halfD, zBase + height, cell)
-  const C2 = iso(halfW, halfD, zBase + height, cell)
-  const D2 = iso(-halfW, halfD, zBase + height, cell)
+/** Proyección isométrica 2:1. A = media anchura de un lado en px por unidad. */
+const iso = (x: number, y: number, z: number, A: number): V => [
+  (x - y) * A,
+  (x + y) * (A / 2) - z,
+]
+
+const f = (n: number): string => n.toFixed(2)
+
+/** Paralelepípedo de huella cuadrada `s`, altura `h`, base `z0`, centrado en eje. */
+const parallelepiped = (s: number, h: number, z0: number, A: number): Faces => {
+  const half = s / 2
+  const gB = iso(half, -half, z0, A)
+  const gC = iso(half, half, z0, A)
+  const gD = iso(-half, half, z0, A)
+  const tA = iso(-half, -half, z0 + h, A)
+  const tB = iso(half, -half, z0 + h, A)
+  const tC = iso(half, half, z0 + h, A)
+  const tD = iso(-half, half, z0 + h, A)
+  const top = [tA, tB, tC, tD]
+  const left = [gD, gC, tC, tD] // plano y = +s/2
+  const right = [gB, gC, tC, tB] // plano x = +s/2
+  const all = [...top, ...left, ...right]
   return {
-    top: [A2, B2, C2, D2],
-    left: [D, C, C2, D2],
-    right: [B, C, C2, B2],
+    top, left, right,
+    minX: Math.min(...all.map((p) => p[0])),
+    maxX: Math.max(...all.map((p) => p[0])),
+    minY: Math.min(...all.map((p) => p[1])),
+    maxY: Math.max(...all.map((p) => p[1])),
   }
 }
 
-const poly = (points: Point[]): string => points.map((p) => `${fmt(p.x)},${fmt(p.y)}`).join(' ')
+const points = (pts: V[]): string => pts.map((p) => `${f(p[0])},${f(p[1])}`).join(' ')
 
-interface BoxDef { halfW: number; halfD: number; height: number; zBase: number; scaleLabel: string }
+const polyPath = (pts: V[]): string => `M${points(pts).replaceAll(',', ' ')}Z`
 
-const CELL = 42
+const A_UNIT = 46 // media anchura en pantalla por unidad
 
+/** Pila 3D isométrica paramétrica, eje compartido, cinta proyectada, etiqueta. */
 export const BoxStack = ({ size = 360, className = '', float = true }: Props) => {
   const reduce = useReducedMotion()
+  const A = A_UNIT
 
-  // Cajas concéntricas, tamaños decrecientes (100/82/64%), apiladas por z.
-  const baseSize = 1
-  const boxes: BoxDef[] = [
-    { halfW: baseSize / 2, halfD: baseSize / 2, height: 0.42, zBase: 0, scaleLabel: '100%' },
-    { halfW: baseSize * 0.82 / 2, halfD: baseSize * 0.82 / 2, height: 0.42, zBase: 0.42, scaleLabel: '82%' },
-    { halfW: baseSize * 0.64 / 2, halfD: baseSize * 0.64 / 2, height: 0.42, zBase: 0.84, scaleLabel: '64%' },
+  // Tres cajas decrecientes (100/80/62 %), alturas proporcionales, apiladas z.
+  const sizes = [1, 0.8, 0.62]
+  const heights = sizes.map((s) => s * 0.42)
+  const boxes: Faces[] = []
+  let z = 0
+  for (let i = 0; i < sizes.length; i += 1) {
+    boxes.push(parallelepiped(sizes[i]!, heights[i]!, z, A))
+    z += heights[i]!
+  }
+
+  const all = boxes.flatMap((b) => [...b.top, ...b.left, ...b.right])
+  const pad = 16
+  const minX = Math.min(...all.map((p) => p[0])) - pad
+  const maxX = Math.max(...all.map((p) => p[0])) + pad
+  const minY = Math.min(...all.map((p) => p[1])) - pad
+  const maxY = Math.max(...all.map((p) => p[1])) + pad
+  // centrado en eje X=0
+  const halfW = Math.max(Math.abs(minX), Math.abs(maxX))
+  const viewBox = `${f(-halfW)} ${f(minY)} ${f(halfW * 2)} ${f(maxY - minY)}`
+
+  const shadowRx = 1.15 * sizes[0]! * A
+  const shadowCy = maxY - pad / 2
+
+  // Cinta en la caja superior, dentro de la proyección.
+  const topBox = boxes[boxes.length - 1]!
+  const sTop = sizes[sizes.length - 1]!
+  const zTop = topBox.top[0]![1] // no usamos; recalculamos
+  void zTop
+  const halfT = sTop / 2
+  const t = sTop * 0.16
+  const z0Top = topBox.left[1]![1] // no usamos
+  void z0Top
+  // z base de la tapa superior
+  const zTapeBase = topBox.left[1]![1] // placeholder no usado
+  void zTapeBase
+  // calcular z de la tapa desde geometría: tC - ... no; usamos z acumulado
+  const zAccTop = z - heights[heights.length - 1]!
+  const zTopFace = zAccTop + heights[heights.length - 1]!
+  const tapeTop = [
+    iso(-t / 2, -halfT, zTopFace, A),
+    iso(t / 2, -halfT, zTopFace, A),
+    iso(t / 2, halfT, zTopFace, A),
+    iso(-t / 2, halfT, zTopFace, A),
   ]
-
-  const faces = boxes.map((b) => ({ def: b, ...isoBox(b.halfW, b.halfD, b.height, b.zBase, CELL) }))
-  const allPoints = faces.flatMap((f) => [...f.top, ...f.left, ...f.right])
-  const xs = allPoints.map((p) => p.x)
-  const ys = allPoints.map((p) => p.y)
-  const pad = 10
-  const maxAbsX = Math.max(1, ...xs.map((x) => Math.abs(x))) + pad
-  const minY = Math.min(...ys) - pad
-  const maxY = Math.max(...ys) + pad
-  const viewBox = `${fmt(-maxAbsX)} ${fmt(minY)} ${fmt(maxAbsX * 2)} ${fmt(maxY - minY)}`
-  const shadowCy = fmt(maxY - pad / 2)
-
-  // Cinta centrada recorriendo la tapa superior + dos caras.
-  const top = faces[faces.length - 1]!
-  const t = top.top
-  const tcx = (t[0]!.x + t[1]!.x + t[2]!.x + t[3]!.x) / 4
-  const tcy = (t[0]!.y + t[1]!.y + t[2]!.y + t[3]!.y) / 4
+  // cinta baja por la cara izquierda (y = +s/2)
+  const tapeLeft = [
+    iso(-t / 2, halfT, zAccTop, A),
+    iso(t / 2, halfT, zAccTop, A),
+    iso(t / 2, halfT, zTopFace, A),
+    iso(-t / 2, halfT, zTopFace, A),
+  ]
+  // etiqueta en la cara derecha (x = +s/2) del top
+  const labL = halfT * 0.5
+  const labZ0 = zAccTop + heights[heights.length - 1]! * 0.34
+  const labZ1 = zAccTop + heights[heights.length - 1]! * 0.72
+  const labelFace = [
+    iso(halfT, -labL, labZ1, A),
+    iso(halfT, labL, labZ1, A),
+    iso(halfT, labL, labZ0, A),
+    iso(halfT, -labL, labZ0, A),
+  ]
 
   return (
     <motion.div
       className={`box-stack ${className}`.trim()}
-      style={{ width: size, height: size * 0.8 }}
-      animate={float && !reduce ? { y: [0, boxReveal.floatY, 0] } : undefined}
-      transition={reduce ? undefined : { duration: boxReveal.floatDuration, repeat: Infinity, ease: 'easeInOut' }}
+      style={{ width: size, maxWidth: '100%', height: 'auto' }}
+      animate={float && !reduce ? { y: [0, -4, 0] } : undefined}
+      transition={reduce ? undefined : { duration: 5, repeat: Infinity, ease: 'easeInOut' }}
     >
-      <svg viewBox={viewBox} width="100%" height="100%" role="img" aria-label="Cajas ensambladas">
-        {/* sombra proyectada sincronizada con el conjunto */}
+      <svg viewBox={viewBox} width="100%" height="100%" role="img" aria-label="Cajas apiladas" style={{ width: '100%', height: 'auto' }}>
+        {/* sombra de contacto centrada en X=0 */}
         <motion.ellipse
           className="box-stack__shadow"
-          cx="0"
-          cy={shadowCy}
-          rx={fmt(maxAbsX * 0.72)}
-          ry="7"
-          fill="var(--box-shadow)"
-          opacity="0.45"
+          cx="0" cy={f(shadowCy)}
+          rx={f(shadowRx)} ry={f(shadowRx / 2)}
+          fill="var(--box-shadow)" opacity="0.35"
           initial={reduce ? false : { opacity: 0 }}
-          animate={{ opacity: 0.45 }}
-          transition={{ ...spring.soft, delay: reduce ? 0 : boxReveal.tapeDelay }}
+          animate={{ opacity: 0.35 }}
+          transition={{ ...spring.soft, delay: reduce ? 0 : 0.3 }}
         />
-        {faces.map((face, index) => (
+        <ellipse cx="0" cy={f(shadowCy + 1)} rx={f(shadowRx * 0.9)} ry={f(shadowRx / 2.4)} fill="var(--box-shadow)" opacity="0.12" />
+
+        {boxes.map((box, index) => (
           <motion.g
-            key={face.def.scaleLabel}
+            key={index}
             className={`box-stack__box box-stack__box--${index}`}
-            initial={reduce ? false : { y: boxReveal.dropY, opacity: 0 }}
+            initial={reduce ? false : { y: 26, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
-            transition={{ ...spring.soft, delay: reduce ? 0 : boxReveal.pieceDelays[index] ?? index * 0.12 }}
-            stroke="var(--box-edge)"
-            strokeWidth="0.8"
-            strokeLinejoin="round"
+            transition={{ ...spring.settle, delay: reduce ? 0 : index * 0.12 }}
+            stroke="var(--box-edge)" strokeWidth="1" strokeLinejoin="round"
           >
-            <polygon className="box-face__left" points={poly(face.left)} fill="var(--box-left)" />
-            <polygon className="box-face__right" points={poly(face.right)} fill="var(--box-right)" />
-            <polygon className="box-face__top" points={poly(face.top)} fill="var(--box-top)" />
+            <path className="box-face box-face__left" d={polyPath(box.left)} fill="var(--box-left)" />
+            <path className="box-face box-face__right" d={polyPath(box.right)} fill="var(--box-right)" />
+            <path className="box-face box-face__top" d={polyPath(box.top)} fill="var(--box-top)" />
           </motion.g>
         ))}
-        {/* Cinta de embalaje centrada */}
+
+        {/* cinta proyectada (top + baja por cara izquierda) */}
         <motion.g
           className="box-stack__tape"
           initial={reduce ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ ...spring.soft, delay: reduce ? 0 : boxReveal.tapeDelay }}
+          transition={{ ...spring.soft, delay: reduce ? 0 : 0.42 }}
           fill="var(--box-tape)"
         >
-          <rect x={fmt(tcx - 3)} y={fmt(minY)} width="6" height={fmt(maxY - minY)} opacity="0.85" />
-          <rect x={fmt(-maxAbsX)} y={fmt(tcy - 3)} width={fmt(maxAbsX * 2)} height="6" opacity="0.85" />
+          <path className="box-tape__top" d={polyPath(tapeTop)} opacity="0.9" stroke="var(--box-edge)" strokeWidth="0.5" strokeLinejoin="round" />
+          <path className="box-tape__left" d={polyPath(tapeLeft)} opacity="0.82" stroke="var(--box-edge)" strokeWidth="0.5" strokeLinejoin="round" />
+        </motion.g>
+
+        {/* etiqueta en la cara derecha */}
+        <motion.g
+          className="box-stack__label"
+          initial={reduce ? false : { opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ ...spring.soft, delay: reduce ? 0 : 0.5 }}
+        >
+          <path d={polyPath(labelFace)} fill="var(--box-label)" stroke="var(--box-edge)" strokeWidth="0.6" strokeLinejoin="round" />
         </motion.g>
       </svg>
+      <span className="sr-only">Pila de tres cajas apiladas con cinta y etiqueta</span>
     </motion.div>
   )
 }
