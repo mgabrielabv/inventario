@@ -6,6 +6,7 @@ import {
   calcTotals, couponDiscount, findCoupon, formatMoney, type Totals,
 } from './pricing'
 import { validateCheckout } from './validation'
+import { TERMS_VERSION } from './terms'
 import type {
   CartLine, Order, OrderDelivery, PaymentMethod, Product, Settings,
 } from '../types'
@@ -27,12 +28,16 @@ export interface CheckoutDraft {
   cupon: string
   ventana: string
   acepta: boolean
+  /** Versión de términos aceptada; se resetea si cambia la versión. */
+  aceptaTerminosVersion?: string
+  /** Momento de aceptación (ISO). */
+  aceptoEn?: string
 }
 
 export const emptyDraft = (): CheckoutDraft => ({
   nombre: '', telefono: '', email: '', documento: '', entrega: 'retiro',
   direccion: '', zona: '', referencia: '', notas: '', metodo: 'efectivo',
-  pagoReferencia: '', vuelto: 0, cupon: '', ventana: '', acepta: false,
+  pagoReferencia: '', vuelto: 0, cupon: '', ventana: '', acepta: false, aceptaTerminosVersion: undefined,
 })
 
 export const STEP_FIELDS: Array<Array<keyof CheckoutDraft>> = [
@@ -146,5 +151,7 @@ export const buildCheckoutOrder = (
   cupon: draft.cupon.trim(),
   nota: draft.notas.trim(),
   ventana: draft.ventana || undefined,
+  aceptoTerminosVersion: draft.acepta ? (draft.aceptaTerminosVersion ?? TERMS_VERSION) : undefined,
+  aceptoEn: draft.acepta ? (draft.aceptoEn ?? now?.toISOString() ?? new Date().toISOString()) : undefined,
   now,
 })

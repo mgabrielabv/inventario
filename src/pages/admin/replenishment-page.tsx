@@ -64,7 +64,7 @@ export const AdminReplenishmentPage = () => {
         productoId: seleccionado.id, tipo: 'Entrada', cantidad: parsed, motivo: 'Compra',
         referencia, usuario: user?.name ?? 'sistema',
         nota: 'Entrada desde reposición',
-      })
+      }, user)
       logActivity(user?.name ?? 'sistema', 'Reposición registrada',
         `${formatNumber(parsed)} unidades en ${seleccionado.nombre}`)
       toast(`Entrada registrada en ${seleccionado.nombre}`)

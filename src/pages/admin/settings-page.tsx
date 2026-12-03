@@ -522,6 +522,7 @@ export const AdminSettingsPage = () => {
                   <Select id={id} value={nuevo.role}
                     onChange={(event) => setNuevo({ ...nuevo, role: event.target.value as UserRole })}>
                     <option value="Operador">Operador</option>
+                    <option value="Catalogador">Catalogador</option>
                     <option value="Administrador">Administrador</option>
                   </Select>
                 )}

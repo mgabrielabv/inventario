@@ -6,6 +6,7 @@ import { EmptyState } from '../../components/ui/EmptyState'
 import { StatusDot } from '../../components/ui/StatusDot'
 import { RollingNumber } from '../../motion/components/RollingNumber'
 import { Reveal } from '../../motion/components/Reveal'
+import { useAuth } from '../../app/providers/auth-provider'
 import { getActivity } from '../../logic/services/audit'
 import { formatRelativeTime, formatShortDate } from '../../logic/services/formatters'
 import { formatMoney } from '../../logic/services/pricing'
@@ -29,6 +30,7 @@ const kpiVariants: Variants = {
 
 export const AdminDashboardPage = () => {
   const reduce = useReducedMotion()
+  const { can, user } = useAuth()
   const products = useInventoryStore((state) => state.products)
   const movements = useInventoryStore((state) => state.movements)
   const orders = useOrdersStore((state) => state.orders)
@@ -88,6 +90,56 @@ export const AdminDashboardPage = () => {
     },
   ]
 
+  const isCatalogador = user?.role === 'Catalogador'
+  const sinFoto = products.filter((p) => !p.archivado && (p.imagenes?.length ?? 0) === 0).length
+  const sinDescripcion = products.filter((p) => !p.archivado && !p.descripcionCorta.trim() && !p.descripcion.trim()).length
+  const borradores = products.filter((p) => !p.archivado && !p.publicado).length
+
+  if (isCatalogador) {
+    return (
+      <div className="admin-page container-admin">
+        <header className="admin-page-head">
+          <div className="col">
+            <p className="t-min t-muted">Contenido de la tienda</p>
+            <h1 className="t-subtitle t-strong">Inicio</h1>
+            <p className="t-caption t-pretty">Revisa fichas, completa fotos y descripciones, y prepara productos para publicar.</p>
+          </div>
+          <div className="admin-actions">
+            <Link to="/admin/inventario" className="btn btn--primary btn--sm">Ir al catálogo</Link>
+          </div>
+        </header>
+
+        <Reveal className="admin-kpi-grid">
+          {[
+            { label: 'Productos sin foto', value: sinFoto, detail: 'Necesitan imagen principal' },
+            { label: 'Sin descripción', value: sinDescripcion, detail: 'Falta texto comercial' },
+            { label: 'Borradores', value: borradores, detail: 'No publicados en tienda' },
+            { label: 'Fichas activas', value: products.filter((p) => !p.archivado).length, detail: 'Catálogo total visible' },
+          ].map((kpi) => (
+            <motion.article className="kpi-card" key={kpi.label} variants={reduce ? motionSafe(kpiVariants) : kpiVariants}>
+              <div className="kpi-card__top"><span className="kpi-label">{kpi.label}</span></div>
+              <div className="kpi-value"><RollingNumber value={kpi.value} ariaLabel={`${kpi.value} ${kpi.label.toLowerCase()}`} /></div>
+              <p className="kpi-detail">{kpi.detail}</p>
+            </motion.article>
+          ))}
+        </Reveal>
+
+        <Reveal className="admin-panel" delay={0.05}>
+          <div className="admin-panel__head">
+            <div>
+              <h2 className="t-ui t-strong">Trabajo de contenido</h2>
+              <p className="t-min t-muted">Tu rol puede editar fichas, fotos y descripciones. No puede modificar precio ni stock.</p>
+            </div>
+          </div>
+          <p className="inline-note">
+            Abre <Link to="/admin/inventario">Inventario</Link> para completar la información de los productos.
+            Los cambios de precio, stock y movimientos los gestiona Administración u Operaciones.
+          </p>
+        </Reveal>
+      </div>
+    )
+  }
+
   return (
     <div className="admin-page container-admin">
       <header className="admin-page-head">
@@ -97,8 +149,8 @@ export const AdminDashboardPage = () => {
           <p className="t-caption t-pretty">Inventario, pedidos y reposición en una sola vista.</p>
         </div>
         <div className="admin-actions">
-          <Link to="/admin/movimientos" className="btn btn--secondary btn--sm">Registrar movimiento</Link>
-          <Link to="/admin/reposicion" className="btn btn--primary btn--sm">Ver reposición</Link>
+          {can('registrar:movimiento') && <Link to="/admin/movimientos" className="btn btn--secondary btn--sm">Registrar movimiento</Link>}
+          {can('registrar:movimiento') && <Link to="/admin/reposicion" className="btn btn--primary btn--sm">Ver reposición</Link>}
         </div>
       </header>
 
@@ -250,6 +302,23 @@ export const AdminDashboardPage = () => {
           )}
         </Reveal>
       </div>
+
+      {can('editar:contenido') && (
+        <Reveal className="admin-panel" delay={0.05}>
+          <div className="admin-panel__head">
+            <div>
+              <h2 className="t-ui t-strong">Calidad de contenido</h2>
+              <p className="t-min t-muted">Fichas que necesitan atención</p>
+            </div>
+            <Link to="/admin/inventario" className="admin-link">Abrir catálogo <ArrowUpRight size={15} strokeWidth={1.5} /></Link>
+          </div>
+          <ul className="admin-list">
+            <li className="admin-list__row"><span className="t-mid">Sin foto</span><span className="t-num t-mid">{sinFoto}</span></li>
+            <li className="admin-list__row"><span className="t-mid">Sin descripción</span><span className="t-num t-mid">{sinDescripcion}</span></li>
+            <li className="admin-list__row"><span className="t-mid">Borradores sin publicar</span><span className="t-num t-mid">{borradores}</span></li>
+          </ul>
+        </Reveal>
+      )}
     </div>
   )
 }

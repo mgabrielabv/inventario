@@ -16,6 +16,7 @@ import { riseIn, riseItem } from '../../motion/variants'
 const credentials = [
   { username: 'admin', password: 'admin123', label: 'admin / admin123' },
   { username: 'operador', password: 'operador123', label: 'operador / operador123' },
+  { username: 'catalogo', password: 'catalogo123', label: 'catalogo / catalogo123' },
 ]
 
 export const LoginPage = () => {

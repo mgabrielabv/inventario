@@ -92,7 +92,7 @@ export const AdminMovementsPage = () => {
       addMovement({
         productoId: selected.id, tipo, cantidad: parsed, motivo,
         referencia, nota, usuario: user?.name ?? 'sistema',
-      })
+      }, user)
       logActivity(user?.name ?? 'sistema', 'Movimiento registrado',
         `${tipo} de ${formatNumber(parsed)} en ${selected.nombre} · ${motivo}`)
       toast(`${tipo} registrada en ${selected.nombre}`)
@@ -107,7 +107,7 @@ export const AdminMovementsPage = () => {
 
   const confirmarAnulacion = (movement: Movement) => {
     try {
-      voidMovement(movement.id, user?.name ?? 'sistema', voidNota.trim() || 'Anulación desde el panel')
+      voidMovement(movement.id, user?.name ?? 'sistema', voidNota.trim() || 'Anulación desde el panel', user)
       logActivity(user?.name ?? 'sistema', 'Movimiento anulado',
         `${movement.tipo} de ${formatNumber(movement.cantidad)} · ${movement.productoNombre}`)
       toast('Movimiento anulado; se creó el contramovimiento')

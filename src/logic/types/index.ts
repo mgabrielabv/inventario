@@ -203,6 +203,9 @@ export interface Order {
     verificado: boolean
   }
   estado: OrderStatus
+  /** Términos aceptados: versión y momento. */
+  aceptoTerminosVersion?: string
+  aceptoEn?: string
   historial: Array<{ estado: OrderStatus; fecha: string; usuario?: string; nota?: string }>
 }
 

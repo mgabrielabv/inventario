@@ -85,6 +85,8 @@ export interface CreateOrderInput {
   cupon?: string
   nota?: string
   ventana?: string
+  aceptoTerminosVersion?: string
+  aceptoEn?: string
   now?: Date
 }
 
@@ -142,6 +144,8 @@ export const createOrder = (input: CreateOrderInput): Order => {
     moneda: input.settings.moneda.codigo || 'USD',
     nota: input.nota?.trim() || undefined,
     ventana: input.ventana,
+    aceptoTerminosVersion: input.aceptoTerminosVersion,
+    aceptoEn: input.aceptoEn,
     pago: {
       metodo: input.pago.metodo,
       referencia: input.pago.referencia,

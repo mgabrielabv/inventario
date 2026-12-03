@@ -181,6 +181,9 @@ export const CustomerSignInPage = () => {
                 Crear una cuenta
               </Link>
             </div>
+            <p className="t-min eshop-account-auth__tracking">
+              ¿Solo quieres consultar un pedido? <Link to="/seguimiento">Seguir pedido sin entrar</Link>
+            </p>
           </form>
 
           <p className="eshop-account-demo t-min">

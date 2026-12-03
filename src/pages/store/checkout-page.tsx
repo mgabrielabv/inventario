@@ -9,6 +9,9 @@ import { useCustomer } from '../../app/providers/customer-provider'
 import { ProductArt } from '../../components/art/ProductArt'
 import { DeliveryMap, DeliveryWindows } from '../../components/store/DeliveryArt'
 import { Button } from '../../components/ui/Button'
+import { Checkbox } from '../../components/ui/Checkbox'
+import { TermsModal } from '../../components/ui/TermsModal'
+import { TERMS_VERSION } from '../../logic/services/terms'
 import { Chip } from '../../components/ui/Chip'
 import { EmptyState } from '../../components/ui/EmptyState'
 import { Field, Input, Select, Textarea } from '../../components/ui/Field'
@@ -59,6 +62,9 @@ export const CheckoutPage = () => {
   const [receiptError, setReceiptError] = useState('')
   const [saveAddress, setSaveAddress] = useState(false)
   const formRef = useRef<HTMLDivElement | null>(null)
+  const aceptaRef = useRef<HTMLInputElement | null>(null)
+  const [aceptaShake, setAceptaShake] = useState(false)
+  const [termsOpen, setTermsOpen] = useState<null | 'terms' | 'privacy'>(null)
   const { account, addAddress } = useCustomer()
 
   const active = useMemo(() => lines.filter((line) => !line.guardado), [lines])
@@ -145,6 +151,13 @@ export const CheckoutPage = () => {
   const progress = Math.min(100, Math.round((draft.reached / STEP_LABELS.length) * 100))
   const step = Math.min(STEP_LABELS.length - 1, Math.max(0, draft.step))
 
+  // Resetear la aceptación si cambia la versión de los términos.
+  useEffect(() => {
+    if (draft.acepta && draft.aceptaTerminosVersion !== TERMS_VERSION) {
+      draft.patch({ acepta: false, aceptaTerminosVersion: undefined, aceptoEn: undefined })
+    }
+  }, [draft.acepta, draft.aceptaTerminosVersion, draft])
+
   const setField = <K extends keyof typeof draft>(key: K, value: (typeof draft)[K]) => {
     draft.patch({ [key]: value } as Parameters<typeof draft.patch>[0])
     setErrors((current) => {
@@ -181,7 +194,16 @@ export const CheckoutPage = () => {
   const submit = async () => {
     const found = validateStep(draft, 3, entrega)
     setErrors(found)
-    if (Object.keys(found).length > 0) { focusFirst(found); return }
+    if (Object.keys(found).length > 0) {
+      if (found.acepta) {
+        setAceptaShake(true)
+        window.setTimeout(() => setAceptaShake(false), 500)
+        aceptaRef.current?.focus()
+        document.getElementById('checkout-accept')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+      }
+      focusFirst(found)
+      return
+    }
     if (blocking.length > 0) {
       setAlert('Cambió la disponibilidad. Revisa los avisos y vuelve al carrito si hace falta.')
       return
@@ -563,13 +585,28 @@ export const CheckoutPage = () => {
           })}
         </ul>
 
-        <label className="checkout-accept">
-          <input type="checkbox" data-field="acepta" checked={draft.acepta}
-            aria-invalid={Boolean(errors.acepta)}
-            onChange={(event) => setField('acepta', event.target.checked)} />
-          <span>Acepto los términos de esta compra.</span>
-        </label>
-        {errors.acepta && <p className="field__hint is-error" role="alert">{errors.acepta}</p>}
+        <div className="checkout-accept" id="checkout-accept">
+          <Checkbox
+            checked={draft.acepta}
+            invalid={Boolean(errors.acepta)}
+            describedBy={errors.acepta ? 'checkout-acepta-error' : undefined}
+            dataField="acepta"
+            inputRef={aceptaRef}
+            className={aceptaShake ? 'is-shaking' : ''}
+            onChange={(checked) => {
+                        setField('acepta', checked)
+                        setField('aceptaTerminosVersion', checked ? TERMS_VERSION : undefined)
+                        setField('aceptoEn', checked ? new Date().toISOString() : undefined)
+                        if (checked) setAceptaShake(false)
+                      }}
+          >
+            Acepto los <button type="button" className="link-button" onClick={(e) => { e.preventDefault(); e.stopPropagation(); setTermsOpen('terms') }}>Términos y condiciones</button>{' '}
+            y la <button type="button" className="link-button" onClick={(e) => { e.preventDefault(); e.stopPropagation(); setTermsOpen('privacy') }}>Política de privacidad</button>.
+          </Checkbox>
+          {errors.acepta && <p className="field__hint is-error" id="checkout-acepta-error" role="alert">{errors.acepta}</p>}
+          <TermsModal open={termsOpen === 'terms'} onClose={() => setTermsOpen(null)} kind="terms" />
+          <TermsModal open={termsOpen === 'privacy'} onClose={() => setTermsOpen(null)} kind="privacy" />
+        </div>
       </div>
     )
   }
@@ -686,7 +723,7 @@ export const CheckoutPage = () => {
                 Continuar <ArrowRight size={17} strokeWidth={1.5} aria-hidden="true" />
               </Button>
             ) : (
-              <Button type="button" disabled={submitting || blocking.length > 0}
+              <Button type="button" disabled={submitting}
                 onClick={() => void submit()}>
                 {submitting ? 'Registrando…' : 'Confirmar pedido'}
               </Button>

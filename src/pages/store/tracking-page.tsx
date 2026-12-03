@@ -66,7 +66,7 @@ export const TrackingPage = () => {
       <header className="tracking-page__head">
         <p className="tracking-page__eyebrow t-min t-clay">Tu pedido</p>
         <h1 className="t-catalog">Seguimiento</h1>
-        <p className="t-subtitle">Ingresa el código del pedido y el teléfono o correo usados al comprar.</p>
+        <p className="t-subtitle">Ingresa el código del pedido y el teléfono o correo usados al comprar. No necesitas cuenta para consultarlo.</p>
       </header>
 
       <div className="tracking-layout">
@@ -109,7 +109,7 @@ export const TrackingPage = () => {
             Consultar
           </Button>
           <p className="tracking-form__note t-min">
-            Solo aparecen pedidos registrados en este navegador.
+            No necesitas iniciar sesión. Solo aparecen pedidos registrados en este navegador.
           </p>
         </form>
 

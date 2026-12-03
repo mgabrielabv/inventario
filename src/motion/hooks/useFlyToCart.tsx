@@ -91,11 +91,12 @@ export const FlyToCartProvider = ({ children }: { children: ReactNode }) => {
                 style={{ left: flight.x, top: flight.y }}
                 initial={{ x: 0, y: 0, scale: 1, opacity: 1, rotate: 0 }}
                 animate={{
-                  x: [0, flight.dx * 0.55, flight.dx],
-                  y: [0, flight.dy * 0.5 - flyCart.arcLift, flight.dy],
-                  scale: [1, 0.8, flyCart.endScale],
-                  opacity: [1, 1, flyCart.endOpacity],
-                  rotate: [0, flight.dx > 0 ? -flyCart.endRotate / 2 : flyCart.endRotate / 2, flyCart.endRotate],
+                  x: [0, flight.dx * 0.52, flight.dx],
+                  y: [0, flight.dy * 0.45 - flyCart.arcLift, flight.dy],
+                  scale: [0.92, 1.02, flyCart.endScale],
+                  opacity: [1, 0.96, flyCart.endOpacity],
+                  rotate: [0, flight.dx > 0 ? -10 : 10, flight.dx > 0 ? 6 : -6],
+                  filter: ['blur(0px)', 'blur(0px)', 'blur(0.5px)'],
                 }}
                 transition={{
                   duration: flyCart.duration,

@@ -18,18 +18,19 @@ describe('panel de personal · fase 7', () => {
   const store = source('src/logic/store/inventory.ts')
 
   it('acepta solo escenarios conocidos y con etiqueta', () => {
-    expect(ESCENARIOS).toEqual(['natural', 'estudio', 'arena', 'noche'])
+    expect(ESCENARIOS).toEqual(['natural', 'estudio', 'arena', 'arcilla', 'obsidiana', 'burdeos', 'aurora'])
     for (const escenario of ESCENARIOS) {
       expect(normalizeEscenario(escenario)).toBe(escenario)
       expect(ESCENARIO_LABELS[escenario].length).toBeGreaterThan(0)
     }
+    expect(normalizeEscenario('noche')).toBe('obsidiana')
     for (const valor of ['', 'desconocido', 7, null, undefined]) {
       expect(normalizeEscenario(valor)).toBeUndefined()
     }
   })
 
-  it('migra las fichas antiguas a la versión 10 sin inventar escenario', () => {
-    expect(store).toContain('version: 10')
+  it('migra las fichas antiguas a la versión 11 sin inventar escenario', () => {
+    expect(store).toContain('version: 11')
     expect(store).toContain('normalizeEscenario(raw.escenario)')
     expect(store).toContain('normalizeEscenario(product.escenario)')
     expect(store).toContain('escenario: draft.escenario')
@@ -43,7 +44,7 @@ describe('panel de personal · fase 7', () => {
     expect(stage).toContain('data-escenario={escenario}')
     expect(pdp).toMatch(/<ProductStage escenario=\{product\.escenario\}/)
     expect(pdp).toContain('categoria={product.categoria}')
-    for (const selector of ['estudio', 'arena', 'noche']) {
+    for (const selector of ['estudio', 'arena', 'arcilla', 'obsidiana', 'burdeos', 'aurora']) {
       expect(storeCss).toContain(`[data-escenario='${selector}']`)
       expect(adminCss).toContain(`[data-escenario='${selector}']`)
     }
@@ -80,7 +81,7 @@ describe('panel de personal · fase 7', () => {
     expect(page).toContain('MOTIVOS_BY_TYPE[movTipo]')
     expect(page).toContain('validateMovementQuantity(movTipo, cantidad, disponible)')
     expect(page).toContain('applyMovement(movTarget, input)')
-    expect(page).toContain('addMovement({ ...input, usuario: who })')
+    expect(page).toContain('addMovement({ ...input, usuario: who }, user)')
     expect(page).toContain("denyReason('registrar:movimiento')")
     expect(page).toContain('Stock inicial')
   })

@@ -66,6 +66,6 @@ export const validateCheckout = (data: {
     if (!data.direccion?.trim()) errors.direccion = 'La dirección es obligatoria'
     if (!data.zona?.trim()) errors.zona = 'Selecciona una zona'
   }
-  if (!data.acepta) errors.acepta = 'Debes aceptar los términos'
+  if (!data.acepta) errors.acepta = 'Debes aceptar los términos para confirmar tu pedido'
   return errors
 }

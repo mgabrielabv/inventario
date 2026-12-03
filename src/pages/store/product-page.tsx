@@ -3,7 +3,7 @@ import { Check, Heart, ShieldCheck, ShoppingBag, UserRound } from 'lucide-react'
 import { useEffect, useMemo, useState, type MouseEvent } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { useCustomer } from '../../app/providers/customer-provider'
-import { ArtZoom } from '../../components/art/ArtZoom'
+import { ProductViewer } from '../../components/store/ProductViewer'
 import { ProductArt, type ArtView } from '../../components/art/ProductArt'
 import { ProductCard } from '../../components/store/ProductCard'
 import { ProductStage } from '../../components/store/ProductStage'
@@ -141,7 +141,7 @@ export const ProductPage = () => {
                 onPointerMove={tilt.onPointerMove}
                 onPointerLeave={tilt.onPointerLeave}
               >
-                <ArtZoom
+                <ProductViewer
                   product={product}
                   view={view}
                   layoutId={`product-art-${product.id}`}
@@ -165,7 +165,7 @@ export const ProductPage = () => {
             ))}
           </div>
           <p className="pdp-gallery__note t-min">
-            Imagen del producto · pasa el cursor para ampliar
+            Imagen del producto · clic para ampliar
           </p>
         </div>
 

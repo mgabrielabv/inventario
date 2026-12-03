@@ -3,6 +3,8 @@ import { useRef, useState, type FormEvent } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useCustomer } from '../../app/providers/customer-provider'
 import { Button } from '../../components/ui/Button'
+import { Checkbox } from '../../components/ui/Checkbox'
+import { TermsModal } from '../../components/ui/TermsModal'
 import { Field, Input } from '../../components/ui/Field'
 import { useToast } from '../../components/ui/Toast'
 import { normalizePhoneVE, passwordStrength, type RegisterCustomerInput } from '../../logic/services/customer-auth'
@@ -67,6 +69,7 @@ export const CustomerSignUpPage = () => {
   })
   const [errors, setErrors] = useState<Errors>({})
   const [alert, setAlert] = useState('')
+  const [termsOpen, setTermsOpen] = useState<null | 'terms' | 'privacy'>(null)
   const [showPassword, setShowPassword] = useState(false)
   const [submitting, setSubmitting] = useState(false)
   const formRef = useRef<HTMLFormElement | null>(null)
@@ -201,17 +204,20 @@ export const CustomerSignUpPage = () => {
             </Field>
 
             <div className="eshop-account-terms">
-              <label className="eshop-account-check">
-                <input type="checkbox" checked={form.terms} aria-invalid={Boolean(errors.terms)}
-                  onChange={(event) => set('terms', event.target.checked)} />
-                <span>Acepto los términos de uso de esta demostración.</span>
-              </label>
+              <Checkbox
+                checked={form.terms}
+                invalid={Boolean(errors.terms)}
+                onChange={(checked) => set('terms', checked)}
+              >
+                Acepto los <button type="button" className="link-button" onClick={(e) => { e.preventDefault(); e.stopPropagation(); setTermsOpen('terms') }}>Términos y condiciones</button>{' '}
+                y la <button type="button" className="link-button" onClick={(e) => { e.preventDefault(); e.stopPropagation(); setTermsOpen('privacy') }}>Política de privacidad</button>.
+              </Checkbox>
               {errors.terms && <p className="field__hint is-error" role="alert">{errors.terms}</p>}
-              <label className="eshop-account-check">
-                <input type="checkbox" checked={form.offers}
-                  onChange={(event) => set('offers', event.target.checked)} />
-                <span>Quiero recibir ofertas (opcional).</span>
-              </label>
+              <Checkbox checked={form.offers} onChange={(checked) => set('offers', checked)}>
+                Quiero recibir ofertas (opcional).
+              </Checkbox>
+              <TermsModal open={termsOpen === 'terms'} onClose={() => setTermsOpen(null)} kind="terms" />
+              <TermsModal open={termsOpen === 'privacy'} onClose={() => setTermsOpen(null)} kind="privacy" />
             </div>
 
             {alert && <div className="eshop-account-alert" role="alert" aria-live="assertive">{alert}</div>}
@@ -222,6 +228,9 @@ export const CustomerSignUpPage = () => {
 
             <p className="eshop-account-auth__switch t-caption">
               ¿Ya tienes cuenta? <Link to="/cuenta/ingresar" state={{ from: state.from, prefill: prefill ?? undefined }}>Entra aquí</Link>
+            </p>
+            <p className="t-min eshop-account-auth__tracking">
+              ¿Solo quieres consultar un pedido? <Link to="/seguimiento">Seguir pedido sin entrar</Link>
             </p>
           </form>
 

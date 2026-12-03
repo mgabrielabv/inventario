@@ -38,6 +38,7 @@ export const useCheckoutDraftStore = create<CheckoutDraftStore>()(
         metodo: state.metodo, pagoReferencia: state.pagoReferencia,
         vuelto: state.vuelto, comprobante: state.comprobante,
         cupon: state.cupon, ventana: state.ventana, acepta: state.acepta,
+        aceptaTerminosVersion: state.aceptaTerminosVersion, aceptoEn: state.aceptoEn,
         step: state.step, reached: state.reached,
       }) as CheckoutDraftStore,
     },

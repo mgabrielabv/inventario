@@ -14,7 +14,7 @@ import { useToast } from '../../components/ui/Toast'
 import { useAuth } from '../../app/providers/auth-provider'
 import { logActivity } from '../../logic/services/audit'
 import { errorMessage } from '../../logic/errors'
-import { formatNumber, normalizeText } from '../../logic/services/formatters'
+import { formatNumber, formatShortDate, normalizeText } from '../../logic/services/formatters'
 import { deleteImage, isRemoteImage, saveImage } from '../../logic/services/images'
 import { denyReason } from '../../logic/services/permissions'
 import { formatMoney } from '../../logic/services/pricing'
@@ -54,6 +54,7 @@ const nullableValue = (value: string): number | null => {
 export const AdminInventoryPage = () => {
   const { can, user } = useAuth()
   const { toast } = useToast()
+  const contentMode = user?.role === 'Catalogador'
   const [params, setParams] = useSearchParams()
   const q = params.get('q') ?? ''
   const [categoria, setCategoria] = useState('Todas')
@@ -66,6 +67,9 @@ export const AdminInventoryPage = () => {
   const [confirmTarget, setConfirmTarget] = useState<{ id: string; kind: 'archive' | 'delete' } | null>(null)
   const [soloSinFoto, setSoloSinFoto] = useState(false)
   const [soloBajoMinimo, setSoloBajoMinimo] = useState(false)
+  const [soloSinDescripcion, setSoloSinDescripcion] = useState(false)
+  const [soloBorrador, setSoloBorrador] = useState(false)
+  const [soloSinPrecio, setSoloSinPrecio] = useState(false)
   const [fotoActual, setFotoActual] = useState(0)
   const [fotosEliminadas, setFotosEliminadas] = useState<string[]>([])
   const [fotosNuevas, setFotosNuevas] = useState<string[]>([])
@@ -105,6 +109,9 @@ export const AdminInventoryPage = () => {
         return getProductStatus(product, orders).status === estado
       })
       .filter((product) => !soloSinFoto || (product.imagenes?.length ?? 0) === 0)
+      .filter((product) => !soloSinDescripcion || (!product.descripcionCorta.trim() && !product.descripcion.trim()))
+      .filter((product) => !soloBorrador || !product.publicado)
+      .filter((product) => !soloSinPrecio || product.precio === null)
       .filter((product) => !soloBajoMinimo
         || (product.stockMinimo > 0 && getAvailable(product, orders) < product.stockMinimo))
       .filter((product) => {
@@ -113,7 +120,7 @@ export const AdminInventoryPage = () => {
           .includes(needle)
       })
       .sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'))
-  }, [products, orders, q, categoria, estado, incluirArchivados, soloSinFoto, soloBajoMinimo])
+  }, [products, orders, q, categoria, estado, incluirArchivados, soloSinFoto, soloBajoMinimo, soloSinDescripcion, soloBorrador, soloSinPrecio])
 
   const changeQuery = (value: string) => {
     const next = new URLSearchParams(params)
@@ -126,9 +133,11 @@ export const AdminInventoryPage = () => {
     setEditingId(null)
     setDraft({
       codigo: '', nombre: '', categoria: settings.catalogo.categorias[0] ?? 'Otras',
+      subcategoria: '', marca: '',
       unidad: 'unidad', stockInicial: 0, stockMinimo: 0, stockObjetivo: 0,
       ubicacion: ubicaciones[0] ?? '', costo: null, precio: null, proveedor: '', notas: '',
       arquetipo: 'paquete', publicado: false, destacado: false, imagenes: [], escenario: 'natural',
+      descripcionCorta: '', descripcion: '', especificaciones: [], etiquetas: [],
     })
     setErrors({})
     setFotoActual(0)
@@ -141,12 +150,16 @@ export const AdminInventoryPage = () => {
     setEditingId(product.id)
     setDraft({
       codigo: product.codigo, nombre: product.nombre, categoria: product.categoria,
+      subcategoria: product.subcategoria ?? '', marca: product.marca ?? '',
       unidad: product.unidad, stockInicial: product.stock, stockMinimo: product.stockMinimo,
       stockObjetivo: product.stockObjetivo, ubicacion: product.ubicacion,
       costo: product.costo, precio: product.precio, proveedor: product.proveedor, notas: product.notas,
       arquetipo: product.arquetipo, publicado: product.publicado,
       destacado: product.destacado, imagenes: [...product.imagenes],
       escenario: product.escenario ?? 'natural',
+      descripcionCorta: product.descripcionCorta, descripcion: product.descripcion,
+      especificaciones: product.especificaciones.map((s) => ({ ...s })),
+      etiquetas: [...product.etiquetas],
     })
     setErrors({})
     setFotoActual(0)
@@ -172,6 +185,8 @@ export const AdminInventoryPage = () => {
     if (editingId) {
       const patch: Partial<Product> = {
         codigo: draft.codigo.trim(), nombre: draft.nombre.trim(), categoria: draft.categoria,
+        subcategoria: draft.subcategoria?.trim() || undefined,
+        marca: draft.marca?.trim() || undefined,
         unidad: draft.unidad, stockMinimo: draft.stockMinimo, stockObjetivo: draft.stockObjetivo,
         ubicacion: draft.ubicacion.trim(), costo: draft.costo,
         proveedor: draft.proveedor.trim(), notas: draft.notas.trim(),
@@ -180,14 +195,18 @@ export const AdminInventoryPage = () => {
         destacado: draft.destacado ?? false,
         imagenes: draft.imagenes ?? [],
         escenario: draft.escenario,
+        descripcionCorta: draft.descripcionCorta?.trim() ?? '',
+        descripcion: draft.descripcion?.trim() ?? '',
+        especificaciones: (draft.especificaciones ?? []).filter((s) => s.clave.trim() || s.valor.trim()),
+        etiquetas: (draft.etiquetas ?? []).map((t) => t.trim()).filter(Boolean),
       }
       if (can('editar:precio')) patch.precio = draft.precio
-      updateProduct(editingId, patch)
+      updateProduct(editingId, patch, user)
       const detalle = `${patch.nombre} (${patch.codigo}) · ${patch.imagenes?.length ?? 0} fotos · ${patch.escenario ?? 'natural'}`
       logActivity(who, 'Producto actualizado', detalle)
       toast('Producto actualizado')
     } else {
-      addProduct(draft, who)
+      addProduct(draft, who, user)
       logActivity(who, 'Producto creado',
         `${draft.nombre.trim()} (${draft.codigo.trim()}) · ${draft.imagenes?.length ?? 0} fotos`)
       toast('Producto creado')
@@ -206,11 +225,11 @@ export const AdminInventoryPage = () => {
     if (!product) return
     const who = user?.name ?? 'sistema'
     if (target.kind === 'archive') {
-      archiveProduct(target.id, !product.archivado)
+      archiveProduct(target.id, !product.archivado, user)
       logActivity(who, product.archivado ? 'Producto restaurado' : 'Producto archivado', product.nombre)
       toast(product.archivado ? 'Producto restaurado' : 'Producto archivado')
     } else {
-      deleteProduct(target.id)
+      deleteProduct(target.id, user)
       logActivity(who, 'Producto eliminado', `${product.nombre} (${product.codigo})`)
       toast('Producto eliminado junto con sus movimientos')
     }
@@ -312,7 +331,7 @@ export const AdminInventoryPage = () => {
       // addMovement vuelve a aplicar la regla antes de escribir; aquí solo se
       // calcula el resultado para el aviso y la auditoría.
       const applied = applyMovement(movTarget, input)
-      addMovement({ ...input, usuario: who })
+      addMovement({ ...input, usuario: who }, user)
       logActivity(who, 'Movimiento registrado',
         `${movTipo} de ${formatNumber(cantidad)} en ${movTarget.nombre} · ${movMotivo} · ${applied.stockAntes} → ${applied.stockDespues}`)
       toast(`${movTipo} registrada en ${movTarget.nombre}`)
@@ -360,7 +379,10 @@ export const AdminInventoryPage = () => {
           {() => (
             <div className="admin-toolbar__toggles">
               <Switch checked={soloSinFoto} onChange={setSoloSinFoto} label="Sin foto" />
-              <Switch checked={soloBajoMinimo} onChange={setSoloBajoMinimo} label="Bajo mínimo" />
+              <Switch checked={soloSinDescripcion} onChange={setSoloSinDescripcion} label="Sin descripción" />
+              <Switch checked={soloBorrador} onChange={setSoloBorrador} label="Borrador" />
+              {!contentMode && <Switch checked={soloSinPrecio} onChange={setSoloSinPrecio} label="Sin precio" />}
+              {!contentMode && <Switch checked={soloBajoMinimo} onChange={setSoloBajoMinimo} label="Bajo mínimo" />}
             </div>
           )}
         </Field>
@@ -377,12 +399,12 @@ export const AdminInventoryPage = () => {
               <tr>
                 <th>Producto</th>
                 <th>Categoría</th>
-                <th>Ubicación</th>
-                <th>Stock</th>
-                <th>Reservado</th>
-                <th>Disponible</th>
-                <th>Estado</th>
-                <th>Precio</th>
+                {!contentMode && <th>Ubicación</th>}
+                {!contentMode && <th>Stock</th>}
+                {!contentMode && <th>Reservado</th>}
+                {!contentMode && <th>Disponible</th>}
+                {!contentMode && <th>Estado</th>}
+                {contentMode ? <th>Publicado</th> : <th>Precio</th>}
                 <th className="admin-cell-right">Acciones</th>
               </tr>
             </thead>
@@ -405,12 +427,14 @@ export const AdminInventoryPage = () => {
                       </div>
                     </td>
                     <td>{product.categoria}</td>
-                    <td>{product.ubicacion || '—'}</td>
-                    <td className="t-num">{formatNumber(product.stock)}</td>
-                    <td className="t-num">{formatNumber(reservado)}</td>
-                    <td className="t-num t-mid">{formatNumber(disponible)}</td>
-                    <td><StatusDot status={status.status} label={status.label} compact /></td>
-                    <td className="t-num">{product.precio === null ? '—' : formatMoney(product.precio)}</td>
+                    {!contentMode && <td>{product.ubicacion || '—'}</td>}
+                    {!contentMode && <td className="t-num">{formatNumber(product.stock)}</td>}
+                    {!contentMode && <td className="t-num">{formatNumber(reservado)}</td>}
+                    {!contentMode && <td className="t-num t-mid">{formatNumber(disponible)}</td>}
+                    {!contentMode && <td><StatusDot status={status.status} label={status.label} compact /></td>}
+                    {contentMode
+                      ? <td><span className={product.publicado ? 't-primary t-min' : 't-muted t-min'}>{product.publicado ? 'Publicado' : 'Borrador'}</span></td>
+                      : <td className="t-num">{product.precio === null ? '—' : formatMoney(product.precio)}</td>}
                     <td>
                       <div className="actions">
                         {can('registrar:movimiento') && (
@@ -467,6 +491,12 @@ export const AdminInventoryPage = () => {
         title={editingId ? 'Editar producto' : 'Nuevo producto'}>
         {draft && (
           <form className="admin-sheet-form" onSubmit={guardar} noValidate>
+            {editingId && (() => {
+              const current = products.find((p) => p.id === editingId)
+              return current?.contenidoEditadoEn ? (
+                <p className="t-min t-muted">Contenido editado por {current.editadoPor ?? '—'} · {formatShortDate(current.contenidoEditadoEn)}</p>
+              ) : null
+            })()}
             <div className="admin-form-grid">
               <Field label="Código" required error={errors.codigo}>
                 {(id, describedBy) => (
@@ -496,63 +526,132 @@ export const AdminInventoryPage = () => {
                   </Select>
                 )}
               </Field>
-              <Field label="Stock inicial" error={errors.stockInicial}
-                hint={editingId ? 'El stock se ajusta con movimientos, no desde aquí.' : undefined}>
-                {(id, describedBy) => (
-                  <Input id={id} type="number" min={0} disabled={Boolean(editingId)}
-                    aria-describedby={describedBy || undefined} value={draft.stockInicial}
-                    onChange={(event) => setField('stockInicial', numberValue(event.target.value))} />
-                )}
-              </Field>
-              <Field label="Ubicación">
-                {(id) => (
-                  <Select id={id} value={draft.ubicacion}
-                    onChange={(event) => setField('ubicacion', event.target.value)}>
-                    <option value="">Sin ubicación</option>
-                    {ubicaciones.map((item) => <option key={item} value={item}>{item}</option>)}
-                  </Select>
-                )}
-              </Field>
-              <Field label="Stock mínimo" required error={errors.stockMinimo}>
-                {(id, describedBy) => (
-                  <Input id={id} type="number" min={0} aria-describedby={describedBy || undefined}
-                    value={draft.stockMinimo}
-                    onChange={(event) => setField('stockMinimo', numberValue(event.target.value))} />
-                )}
-              </Field>
-              <Field label="Stock objetivo" required error={errors.stockObjetivo}>
-                {(id, describedBy) => (
-                  <Input id={id} type="number" min={0} aria-describedby={describedBy || undefined}
-                    value={draft.stockObjetivo}
-                    onChange={(event) => setField('stockObjetivo', numberValue(event.target.value))} />
-                )}
-              </Field>
-              <Field label="Costo">
-                {(id) => (
-                  <Input id={id} type="number" min={0} step="0.01" value={draft.costo ?? ''}
-                    onChange={(event) => setField('costo', nullableValue(event.target.value))} />
-                )}
-              </Field>
-              <Field label="Precio de venta"
-                hint={can('editar:precio') ? undefined : denyReason('editar:precio')}>
-                {(id) => (
-                  <Input id={id} type="number" min={0} step="0.01" value={draft.precio ?? ''}
-                    disabled={!can('editar:precio')}
-                    onChange={(event) => setField('precio', nullableValue(event.target.value))} />
-                )}
-              </Field>
-              <Field label="Proveedor" className="admin-form-grid__full">
-                {(id) => (
-                  <Input id={id} value={draft.proveedor}
-                    onChange={(event) => setField('proveedor', event.target.value)} />
-                )}
-              </Field>
+              {!contentMode && (
+                <>
+                  <Field label="Stock inicial" error={errors.stockInicial}
+                    hint={editingId ? 'El stock se ajusta con movimientos, no desde aquí.' : undefined}>
+                    {(id, describedBy) => (
+                      <Input id={id} type="number" min={0} disabled={Boolean(editingId)}
+                        aria-describedby={describedBy || undefined} value={draft.stockInicial}
+                        onChange={(event) => setField('stockInicial', numberValue(event.target.value))} />
+                    )}
+                  </Field>
+                  <Field label="Ubicación">
+                    {(id) => (
+                      <Select id={id} value={draft.ubicacion}
+                        onChange={(event) => setField('ubicacion', event.target.value)}>
+                        <option value="">Sin ubicación</option>
+                        {ubicaciones.map((item) => <option key={item} value={item}>{item}</option>)}
+                      </Select>
+                    )}
+                  </Field>
+                  <Field label="Stock mínimo" required error={errors.stockMinimo}>
+                    {(id, describedBy) => (
+                      <Input id={id} type="number" min={0} aria-describedby={describedBy || undefined}
+                        value={draft.stockMinimo}
+                        onChange={(event) => setField('stockMinimo', numberValue(event.target.value))} />
+                    )}
+                  </Field>
+                  <Field label="Stock objetivo" required error={errors.stockObjetivo}>
+                    {(id, describedBy) => (
+                      <Input id={id} type="number" min={0} aria-describedby={describedBy || undefined}
+                        value={draft.stockObjetivo}
+                        onChange={(event) => setField('stockObjetivo', numberValue(event.target.value))} />
+                    )}
+                  </Field>
+                  <Field label="Costo">
+                    {(id) => (
+                      <Input id={id} type="number" min={0} step="0.01" value={draft.costo ?? ''}
+                        onChange={(event) => setField('costo', nullableValue(event.target.value))} />
+                    )}
+                  </Field>
+                  <Field label="Precio de venta"
+                    hint={can('editar:precio') ? undefined : denyReason('editar:precio')}>
+                    {(id) => (
+                      <Input id={id} type="number" min={0} step="0.01" value={draft.precio ?? ''}
+                        disabled={!can('editar:precio')}
+                        onChange={(event) => setField('precio', nullableValue(event.target.value))} />
+                    )}
+                  </Field>
+                  <Field label="Proveedor" className="admin-form-grid__full">
+                    {(id) => (
+                      <Input id={id} value={draft.proveedor}
+                        onChange={(event) => setField('proveedor', event.target.value)} />
+                    )}
+                  </Field>
+                </>
+              )}
+              {contentMode && editingId && (
+                <p className="inline-note admin-form-grid__full">
+                  Stock actual: {formatNumber(products.find((p) => p.id === editingId)?.stock ?? draft.stockInicial)} unidades. El stock y el precio los gestiona Administración u Operaciones.
+                </p>
+              )}
               <Field label="Notas internas" className="admin-form-grid__full">
                 {(id) => (
                   <Textarea id={id} value={draft.notas} rows={3}
                     onChange={(event) => setField('notas', event.target.value)} />
                 )}
               </Field>
+
+              <section className="admin-store-section admin-form-grid__full" aria-label="Contenido del producto">
+                <h3 className="t-ui t-strong">Contenido</h3>
+                <div className="admin-form-grid">
+                  <Field label="Marca">
+                    {(id) => <Input id={id} value={draft.marca ?? ''} onChange={(e) => setField('marca', e.target.value)} />}
+                  </Field>
+                  <Field label="Subcategoría">
+                    {(id) => <Input id={id} value={draft.subcategoria ?? ''} onChange={(e) => setField('subcategoria', e.target.value)} />}
+                  </Field>
+                </div>
+                <Field label="Descripción corta" hint="Una frase clara para la tarjeta y el resumen.">
+                  {(id, describedBy) => (
+                    <Input id={id} aria-describedby={describedBy || undefined} value={draft.descripcionCorta ?? ''}
+                      onChange={(e) => setField('descripcionCorta', e.target.value)} />
+                  )}
+                </Field>
+                <Field label="Descripción" hint="Detalle completo del producto.">
+                  {(id, describedBy) => (
+                    <Textarea id={id} rows={4} aria-describedby={describedBy || undefined} value={draft.descripcion ?? ''}
+                      onChange={(e) => setField('descripcion', e.target.value)} />
+                  )}
+                </Field>
+                <Field label="Etiquetas" hint="Separadas por coma. Ayudan a la búsqueda y filtros.">
+                  {(id, describedBy) => (
+                    <Input id={id} aria-describedby={describedBy || undefined}
+                      value={(draft.etiquetas ?? []).join(', ')}
+                      onChange={(e) => setField('etiquetas', e.target.value.split(',').map((t) => t.trim()))} />
+                  )}
+                </Field>
+                <div className="col" style={{ gap: 'var(--s2)' }}>
+                  <div className="row" style={{ justifyContent: 'space-between', alignItems: 'center' }}>
+                    <span className="t-mid">Especificaciones</span>
+                    <Button size="sm" variant="secondary" type="button"
+                      onClick={() => setField('especificaciones', [...(draft.especificaciones ?? []), { clave: '', valor: '' }])}>
+                      Agregar
+                    </Button>
+                  </div>
+                  {(draft.especificaciones ?? []).map((spec, index) => (
+                    <div className="admin-zone-row" key={`spec-${index}`}>
+                      <Input aria-label={`Clave de especificación ${index + 1}`} placeholder="Clave" value={spec.clave}
+                        onChange={(e) => {
+                          const next = [...(draft.especificaciones ?? [])]
+                          next[index] = { ...next[index]!, clave: e.target.value }
+                          setField('especificaciones', next)
+                        }} />
+                      <Input aria-label={`Valor de especificación ${index + 1}`} placeholder="Valor" value={spec.valor}
+                        onChange={(e) => {
+                          const next = [...(draft.especificaciones ?? [])]
+                          next[index] = { ...next[index]!, valor: e.target.value }
+                          setField('especificaciones', next)
+                        }} />
+                      <Button size="sm" variant="tertiary" type="button"
+                        onClick={() => setField('especificaciones', (draft.especificaciones ?? []).filter((_, i) => i !== index))}>
+                        Quitar
+                      </Button>
+                    </div>
+                  ))}
+                </div>
+              </section>
 
               <section className="admin-store-section admin-form-grid__full" aria-label="Presentación en tienda">
                 <h3 className="t-ui t-strong">Tienda</h3>
@@ -640,9 +739,10 @@ export const AdminInventoryPage = () => {
                 <div className="admin-switch-row">
                   <div className="col">
                     <span className="t-mid">Publicado en la tienda</span>
-                    <span className="t-min t-muted">Aparece en el catálogo si tiene precio.</span>
+                    <span className="t-min t-muted">{contentMode && !editingId ? 'Los nuevos productos se crean como borrador.' : 'Aparece en el catálogo si tiene precio.'}</span>
                   </div>
                   <Switch checked={draft.publicado ?? false} label="Publicado en la tienda"
+                    disabled={contentMode && !editingId}
                     onChange={(value) => setField('publicado', value)} />
                 </div>
                 <div className="admin-switch-row">
