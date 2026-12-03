@@ -10,8 +10,8 @@
 }
 
 .eshop-account-page {
-  min-height: calc(100svh - var(--nav-h));
-  padding-block: max(var(--page-top), var(--s6)) var(--s9);
+  min-height: calc(100svh - var(--nav-h) - var(--s9));
+  padding-block: clamp(16px, 3vw, 40px) var(--s7);
   overflow-x: clip;
 }
 
@@ -87,17 +87,17 @@
 
 .eshop-account-auth {
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-  width: min(100% - 48px, 1120px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
+  width: min(100% - 32px, 980px);
   margin-inline: auto;
   overflow: hidden;
   border: 1px solid var(--hairline);
   border-radius: var(--radius-card);
-  box-shadow: var(--shadow-lg);
+  box-shadow: var(--shadow-md);
 }
 .eshop-account-auth__form {
   min-width: 0;
-  padding: clamp(24px, 4vw, 52px);
+  padding: clamp(20px, 3vw, 40px);
   border: 0;
   border-radius: 0;
   box-shadow: none;
@@ -158,6 +158,8 @@
   gap: var(--s3);
   font-size: var(--fs-caption);
 }
+.eshop-account-auth__tracking { margin-top: calc(var(--s2) * -1); color: var(--text-muted); }
+.eshop-account-auth__tracking a { color: var(--primary-text); font-weight: 600; }
 .eshop-account-auth__switch { margin-top: var(--s3); }
 
 /* --- Formularios --------------------------------------------------------- */

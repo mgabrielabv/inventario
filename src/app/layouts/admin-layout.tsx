@@ -24,23 +24,23 @@ interface NavItem {
   permission?: PermissionAction
 }
 const TAB_NAV = [
-  { to: '/admin', label: 'Inicio', icon: LayoutDashboard },
-  { to: '/admin/inventario', label: 'Stock', icon: Boxes },
-  { to: '/admin/pedidos', label: 'Pedidos', icon: ClipboardList },
-  { to: '/admin/reportes', label: 'Reportes', icon: TrendingUp },
-  { to: '/admin/configuracion', label: 'Ajustes', icon: Settings },
-] as const
+  { to: '/admin', label: 'Inicio', icon: LayoutDashboard, permission: 'ver:panel' as PermissionAction },
+  { to: '/admin/inventario', label: 'Stock', icon: Boxes, permission: 'editar:contenido' as PermissionAction },
+  { to: '/admin/pedidos', label: 'Pedidos', icon: ClipboardList, permission: 'avanzar:pedido' as PermissionAction },
+  { to: '/admin/reportes', label: 'Reportes', icon: TrendingUp, permission: 'ver:reportes' as PermissionAction },
+  { to: '/admin/configuracion', label: 'Ajustes', icon: Settings, permission: 'configurar' as PermissionAction },
+]
 
 const FOCUSABLE = 'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])'
 
 const NAV: NavItem[] = [
   { to: '/admin', label: 'Inicio', icon: LayoutDashboard },
-  { to: '/admin/inventario', label: 'Inventario', icon: Boxes },
-  { to: '/admin/movimientos', label: 'Movimientos', icon: Truck },
-  { to: '/admin/pedidos', label: 'Pedidos', icon: ClipboardList },
+  { to: '/admin/inventario', label: 'Inventario', icon: Boxes, permission: 'editar:contenido' },
+  { to: '/admin/movimientos', label: 'Movimientos', icon: Truck, permission: 'registrar:movimiento' },
+  { to: '/admin/pedidos', label: 'Pedidos', icon: ClipboardList, permission: 'avanzar:pedido' },
   { to: '/admin/clientes', label: 'Clientes', icon: Users, permission: 'ver:clientes' },
-  { to: '/admin/reposicion', label: 'Reposición', icon: PackageSearch },
-  { to: '/admin/reportes', label: 'Reportes', icon: TrendingUp },
+  { to: '/admin/reposicion', label: 'Reposición', icon: PackageSearch, permission: 'registrar:movimiento' },
+  { to: '/admin/reportes', label: 'Reportes', icon: TrendingUp, permission: 'ver:reportes' },
   { to: '/admin/configuracion', label: 'Configuración', icon: Settings, admin: true },
 ]
 
@@ -67,9 +67,16 @@ export const AdminLayout = () => {
 
   const pendientes = orders.filter((order) => order.estado === 'Pendiente').length
   const reposicion = products.filter((p) => !p.archivado && needsReplenishment(p, orders)).length
+  const isCatalogador = user?.role === 'Catalogador'
   const visibleNav = useMemo(() => NAV.filter((item) =>
     (!item.admin || user?.role === 'Administrador')
-    && (!item.permission || can(item.permission))), [can, user])
+    && (!item.permission || can(item.permission)))
+    .map((item) => ({
+      ...item,
+      label: isCatalogador && item.to === '/admin' ? 'Inicio'
+        : isCatalogador && item.to === '/admin/inventario' ? 'Catálogo'
+          : item.label,
+    })), [can, isCatalogador, user])
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -221,13 +228,16 @@ export const AdminLayout = () => {
       </div>
 
       <nav className="admin-tabbar" aria-label="Navegación rápida del panel">
-        {TAB_NAV.filter((item) => item.to === '/admin' || visibleNav.some((nav) => nav.to === item.to))
+        {TAB_NAV.filter((item) => can(item.permission))
           .map((item) => {
             const Icon = item.icon
             const active = item.to === '/admin'
               ? location.pathname === '/admin'
               : location.pathname.startsWith(item.to)
             const badge = item.to === '/admin/pedidos' ? pendientes : 0
+            const label = isCatalogador && item.to === '/admin' ? 'Inicio'
+              : isCatalogador && item.to === '/admin/inventario' ? 'Catálogo'
+                : item.label
             return (
               <NavLink key={item.to} to={item.to} end={item.to === '/admin'}
                 className={`admin-tabbar__item${active ? ' is-active' : ''}`}>
@@ -240,7 +250,7 @@ export const AdminLayout = () => {
                   />
                 )}
                 <Icon size={21} strokeWidth={1.6} aria-hidden="true" />
-                <span>{item.label}</span>
+                <span>{label}</span>
                 {badge > 0 && <span className="admin-tabbar__badge">{badge}</span>}
               </NavLink>
             )

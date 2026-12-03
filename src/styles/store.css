@@ -233,11 +233,22 @@
 .stage-scene[data-escenario='arena'] {
   background: linear-gradient(155deg, color-mix(in oklab, var(--tan) 30%, var(--stage)), var(--stage));
 }
+.stage-scene[data-escenario='arcilla'] {
+  background: linear-gradient(155deg, color-mix(in oklab, var(--tan) 46%, var(--stage)), var(--stage));
+}
+.stage-scene[data-escenario='obsidiana'],
 .stage-scene[data-escenario='noche'] {
   background: linear-gradient(155deg, color-mix(in oklab, var(--burgundy) 44%, var(--stage)), var(--stage));
 }
+.stage-scene[data-escenario='obsidiana'] .stage-scene__halo,
 .stage-scene[data-escenario='noche'] .stage-scene__halo {
   background: radial-gradient(circle, var(--stage-glow), var(--stage-halo) 52%, transparent 74%);
+}
+.stage-scene[data-escenario='burdeos'] {
+  background: linear-gradient(155deg, color-mix(in oklab, var(--burgundy) 30%, var(--stage)), var(--stage));
+}
+.stage-scene[data-escenario='aurora'] {
+  background: linear-gradient(155deg, color-mix(in oklab, var(--tan) 18%, var(--stage-deep)), var(--stage));
 }
 
 .pdp-tilt { display: grid; place-items: center; }
@@ -1077,4 +1088,67 @@
   .order-page { padding: 0; }
   .order-card,
   .order-aside { box-shadow: none; break-inside: avoid; }
+}
+
+/* Product viewer / lightbox */
+.product-viewer__trigger {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: zoom-in;
+}
+.product-viewer__trigger:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
+  border-radius: var(--radius-media);
+}
+.product-viewer__hint {
+  position: absolute;
+  right: var(--s2);
+  bottom: var(--s2);
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--surface) 82%, transparent);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+.product-viewer__overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  background: color-mix(in oklab, var(--bg) 84%, var(--stage-deep));
+  backdrop-filter: blur(10px);
+}
+.product-viewer__toolbar {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--s2);
+  padding: var(--s3);
+}
+.product-viewer__stage {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  overflow: hidden;
+  padding: var(--s4);
+  touch-action: none;
+}
+.product-viewer__canvas {
+  display: grid;
+  place-items: center;
+  transform-origin: center;
+  transition: transform 180ms var(--ease-out, ease);
+  user-select: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .product-viewer__canvas { transition: none; }
 }

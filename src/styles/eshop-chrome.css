@@ -577,7 +577,6 @@
   .eshop-nav__utility-inner,
   .eshop-nav__main-inner,
   .eshop-footer__inner { width: min(100% - 16px, 1440px); }
-  .eshop-nav__utility-link:first-child { display: none; }
   .eshop-nav__main-inner { gap: var(--s2); }
   .eshop-brand__name { max-width: 88px; }
   .eshop-nav__actions { gap: var(--s1); }
@@ -624,4 +623,77 @@
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* --- Chip «Entrega» ------------------------------------------------------ */
+.delivery-chip { position: relative; display: inline-flex; min-width: 0; }
+.delivery-chip__trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  max-width: 100%;
+  min-width: 0;
+  padding: 0 12px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius-pill);
+  background: color-mix(in oklab, var(--surface) 55%, transparent);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color var(--motion-fast, 180ms) ease, background var(--motion-fast, 180ms) ease;
+}
+.delivery-chip__trigger:hover { border-color: var(--primary-text); }
+.delivery-chip__label { font-size: 12px; color: var(--text-2); font-weight: 500; }
+.delivery-chip__city { overflow: hidden; text-overflow: ellipsis; }
+.delivery-chip__chevron { transition: transform var(--motion-fast, 180ms) ease; }
+.delivery-chip.is-open .delivery-chip__chevron { transform: rotate(180deg); }
+.delivery-chip__popover {
+  position: absolute;
+  z-index: var(--z-popover, 60);
+  top: calc(100% + 8px);
+  left: 0;
+  width: min(320px, calc(100vw - 16px));
+  padding: var(--s4);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-card, 24px);
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+  backdrop-filter: blur(12px);
+}
+.delivery-chip__popover-title { margin: 0 0 var(--s3); font-size: 13px; color: var(--text-2); font-weight: 700; }
+.delivery-chip__zones { display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.delivery-chip__zone {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  min-height: 44px;
+  padding: 8px 10px;
+  border-radius: var(--radius-input, 12px);
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+.delivery-chip__zone input[type='radio'] {
+  appearance: none; width: 18px; height: 18px; margin: 0;
+  border: 1.5px solid var(--control-border); border-radius: 50%; background: transparent;
+}
+.delivery-chip__zone input[type='radio']:checked { border-color: var(--primary); background: radial-gradient(var(--primary) 0 45%, transparent 50%); }
+.delivery-chip__zone.is-active { border-color: color-mix(in oklab, var(--primary) 40%, transparent); background: color-mix(in oklab, var(--primary) 8%, transparent); }
+.delivery-chip__zone-name { flex: 1; min-width: 0; }
+.delivery-chip__zone-price { font-size: 12px; color: var(--text-2); font-variant-numeric: tabular-nums; }
+.delivery-chip__zone-check { color: var(--primary-text); }
+.delivery-chip__pickup { margin-top: var(--s3); padding-top: var(--s3); border-top: 1px solid var(--hairline); font-size: 13px; }
+.delivery-chip__pickup p { margin: 4px 0 0; color: var(--text-2); overflow-wrap: anywhere; }
+
+/* Móvil: solo icono + ciudad, ancho completo. */
+.mobile-zone .delivery-chip { width: 100%; }
+.mobile-zone .delivery-chip__trigger { width: 100%; justify-content: flex-start; }
+.mobile-zone .delivery-chip__label { display: none; }
+@media (max-width: 1023px) {
+  .eshop-nav__delivery-chip .delivery-chip__label { display: none; }
+}
+@media (max-width: 768px) {
+  .eshop-nav__delivery-chip { display: none; }
 }

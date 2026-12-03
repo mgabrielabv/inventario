@@ -175,7 +175,7 @@
      --nav-h mide la cabecera completa de la tienda: utility + principal +
      categorías. El main compensa esa altura y la cabecera aplica el mismo
      valor como margen negativo, así que no debe haber rellenos adicionales. */
-  --eshop-nav-utility-h: 32px;
+  --eshop-nav-utility-h: 0px;
   --eshop-nav-main-h: 64px;
   --eshop-nav-main-h-compact: 56px;
   --eshop-nav-cats-h: 44px;

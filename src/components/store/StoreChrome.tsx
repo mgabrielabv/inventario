@@ -26,6 +26,8 @@ import { visibleCollections, type CollectionKey } from '../../logic/services/col
 import { useRecentStore } from '../../logic/store/recent'
 import { getAvailable } from '../../logic/services/stock'
 import { BrandMark } from '../brand/BrandMark'
+import { DeliveryChip } from './DeliveryChip'
+import { useToast } from '../ui/Toast'
 import { Popover } from '../ui/Popover'
 import { Sheet } from '../ui/Sheet'
 import { ThemeToggle } from '../ui/ThemeToggle'
@@ -179,8 +181,8 @@ export const StoreNav = () => {
   const showMasVendidos = collectionKeys.includes('mas-vendidos')
   const showNovedades = collectionKeys.includes('novedades')
   const settings = useSettingsStore((state) => state.settings)
+  const { toast } = useToast()
   const zona = useCartDraftStore((state) => state.zona)
-  const entrega = useCartDraftStore((state) => state.entrega)
   const patchDraft = useCartDraftStore((state) => state.patch)
   const { account, signOut } = useCustomer()
   const cartBump = useCartBump(bump)
@@ -202,12 +204,6 @@ export const StoreNav = () => {
   const zonas = settings.entrega.zonas
   const selectedZona = zonas.find((item) => item.nombre === zona)?.nombre
     ?? zonas[0]?.nombre ?? BRAND.city
-  const selectedTarifa = zonas.find((item) => item.nombre === selectedZona)?.tarifa ?? 0
-  const deliveryMessage = entrega === 'delivery' && settings.entrega.delivery
-    ? `Delivery a ${selectedZona} · ${formatMoney(selectedTarifa)}`
-    : settings.entrega.retiro
-      ? `Retiro sin costo en ${settings.tienda.direccion}`
-      : 'Acordamos la entrega al pagar'
   const whatsapp = settings.tienda.whatsapp.replace(/\D/g, '')
   const name = storeName(settings)
 
@@ -359,48 +355,19 @@ export const StoreNav = () => {
         </div>
       </motion.header>
       <div className="mobile-zone">
-        <button type="button" onClick={() => setZoneOpen(true)}>
-          <MapPin size={15} strokeWidth={1.8} aria-hidden="true" />
-          <span><strong>Entregar en:</strong> {selectedZona}</span>
-          <ChevronDown size={14} aria-hidden="true" />
-        </button>
+        <DeliveryChip
+          zonas={zonas}
+          value={selectedZona}
+          onChange={(zona) => { patchDraft({ zona }); toast(`Entrega en ${zona}`) }}
+          retiro={settings.entrega.retiro ? settings.tienda.direccion : null}
+          deliveryNote={settings.entrega.delivery ? `Costo de entrega según tu zona` : null}
+        />
       </div>
 
       <header className={`eshop-nav${scrolled ? ' eshop-nav--scrolled' : ''}${utilityHidden ? ' eshop-nav--utility-hidden' : ''}${catsHidden ? ' eshop-nav--cats-hidden' : ''}`}>
         {/* Siempre en flujo: ocultarla al bajar desplazaba toda la página 44 px
             y contaba como CLS al volver arriba. La cabecera móvil sí se oculta
             con transform, que no altera el layout. */}
-        <div className="eshop-nav__utility">
-          <div className="eshop-nav__utility-inner">
-            <div className="eshop-nav__delivery">
-              <label htmlFor="eshop-zona">Entregar en:</label>
-              <select
-                id="eshop-zona"
-                className="eshop-nav__select"
-                value={selectedZona}
-                onChange={(event) => patchDraft({ zona: event.target.value })}
-              >
-                {zonas.map((item) => <option key={item.nombre} value={item.nombre}>{item.nombre}</option>)}
-              </select>
-              <span className="eshop-nav__delivery-msg">{deliveryMessage}</span>
-            </div>
-            <div className="eshop-nav__utility-links">
-              <Link className="eshop-nav__utility-link" to="/seguimiento">Sigue tu pedido</Link>
-              {whatsapp && (
-                <a
-                  className="eshop-nav__utility-link"
-                  href={`https://wa.me/${whatsapp}`}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <MessageCircle size={14} strokeWidth={1.8} aria-hidden="true" /> WhatsApp
-                </a>
-              )}
-              <ThemeToggle className="eshop-nav__theme" />
-            </div>
-          </div>
-        </div>
-
         <div className="eshop-nav__main">
           <div className="eshop-nav__main-inner">
             <Link to="/inicio" className="eshop-brand" aria-label={`${name} — inicio`}>
@@ -408,9 +375,19 @@ export const StoreNav = () => {
               <span className="eshop-brand__name">{name}</span>
             </Link>
 
+            <DeliveryChip
+              zonas={zonas}
+              value={selectedZona}
+              onChange={(zona) => { patchDraft({ zona }); toast(`Entrega en ${zona}`) }}
+              retiro={settings.entrega.retiro ? settings.tienda.direccion : null}
+              deliveryNote={settings.entrega.delivery ? `Costo de entrega según tu zona` : null}
+              className="eshop-nav__delivery-chip"
+            />
+
             <div className="eshop-nav__search"><SearchIsland /></div>
 
             <div className="eshop-nav__actions">
+              <ThemeToggle className="eshop-nav__theme" />
               <div className="eshop-nav__account">
                 {account ? (
                   <div className="eshop-nav__account-menu">
