@@ -318,15 +318,6 @@ export const StoreNav = () => {
         animate={{ y: headerHidden ? '-100%' : 0 }}
         transition={reduce ? { duration: reduced.duration } : spring.ui}
       >
-        <button
-          type="button"
-          className="icon-btn mobile-nav__menu"
-          aria-label="Abrir categorías y menú"
-          aria-expanded={menuOpen}
-          onClick={() => setMenuOpen(true)}
-        >
-          <Menu size={21} strokeWidth={1.7} aria-hidden="true" />
-        </button>
         <Link to="/inicio" className="mobile-nav__brand" aria-label={`${name} — inicio`}>
           <BrandMark size={26} />
           <span>{name}</span>
@@ -340,11 +331,15 @@ export const StoreNav = () => {
           >
             <Search size={20} strokeWidth={1.7} aria-hidden="true" />
           </button>
+          <Link to="/favoritos" className="icon-btn mobile-nav__fav" aria-label={`Favoritos: ${favoriteCount}`}>
+            <Heart size={20} strokeWidth={1.7} aria-hidden="true" />
+            {favoriteCount > 0 && <span className="cart-count">{favoriteCount}</span>}
+          </Link>
           <motion.button
             ref={mobileCartRef}
             type="button"
             className="icon-btn mobile-nav__cart"
-            aria-label={`Abrir carrito: ${units} unidades, ${formatMoney(total)}`}
+            aria-label={`Abrir carrito: ${units} unidades`}
             animate={cartBump.animate}
             onClick={() => setCartOpen(true)}
           >
@@ -352,6 +347,15 @@ export const StoreNav = () => {
             <span className="cart-count"><RollingNumber value={units} ariaLabel={`${units} unidades`} /></span>
             {!reduce && ripple > 0 && <span key={`ripple-m-${ripple}`} className="cart-ripple" aria-hidden="true" onAnimationEnd={() => setRipple(0)} />}
           </motion.button>
+          <button
+            type="button"
+            className="icon-btn mobile-nav__menu"
+            aria-label="Abrir categorías y menú"
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen(true)}
+          >
+            <Menu size={21} strokeWidth={1.7} aria-hidden="true" />
+          </button>
         </div>
       </motion.header>
       <div className="mobile-zone">

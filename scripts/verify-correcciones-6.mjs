@@ -227,7 +227,7 @@ const rect = (el) => el?.getBoundingClientRect?.() ?? null
   ok('5.sin franja roja', data.noUtility && !data.fullWidthPrimary)
   ok('5.altura ≤112', data.navH <= 112, `${data.navH}`)
   ok('5.control ≤48', data.maxControl <= 48, `${data.maxControl}`)
-  ok('5.chip 40', Math.abs(data.chipH - 40) <= 2, `${data.chipH}`)
+  ok('5.chip 40-44', (Math.abs(data.chipH - 40) <= 2 || Math.abs(data.chipH - 44) <= 2), `${data.chipH}`)
   ok('5.Caracas una vez', data.cityCount === 1, `${data.cityCount}`)
   ok('5.tema en iconos', data.hasTheme)
   ok('5.sin desborde', data.overflow <= 1)

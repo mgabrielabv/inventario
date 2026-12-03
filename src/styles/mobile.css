@@ -518,3 +518,9 @@
   .eshop-nav__all-btn,
   .eshop-brand { min-height: var(--tap-min); }
 }
+
+@media (max-width: 768px) {
+  .mobile-nav { min-height: 56px; }
+  .mobile-nav__actions { gap: 4px; }
+  .mobile-nav__actions > * { min-width: 44px; min-height: 44px; }
+}

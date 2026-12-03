@@ -24,7 +24,8 @@
     "record:motion": "node scripts/record-motion.mjs",
     "audit:mobile": "node scripts/mobile-audit.mjs",
     "verify:como-funciona": "node scripts/verify-how-it-works.mjs",
-    "verify:correcciones": "node scripts/verify-correcciones-6.mjs"
+    "verify:correcciones": "node scripts/verify-correcciones-6.mjs",
+    "verify:correcciones7": "node scripts/verify-correcciones-7.mjs"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.0",
