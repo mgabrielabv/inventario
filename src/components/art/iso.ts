@@ -71,6 +71,12 @@ export const SIN30 = 0.5
 export const ORIGIN = { x: 100, y: 118 }
 export const SCALE = 1.42
 
+/** Proyección isométrica 2:1 (W = 2H) sin offset; comparte eje vertical en x=0. */
+export const iso = (x: number, y: number, z: number, cell = 1): Point => ({
+  x: (x - y) * cell,
+  y: ((x + y) * cell) / 2 - z,
+})
+
 export const project = (x: number, y: number, z: number): Point => ({
   x: ORIGIN.x + (x - y) * COS30 * SCALE,
   y: ORIGIN.y + (x + y) * SIN30 * SCALE - z * SCALE,

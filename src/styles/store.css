@@ -758,12 +758,15 @@
 .checkout-summary__totals .is-discount { color: var(--primary-text); }
 
 /* Pedido v5 ---------------------------------------------------------------- */
-.order-box { position: relative; display: flex; flex-direction: column; align-items: center; gap: var(--s2); }
+.order-box { position: relative; display: flex; flex-direction: column; align-items: center; gap: 16px; }
 .order-box__label {
-  display: flex; flex-direction: column; align-items: center; gap: 2px;
-  padding: var(--s2) var(--s4); margin-top: calc(-1 * var(--s5));
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  width: max(220px, 100%); max-width: 100%;
+  padding: var(--s3) var(--s4); margin-top: 0;
   border-radius: var(--radius-input); box-shadow: var(--shadow-md);
 }
+.order-box__code { font-family: var(--font-mono, ui-monospace, monospace); font-size: 16px; font-weight: 700; letter-spacing: 0.01em; overflow-wrap: anywhere; }
+.order-box__copy { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px; border: 1px solid var(--hairline-strong); border-radius: var(--radius-pill); background: transparent; color: var(--primary-text); font-size: 13px; font-weight: 600; cursor: pointer; }
 .order-hero {
   display: grid; grid-template-columns: auto minmax(0, 1fr);
   align-items: center; gap: var(--s5); padding: var(--s5); margin-bottom: var(--s4);

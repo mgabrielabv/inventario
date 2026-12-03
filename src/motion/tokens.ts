@@ -171,7 +171,7 @@ export const panelMotion = {
 /** B7 · celebración contenida, nunca lluvia de confeti. */
 export const celebration = {
   particles: 16,
-  duration: dur.celebration,
+  duration: 1.6,
   radius: 96,
   fullTurn: 360,
   wave: 4,

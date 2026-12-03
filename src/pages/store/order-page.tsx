@@ -20,13 +20,12 @@ import { useOrdersStore } from '../../logic/store/orders'
 import { useSettingsStore } from '../../logic/store/settings'
 import type { Order } from '../../logic/types'
 import { celebration, dur, ease } from '../../motion/tokens'
-import { isLightDevice, staggerDelay } from '../../motion/helpers'
+import { staggerDelay } from '../../motion/helpers'
 
 /** Check que se dibuja y destellos discretos; sin confeti con reduced-motion. */
 const OrderCelebration = ({ animate }: { animate: boolean }) => {
   const reduce = useReducedMotion()
-  const light = isLightDevice()
-  const decorative = animate && !reduce && !light
+  const decorative = animate && !reduce
 
   return (
     <span className="order-celebration" aria-hidden="true">
@@ -151,7 +150,7 @@ export const OrderPage = () => {
       <header className="order-head">
         {justCreated && <OrderCelebration animate />}
         <p className="order-head__eyebrow t-min t-clay">{justCreated ? 'Listo' : 'Detalle'}</p>
-        <h1 className="t-section">{justCreated ? 'Pedido confirmado' : 'Tu pedido'}</h1>
+        <h1 className="t-section">{justCreated ? '¡Pedido confirmado!' : 'Tu pedido'}</h1>
         <p className="t-subtitle">
           {justCreated
             ? 'Guarda tu código para consultar el estado cuando quieras.'
@@ -160,7 +159,7 @@ export const OrderPage = () => {
       </header>
 
       <section className="order-hero card" aria-label="Código del pedido">
-        <OrderBox code={order.codigo} size={240} />
+        <OrderBox code={order.codigo} size={300} />
         <div className="order-hero__side">
           <div className="order-hero__status">
             <Chip active>{friendlyStatus(order.estado)}</Chip>
