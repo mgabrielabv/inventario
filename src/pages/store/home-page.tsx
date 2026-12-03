@@ -66,21 +66,25 @@ const HeroArt = ({ variante, product }: { variante: Banner['variante']; product?
   const Icon = BANNER_ICONS[variante]
   return (
     <div className="eshop-hero__art" aria-hidden="true">
-      <svg viewBox="0 0 320 240" focusable="false">
-        <circle className="eshop-hero__ring" cx="160" cy="120" r="96" />
-        <circle className="eshop-hero__ring eshop-hero__ring--inner" cx="160" cy="120" r="68" />
-        <path className="eshop-hero__line" d="M40 198h240M64 42h192" />
-        <rect className="eshop-hero__tile" x="76" y="78" width="46" height="46" rx="12" />
-        <rect className="eshop-hero__tile eshop-hero__tile--small" x="200" y="132" width="34" height="34" rx="9" />
-      </svg>
-      {product ? (
-        <div className="eshop-hero__product">
-          <ProductImage product={product} className="eshop-hero__photo" />
-        </div>
-      ) : (
-        <span className="eshop-hero__glyph"><Icon size={92} strokeWidth={1.1} /></span>
-      )}
-      <span className="eshop-hero__chip">{product ? 'Selección destacada' : 'Compra fácil'}</span>
+      <span className="eshop-hero__stage">
+        <svg className="eshop-hero__deco" viewBox="0 0 100 100" focusable="false" aria-hidden="true">
+          <circle className="eshop-hero__ring" cx="50" cy="50" r="49" />
+          <circle className="eshop-hero__ring eshop-hero__ring--inner" cx="50" cy="50" r="36" />
+          <path className="eshop-hero__line" d="M50 1v8M50 91v8M1 50h8M91 50h8" />
+        </svg>
+        <span className="eshop-hero__halo" />
+        {product ? (
+          <span className="eshop-hero__product">
+            <ProductImage product={product} className="eshop-hero__photo" />
+          </span>
+        ) : (
+          <span className="eshop-hero__glyph"><Icon size={92} strokeWidth={1.1} /></span>
+        )}
+        <span className="eshop-hero__chip">
+          <span className="eshop-hero__chip-tag">Selección destacada</span>
+          {product ? product.nombre : 'Compra fácil'}
+        </span>
+      </span>
     </div>
   )
 }
