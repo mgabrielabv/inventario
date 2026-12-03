@@ -38,7 +38,7 @@ export type StoreStatus = 'disponible' | 'pocas' | 'agotado'
 export interface StatusInfo { status: ProductStatus; label: string }
 
 /** Fondo de la presentación del producto. No altera la foto ni el precio. */
-export const ESCENARIOS = ['natural', 'estudio', 'arena', 'noche'] as const
+export const ESCENARIOS = ['natural', 'estudio', 'arena', 'arcilla', 'obsidiana', 'burdeos', 'aurora'] as const
 export type Escenario = (typeof ESCENARIOS)[number]
 
 /** Forma ilustrada del producto. Un mismo arquetipo sirve a varias fichas. */
@@ -78,9 +78,14 @@ export interface Product {
   especificaciones: Especificacion[]
   etiquetas: string[]
   destacado: boolean
+  /** v12: marcado como novedad; cuenta para la colección Novedades. */
+  nuevo?: boolean
   imagenes: string[]            // ids de IndexedDB o URLs importadas; la primera es la principal
   /** v10: escenario visual opcional; las fichas antiguas se muestran en «natural». */
   escenario?: Escenario
+  /** v11: última edición de contenido (fotos/descripciones) para auditoría y cola. */
+  editadoPor?: string
+  contenidoEditadoEn?: string
 
   proveedor: string
   notas: string
@@ -93,11 +98,17 @@ export interface ProductDraft {
   codigo: string
   nombre: string
   categoria: string
+  subcategoria?: string
+  marca?: string
   arquetipo?: Arquetipo
   publicado?: boolean
   destacado?: boolean
   imagenes?: string[]
   escenario?: Escenario
+  descripcionCorta?: string
+  descripcion?: string
+  especificaciones?: Especificacion[]
+  etiquetas?: string[]
   unidad: Unit
   stockInicial: number
   stockMinimo: number
@@ -239,11 +250,11 @@ export interface Settings {
 }
 
 /* --- Personas y auditoría ------------------------------------------------ */
-export type UserRole = 'Administrador' | 'Operador'
+export type UserRole = 'Administrador' | 'Operador' | 'Catalogador'
 export type PermissionAction =
   | 'ver:panel' | 'ver:reportes' | 'exportar:reportes' | 'configurar'
   | 'ver:clientes' | 'gestionar:clientes'
-  | 'crear:producto' | 'editar:producto' | 'editar:precio' | 'archivar:producto'
+  | 'crear:producto' | 'editar:producto' | 'editar:contenido' | 'editar:precio' | 'archivar:producto'
   | 'eliminar:producto' | 'registrar:movimiento' | 'anular:movimiento'
   | 'avanzar:pedido' | 'cancelar:pedido' | 'verificar:pago' | 'gestionar:usuarios'
 

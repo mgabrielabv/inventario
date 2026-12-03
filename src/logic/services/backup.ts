@@ -2,8 +2,8 @@ import type { BackupPayload } from '../types'
 import { getCustomers } from './customer-auth'
 import { realProducts } from './real-products'
 
-/** v3 cuentas de cliente; v5 fotos subidas y escenario de ficha. */
-const VERSION = 5
+/** v3 cuentas de cliente; v5 fotos subidas y escenario de ficha; v6 contenido editado. */
+const VERSION = 6
 const DATA_URL = /^data:image\/(webp|png|jpeg);base64,[A-Za-z0-9+/]+={0,2}$/i
 const wasFillerId = (id: unknown): boolean =>
   typeof id === 'string' && /^p\d{3}$/.test(id)

@@ -11,9 +11,9 @@ const base = {
 }
 
 describe('respaldo con fotos', () => {
-  it('exporta la versión 5 con las data URLs y la fecha', () => {
+  it('exporta la versión 6 con las data URLs y la fecha', () => {
     const respaldo = buildBackup({ ...base, fotos: { 'img-1': FOTO } })
-    expect(respaldo.version).toBe(5)
+    expect(respaldo.version).toBe(6)
     expect(respaldo.exportedAt).toMatch(/^\d{4}-\d\d-\d\dT/)
     expect(respaldo.fotos).toEqual({ 'img-1': FOTO })
     expect(Array.isArray(respaldo.customers)).toBe(true)

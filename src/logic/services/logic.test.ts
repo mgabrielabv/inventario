@@ -1,9 +1,13 @@
-import { describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it } from 'vitest'
 import { initialOrders, initialProducts } from '../../data/products'
 import { defaultFilters, filterCatalog, parseFilters, serializeFilters } from './catalog'
 import { formatMoney, calcTotals, calcShipping, roundMoney } from './pricing'
-import { can } from './permissions'
-import { hashPassword } from './auth'
+import { can, denyReason } from './permissions'
+import { getUsers, hashPassword, saveUsers } from './auth'
+import { KEYS, safeStorage } from './storage'
+import { normalizeEscenario } from './stage'
+import { cleanImportedProducts, credibleStock, sanitizeCatalogProduct } from './real-products'
+import { useInventoryStore } from '../store/inventory'
 import { normalizeText, slugify } from './formatters'
 import { validateCheckout, validateMovementQuantity, validatePhone, validateProductDraft } from './validation'
 import {
@@ -13,7 +17,7 @@ import {
 import {
   createOrder, deliveryMovements, findStockConflicts, generateOrderCode, nextStatus, transitionOrder,
 } from './orders'
-import type { Movement, Order, Product } from '../types'
+import type { Movement, Order, Product, User } from '../types'
 
 const product = (overrides: Partial<Product> = {}): Product => ({
   ...initialProducts[0]!,
@@ -207,7 +211,133 @@ describe('validación y formato', () => {
   it('hasha credenciales demo con sal', async () => {
     const admin = await hashPassword('admin123', 'inv-admin-2026')
     const operador = await hashPassword('operador123', 'inv-operador-2026')
+    const catalogo = await hashPassword('catalogo123', 'inv-catalogo-2026')
     expect(admin).toBe('55a6c758f93e02d2d236a1252c0b41819e7a65f9e57863e4a79b1a0b827b7c3e')
     expect(operador).toBe('04f102745831d6142633e63d90c704f5825b6102af8fb44b37d9383febb0cf3d')
+    expect(catalogo).toBe('3930996feb56cb5ebf592deb3f150f297bef8c1cabcbec681ffb7f042e910b50')
+  })
+})
+
+describe('permisos por rol', () => {
+  const admin: User = { id: 'u1', username: 'admin', name: 'Admin', role: 'Administrador' }
+  const operador: User = { id: 'u2', username: 'op', name: 'Op', role: 'Operador' }
+  const catalogador: User = { id: 'u3', username: 'cat', name: 'Cat', role: 'Catalogador' }
+
+  it('aplica la matriz completa', () => {
+    expect(can(admin, 'configurar')).toBe(true)
+    expect(can(admin, 'editar:contenido')).toBe(true)
+    expect(can(admin, 'gestionar:usuarios')).toBe(true)
+    expect(can(operador, 'configurar')).toBe(false)
+    expect(can(operador, 'gestionar:usuarios')).toBe(false)
+    expect(can(operador, 'editar:contenido')).toBe(true)
+    expect(can(operador, 'registrar:movimiento')).toBe(true)
+    expect(can(operador, 'ver:reportes')).toBe(true)
+    expect(can(catalogador, 'ver:panel')).toBe(true)
+    expect(can(catalogador, 'editar:contenido')).toBe(true)
+    expect(can(catalogador, 'crear:producto')).toBe(true)
+    expect(can(catalogador, 'registrar:movimiento')).toBe(false)
+    expect(can(catalogador, 'editar:precio')).toBe(false)
+    expect(can(catalogador, 'editar:producto')).toBe(false)
+    expect(can(catalogador, 'avanzar:pedido')).toBe(false)
+    expect(can(catalogador, 'configurar')).toBe(false)
+    expect(can(catalogador, 'ver:reportes')).toBe(false)
+    expect(can(catalogador, 'ver:clientes')).toBe(false)
+    expect(can(null, 'ver:panel')).toBe(false)
+  })
+
+  it('devuelve motivo de denegación', () => {
+    expect(denyReason('registrar:movimiento')).toContain('movimientos')
+    expect(denyReason('editar:precio')).toContain('precios')
+    expect(denyReason('configurar')).toContain('Configuración')
+  })
+})
+
+describe('usuarios y siembra', () => {
+  beforeEach(() => {
+    safeStorage.removeItem(KEYS.users)
+  })
+
+  it('siembra usuarios demo faltantes sin borrar existentes', () => {
+    saveUsers([{
+      id: 'u-custom', username: 'ana', name: 'Ana', role: 'Operador',
+      salt: 's', passwordHash: 'h', active: true, creadoEn: '2026-01-01T00:00:00.000Z',
+    }])
+    const users = getUsers()
+    expect(users.some((u) => u.username === 'ana')).toBe(true)
+    expect(users.some((u) => u.username === 'admin')).toBe(true)
+    expect(users.some((u) => u.username === 'operador')).toBe(true)
+    expect(users.some((u) => u.username === 'catalogo')).toBe(true)
+    expect(users.filter((u) => u.username === 'ana')).toHaveLength(1)
+  })
+})
+
+describe('permisos en store de inventario', () => {
+  const catalogador: User = { id: 'u-cat', username: 'catalogo', name: 'Catálogo', role: 'Catalogador' }
+
+  beforeEach(() => {
+    useInventoryStore.getState().replaceAll([product({ id: 'p-store', codigo: 'S-001', nombre: 'Store test' })], [])
+  })
+
+  it('Catalogador no puede registrar movimiento directamente', () => {
+    expect(() => useInventoryStore.getState().addMovement({
+      productoId: 'p-store', tipo: 'Entrada', cantidad: 1, motivo: 'Compra', usuario: 'Catálogo',
+    }, catalogador)).toThrow(/permiso|movimientos/i)
+  })
+
+  it('Catalogador no puede editar precio directamente', () => {
+    expect(() => useInventoryStore.getState().updateProduct('p-store', { precio: 99 }, catalogador))
+      .toThrow(/permiso|precios/i)
+  })
+
+  it('Catalogador solo crea borradores sin stock inicial', () => {
+    expect(() => useInventoryStore.getState().addProduct({
+      codigo: 'S-002', nombre: 'Borrador', categoria: 'Otras', unidad: 'unidad',
+      stockInicial: 0, stockMinimo: 0, stockObjetivo: 0, ubicacion: '', costo: null,
+      precio: 10, proveedor: '', notas: '', publicado: true,
+    }, 'Catálogo', catalogador)).toThrow(/borrador/i)
+  })
+})
+
+describe('migración y saneamiento de catálogo', () => {
+  it('normaliza escenario legacy noche a obsidiana', () => {
+    expect(normalizeEscenario('noche')).toBe('obsidiana')
+    expect(normalizeEscenario('natural')).toBe('natural')
+    expect(normalizeEscenario('inexistente')).toBeUndefined()
+  })
+
+  it('migra productos persistidos a v11 con campos de contenido', () => {
+    const migrate = useInventoryStore.persist.getOptions().migrate as ((s: unknown, v: number) => unknown) | undefined
+    expect(migrate).toBeTypeOf('function')
+    const result = migrate!({
+      products: [{
+        id: 'p-old', codigo: 'OLD-1', nombre: 'Viejo', categoria: 'Otras', unidad: 'unidad',
+        stock: 5, stockMinimo: 1, stockObjetivo: 2, ubicacion: '', costo: null,
+        publicado: true, arquetipo: 'paquete', precio: 10, precioAnterior: null,
+        descripcionCorta: '', descripcion: '', especificaciones: [], etiquetas: [],
+        destacado: false, imagenes: [], escenario: 'noche', proveedor: '', notas: '',
+        archivado: false, creadoEn: '2026-01-01T00:00:00.000Z', actualizadoEn: '2026-01-01T00:00:00.000Z',
+      }],
+      movements: [],
+    }, 10) as { products: Product[] }
+    expect(result.products[0]?.escenario).toBe('obsidiana')
+    expect(result.products[0]).toHaveProperty('editadoPor')
+    expect(result.products[0]).toHaveProperty('contenidoEditadoEn')
+  })
+
+  it('excluye vehículos/motocicletas importados', () => {
+    const moto = product({ id: 'dj-moto', nombre: 'Sportbike 300', slug: 'sportbike-300', etiquetas: ['motorcycle'], precio: 99999 })
+    expect(sanitizeCatalogProduct(moto)).toBeNull()
+    const cleaned = cleanImportedProducts([moto, product({ id: 'p-ok', nombre: 'Lámpara' })])
+    expect(cleaned.some((p) => p.id === 'dj-moto')).toBe(false)
+  })
+
+  it('limita stock y precio anómalo de importados', () => {
+    const imported = product({ id: 'dj-1', stock: 500, stockMinimo: 90, stockObjetivo: 900, precio: 9000, precioAnterior: 12000 })
+    const sane = sanitizeCatalogProduct(imported)
+    expect(sane).not.toBeNull()
+    expect(sane!.stock).toBeGreaterThanOrEqual(0)
+    expect(sane!.stock).toBeLessThanOrEqual(60)
+    expect(sane!.precio).toBeLessThanOrEqual(5000)
+    expect(credibleStock('dj-1', 500)).toBeLessThanOrEqual(60)
   })
 })

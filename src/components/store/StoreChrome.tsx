@@ -22,6 +22,8 @@ import { useSettingsStore } from '../../logic/store/settings'
 import { cartCount, validateCart } from '../../logic/services/cart'
 import { formatPhoneDisplay, storeName } from '../../logic/services/formatters'
 import { formatMoney } from '../../logic/services/pricing'
+import { visibleCollections, type CollectionKey } from '../../logic/services/collections'
+import { useRecentStore } from '../../logic/store/recent'
 import { getAvailable } from '../../logic/services/stock'
 import { BrandMark } from '../brand/BrandMark'
 import { Popover } from '../ui/Popover'
@@ -165,7 +167,17 @@ export const StoreNav = () => {
   const prune = useCartStore((state) => state.prune)
   const products = useInventoryStore((state) => state.products)
   const orders = useOrdersStore((state) => state.orders)
-  const favoriteCount = useFavoritesStore((state) => state.ids.length)
+  const favorites = useFavoritesStore((state) => state.ids)
+  const recent = useRecentStore((state) => state.ids)
+  const favoriteCount = favorites.length
+
+  const collectionKeys = useMemo<CollectionKey[]>(() => {
+    const available: CollectionKey[] = ['ofertas', 'mas-vendidos', 'novedades']
+    return visibleCollections(available, products, { orders, favorites, recent })
+  }, [products, orders, favorites, recent])
+  const showOfertas = collectionKeys.includes('ofertas')
+  const showMasVendidos = collectionKeys.includes('mas-vendidos')
+  const showNovedades = collectionKeys.includes('novedades')
   const settings = useSettingsStore((state) => state.settings)
   const zona = useCartDraftStore((state) => state.zona)
   const entrega = useCartDraftStore((state) => state.entrega)
@@ -488,15 +500,21 @@ export const StoreNav = () => {
               <ChevronDown size={15} strokeWidth={1.8} className={megaOpen ? 'eshop-nav__chevron--open' : 'eshop-nav__chevron'} aria-hidden="true" />
             </button>
             <div className="eshop-nav__cat-links">
-              <Link className="eshop-nav__cat-link" to="/tienda?enOferta=1">
-                <Tag size={15} strokeWidth={1.8} aria-hidden="true" /> Ofertas
-              </Link>
-              <Link className="eshop-nav__cat-link" to="/tienda?orden=destacados">
-                <TrendingUp size={15} strokeWidth={1.8} aria-hidden="true" /> Más vendidos
-              </Link>
-              <Link className="eshop-nav__cat-link" to="/tienda?orden=recientes">
-                <Sparkles size={15} strokeWidth={1.8} aria-hidden="true" /> Novedades
-              </Link>
+              {showOfertas && (
+                <Link className="eshop-nav__cat-link" to="/ofertas">
+                  <Tag size={15} strokeWidth={1.8} aria-hidden="true" /> Ofertas
+                </Link>
+              )}
+              {showMasVendidos && (
+                <Link className="eshop-nav__cat-link" to="/mas-vendidos">
+                  <TrendingUp size={15} strokeWidth={1.8} aria-hidden="true" /> Más vendidos
+                </Link>
+              )}
+              {showNovedades && (
+                <Link className="eshop-nav__cat-link" to="/novedades">
+                  <Sparkles size={15} strokeWidth={1.8} aria-hidden="true" /> Novedades
+                </Link>
+              )}
             </div>
             <AnimatePresence>
               {megaOpen && (
@@ -551,7 +569,7 @@ export const StoreNav = () => {
                   </div>
                   <div className="eshop-mega__promo">
                     <span>Retiro sin costo en tienda · envío a domicilio según tu zona</span>
-                    <Link to="/tienda?enOferta=1" onClick={() => setMegaOpen(false)}>
+                    <Link to="/ofertas" onClick={() => setMegaOpen(false)}>
                       Ver ofertas <ArrowRight size={14} strokeWidth={1.8} aria-hidden="true" />
                     </Link>
                   </div>
@@ -627,9 +645,9 @@ export const StoreNav = () => {
       >
         <div className="eshop-drawer__body">
           <div className="eshop-drawer__quick">
-            <Link to="/tienda?enOferta=1" onClick={() => setMenuOpen(false)}>Ofertas</Link>
-            <Link to="/tienda?orden=destacados" onClick={() => setMenuOpen(false)}>Más vendidos</Link>
-            <Link to="/tienda?orden=recientes" onClick={() => setMenuOpen(false)}>Novedades</Link>
+            {showOfertas && <Link to="/ofertas" onClick={() => setMenuOpen(false)}>Ofertas</Link>}
+            {showMasVendidos && <Link to="/mas-vendidos" onClick={() => setMenuOpen(false)}>Más vendidos</Link>}
+            {showNovedades && <Link to="/novedades" onClick={() => setMenuOpen(false)}>Novedades</Link>}
           </div>
           <div className="eshop-drawer__groups">
             {settings.catalogo.categorias.map((category, index) => {
@@ -866,9 +884,9 @@ export const StoreFooter = () => {
             <summary className="eshop-footer__title">Comprar</summary>
             <nav className="eshop-footer__links" aria-label="Comprar">
               <Link className="eshop-footer__link" to="/tienda">Todo el catálogo</Link>
-              <Link className="eshop-footer__link" to="/tienda?enOferta=1">Ofertas</Link>
-              <Link className="eshop-footer__link" to="/tienda?orden=destacados">Más vendidos</Link>
-              <Link className="eshop-footer__link" to="/tienda?orden=recientes">Novedades</Link>
+              <Link className="eshop-footer__link" to="/ofertas">Ofertas</Link>
+              <Link className="eshop-footer__link" to="/mas-vendidos">Más vendidos</Link>
+              <Link className="eshop-footer__link" to="/novedades">Novedades</Link>
               <Link className="eshop-footer__link" to="/favoritos">Mis favoritos</Link>
             </nav>
           </details>

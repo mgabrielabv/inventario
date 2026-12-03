@@ -2,6 +2,7 @@ import { create } from 'zustand'
 import { createJSONStorage, persist } from 'zustand/middleware'
 import { initialMovements, initialProducts } from '../../data/products'
 import { AppError } from '../errors'
+import { can, denyReason } from '../services/permissions'
 import { applyMovement, buildVoidMovement } from '../services/stock'
 import { normalizeEscenario } from '../services/stage'
 import { migrateProductFacets, reclasificarImportados } from '../services/product-migrate'
@@ -10,7 +11,7 @@ import { KEYS, safeStorage } from '../services/storage'
 import { slugify } from '../services/formatters'
 import {
   ARQUETIPOS, MOTIVOS, type Arquetipo, type Movement, type MovementInput, type Product,
-  type ProductDraft,
+  type ProductDraft, type User,
 } from '../types'
 
 export interface NewMovementInput extends MovementInput { usuario: string }
@@ -18,12 +19,12 @@ export interface NewMovementInput extends MovementInput { usuario: string }
 interface InventoryStore {
   products: Product[]
   movements: Movement[]
-  addProduct: (draft: ProductDraft, usuario: string) => Product
-  updateProduct: (id: string, patch: Partial<Product>) => void
-  archiveProduct: (id: string, archivado: boolean) => void
-  deleteProduct: (id: string) => void
-  addMovement: (input: NewMovementInput) => void
-  voidMovement: (id: string, usuario: string, nota: string) => void
+  addProduct: (draft: ProductDraft, usuario: string, actor?: User | null) => Product
+  updateProduct: (id: string, patch: Partial<Product>, actor?: User | null) => void
+  archiveProduct: (id: string, archivado: boolean, actor?: User | null) => void
+  deleteProduct: (id: string, actor?: User | null) => void
+  addMovement: (input: NewMovementInput, actor?: User | null) => void
+  voidMovement: (id: string, usuario: string, nota: string, actor?: User | null) => void
   replaceAll: (products: Product[], movements: Movement[]) => void
 }
 
@@ -76,6 +77,8 @@ const normalizeProduct = (value: unknown): Product | null => {
     destacado: raw.destacado === true,
     imagenes: Array.isArray(raw.imagenes) ? raw.imagenes as string[] : [],
     escenario: normalizeEscenario(raw.escenario),
+    editadoPor: asString(raw.editadoPor) || undefined,
+    contenidoEditadoEn: asString(raw.contenidoEditadoEn) || undefined,
     proveedor: asString(raw.proveedor),
     notas: asString(raw.notas),
     archivado: raw.archivado === true,
@@ -132,7 +135,12 @@ const migrate = (persisted: unknown, version: number): InventoryStore | undefine
     return {
       ...state,
       products: cleanImportedProducts(reclasificarImportados(migrateProductFacets(
-        products.map((product) => ({ ...product, escenario: normalizeEscenario(product.escenario) })),
+        products.map((product) => ({
+          ...product,
+          escenario: normalizeEscenario(product.escenario),
+          editadoPor: product.editadoPor || undefined,
+          contenidoEditadoEn: product.contenidoEditadoEn || undefined,
+        })),
       ))),
       movements,
     } as InventoryStore
@@ -158,7 +166,18 @@ export const useInventoryStore = create<InventoryStore>()(
       products: cleanImportedProducts(initialProducts),
       movements: initialMovements,
 
-      addProduct: (draft, usuario) => {
+      addProduct: (draft, usuario, actor) => {
+        if (actor && !can(actor, 'crear:producto')) {
+          throw new AppError('PERMISSION', denyReason('crear:producto'))
+        }
+        if (actor?.role === 'Catalogador') {
+          if (draft.publicado) {
+            throw new AppError('PERMISSION', 'El catalogador solo puede crear productos en borrador')
+          }
+          if (draft.stockInicial > 0) {
+            throw new AppError('PERMISSION', denyReason('registrar:movimiento'))
+          }
+        }
         const timestamp = nowIso()
         const product: Product = {
           id: newId('prod'),
@@ -166,50 +185,111 @@ export const useInventoryStore = create<InventoryStore>()(
           slug: slugify(draft.nombre),
           nombre: draft.nombre.trim(),
           categoria: draft.categoria,
+          subcategoria: draft.subcategoria?.trim() || undefined,
+          marca: draft.marca?.trim() || undefined,
           unidad: draft.unidad,
-          stock: draft.stockInicial,
+          stock: actor?.role === 'Catalogador' ? 0 : draft.stockInicial,
           stockMinimo: draft.stockMinimo,
           stockObjetivo: draft.stockObjetivo,
           ubicacion: draft.ubicacion,
           costo: draft.costo,
-          publicado: draft.publicado ?? false,
+          publicado: actor?.role === 'Catalogador' ? false : (draft.publicado ?? false),
           arquetipo: draft.arquetipo ?? 'paquete',
           precio: draft.precio,
           precioAnterior: null,
-          descripcionCorta: '',
-          descripcion: '',
-          especificaciones: [], etiquetas: [],
-          destacado: draft.destacado ?? false, imagenes: draft.imagenes ?? [],
+          descripcionCorta: draft.descripcionCorta ?? '',
+          descripcion: draft.descripcion ?? '',
+          especificaciones: draft.especificaciones ?? [],
+          etiquetas: draft.etiquetas ?? [],
+          destacado: draft.destacado ?? false,
+          imagenes: draft.imagenes ?? [],
           escenario: draft.escenario,
+          editadoPor: usuario,
+          contenidoEditadoEn: timestamp,
           proveedor: draft.proveedor, notas: draft.notas,
           archivado: false, creadoEn: timestamp, actualizadoEn: timestamp,
         }
         set((state) => ({ products: [...state.products, product] }))
-        if (draft.stockInicial > 0) {
+        if (product.stock > 0) {
           get().addMovement({
-            productoId: product.id, tipo: 'Entrada', cantidad: draft.stockInicial,
+            productoId: product.id, tipo: 'Entrada', cantidad: product.stock,
             motivo: 'Inventario inicial', nota: 'Stock inicial del producto', usuario,
           })
         }
         return product
       },
 
-      updateProduct: (id, patch) => set((state) => ({
-        products: state.products.map((product) => {
-          if (product.id !== id) return product
-          const next = { ...product, ...patch, actualizadoEn: nowIso() }
-          return { ...next, slug: patch.nombre ? slugify(patch.nombre) : next.slug }
-        }),
-      })),
+      updateProduct: (id, patch, actor) => {
+        if (actor) {
+          const contentKeys = ['nombre', 'descripcionCorta', 'descripcion', 'especificaciones', 'etiquetas', 'imagenes', 'escenario', 'marca', 'subcategoria', 'publicado', 'destacado', 'arquetipo', 'categoria'] as const
+          const touchesContent = contentKeys.some((key) => key in patch)
+          const touchesPrice = 'precio' in patch || 'precioAnterior' in patch || 'costo' in patch
+          const touchesStock = 'stock' in patch
+          if (touchesPrice && !can(actor, 'editar:precio')) {
+            throw new AppError('PERMISSION', denyReason('editar:precio'))
+          }
+          if (touchesStock && !can(actor, 'registrar:movimiento')) {
+            throw new AppError('PERMISSION', denyReason('registrar:movimiento'))
+          }
+          if (touchesContent && !can(actor, 'editar:contenido') && !can(actor, 'editar:producto')) {
+            throw new AppError('PERMISSION', denyReason('editar:producto'))
+          }
+          if (!touchesContent && !touchesPrice && !touchesStock && !can(actor, 'editar:producto') && !can(actor, 'editar:contenido')) {
+            throw new AppError('PERMISSION', denyReason('editar:producto'))
+          }
+        }
+        set((state) => ({
+          products: state.products.map((product) => {
+            if (product.id !== id) return product
+            const nextPatch = { ...patch }
+            if (actor?.role === 'Catalogador') {
+              // El catalogador edita contenido; no modifica precio, stock ni datos operativos.
+              delete (nextPatch as Partial<Product>).precio
+              delete (nextPatch as Partial<Product>).precioAnterior
+              delete (nextPatch as Partial<Product>).costo
+              delete (nextPatch as Partial<Product>).stock
+              delete (nextPatch as Partial<Product>).stockMinimo
+              delete (nextPatch as Partial<Product>).stockObjetivo
+              delete (nextPatch as Partial<Product>).ubicacion
+              delete (nextPatch as Partial<Product>).proveedor
+              delete (nextPatch as Partial<Product>).codigo
+              delete (nextPatch as Partial<Product>).categoria
+              delete (nextPatch as Partial<Product>).unidad
+            }
+            const contentTouched = ['nombre', 'descripcionCorta', 'descripcion', 'especificaciones', 'etiquetas', 'imagenes', 'escenario', 'marca', 'subcategoria']
+              .some((key) => key in nextPatch)
+            const next: Product = {
+              ...product,
+              ...nextPatch,
+              actualizadoEn: nowIso(),
+              ...(contentTouched && actor ? { editadoPor: actor.name, contenidoEditadoEn: nowIso() } : {}),
+            }
+            return { ...next, slug: nextPatch.nombre ? slugify(nextPatch.nombre) : next.slug }
+          }),
+        }))
+      },
 
-      archiveProduct: (id, archivado) => get().updateProduct(id, { archivado }),
+      archiveProduct: (id, archivado, actor) => {
+        if (actor && !can(actor, 'archivar:producto')) {
+          throw new AppError('PERMISSION', denyReason('archivar:producto'))
+        }
+        get().updateProduct(id, { archivado }, actor)
+      },
 
-      deleteProduct: (id) => set((state) => ({
-        products: state.products.filter((p) => p.id !== id),
-        movements: state.movements.filter((m) => m.productoId !== id),
-      })),
+      deleteProduct: (id, actor) => {
+        if (actor && !can(actor, 'eliminar:producto')) {
+          throw new AppError('PERMISSION', denyReason('eliminar:producto'))
+        }
+        set((state) => ({
+          products: state.products.filter((p) => p.id !== id),
+          movements: state.movements.filter((m) => m.productoId !== id),
+        }))
+      },
 
-      addMovement: (input) => {
+      addMovement: (input, actor) => {
+        if (actor && !can(actor, 'registrar:movimiento')) {
+          throw new AppError('PERMISSION', denyReason('registrar:movimiento'))
+        }
         const product = get().products.find((p) => p.id === input.productoId)
         if (!product) throw new AppError('NOT_FOUND', 'No existe la ficha del producto', 'productoId')
         const applied = applyMovement(product, input)
@@ -226,7 +306,10 @@ export const useInventoryStore = create<InventoryStore>()(
         }))
       },
 
-      voidMovement: (id, usuario, nota) => {
+      voidMovement: (id, usuario, nota, actor) => {
+        if (actor && !can(actor, 'anular:movimiento')) {
+          throw new AppError('PERMISSION', denyReason('anular:movimiento'))
+        }
         const state = get()
         const original = state.movements.find((m) => m.id === id)
         if (!original) throw new AppError('NOT_FOUND', 'No existe el movimiento')
@@ -250,7 +333,7 @@ export const useInventoryStore = create<InventoryStore>()(
     {
       name: KEYS.inventory,
       storage: createJSONStorage(() => safeStorage),
-      version: 10,
+      version: 11,
       migrate: (persisted, version) => migrate(persisted, version) ?? ({} as InventoryStore),
       partialize: (state) => ({ products: state.products, movements: state.movements }) as InventoryStore,
     },

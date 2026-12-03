@@ -7,11 +7,19 @@ export const ESCENARIO_LABELS: Record<Escenario, string> = {
   natural: 'Natural',
   estudio: 'Estudio',
   arena: 'Arena',
-  noche: 'Noche',
+  arcilla: 'Arcilla',
+  obsidiana: 'Obsidiana',
+  burdeos: 'Burdeos',
+  aurora: 'Aurora',
+}
+
+const LEGACY_ESCENARIO: Record<string, Escenario> = {
+  noche: 'obsidiana',
 }
 
 /** Devuelve el valor conocido o `undefined` para no inventar estilos. */
-export const normalizeEscenario = (value: unknown): Escenario | undefined =>
-  typeof value === 'string' && ESCENARIOS.includes(value as Escenario)
-    ? value as Escenario
-    : undefined
+export const normalizeEscenario = (value: unknown): Escenario | undefined => {
+  if (typeof value !== 'string') return undefined
+  if (ESCENARIOS.includes(value as Escenario)) return value as Escenario
+  return LEGACY_ESCENARIO[value]
+}

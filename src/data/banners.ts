@@ -23,8 +23,8 @@ export const banners: Banner[] = [
     id: 'precios-que-convienen',
     titulo: 'Buenos precios, todos los días',
     subtitulo: 'Descubre productos con precios especiales y llévalos hoy mismo a tu carrito.',
-    cta: 'Ver productos',
-    ruta: '/tienda?categoria=Ofertas&orden=precio-asc',
+    cta: 'Ver ofertas',
+    ruta: '/ofertas',
     variante: 'arcilla',
   },
   {

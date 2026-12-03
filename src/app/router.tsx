@@ -6,6 +6,7 @@ import { LoginPage } from '../pages/auth/login-page'
 import { LandingPage } from '../pages/landing/landing-page'
 import { CartPage } from '../pages/store/cart-page'
 import { CatalogPage } from '../pages/store/catalog-page'
+import { CollectionPage } from '../pages/store/collection-page'
 import { CheckoutPage } from '../pages/store/checkout-page'
 import { FavoritesPage } from '../pages/store/favorites-page'
 import { HomePage } from '../pages/store/home-page'
@@ -42,6 +43,9 @@ export const router = createHashRouter([
     children: [
       { path: 'inicio', element: <CustomerRoute><HomePage /></CustomerRoute> },
       { path: 'tienda', element: <CustomerRoute><CatalogPage /></CustomerRoute> },
+      { path: 'ofertas', element: <CustomerRoute><CollectionPage collectionKey="ofertas" /></CustomerRoute> },
+      { path: 'mas-vendidos', element: <CustomerRoute><CollectionPage collectionKey="mas-vendidos" /></CustomerRoute> },
+      { path: 'novedades', element: <CustomerRoute><CollectionPage collectionKey="novedades" /></CustomerRoute> },
       { path: 'tienda/:slug', element: <CustomerRoute><ProductPage /></CustomerRoute> },
       { path: 'carrito', element: <CustomerRoute><CartPage /></CustomerRoute> },
       { path: 'pagar', element: <CustomerRoute><CheckoutPage /></CustomerRoute> },
@@ -81,15 +85,15 @@ export const router = createHashRouter([
     element: <ProtectedRoute><AdminLayout /></ProtectedRoute>,
     children: [
       { index: true, element: <AdminDashboardPage /> },
-      { path: 'inventario', element: <AdminInventoryPage /> },
-      { path: 'movimientos', element: <AdminMovementsPage /> },
-      { path: 'pedidos', element: <AdminOrdersPage /> },
+      { path: 'inventario', element: <PermissionRoute permission="editar:contenido"><AdminInventoryPage /></PermissionRoute> },
+      { path: 'movimientos', element: <PermissionRoute permission="registrar:movimiento"><AdminMovementsPage /></PermissionRoute> },
+      { path: 'pedidos', element: <PermissionRoute permission="avanzar:pedido"><AdminOrdersPage /></PermissionRoute> },
       {
         path: 'clientes',
         element: <PermissionRoute permission="ver:clientes"><AdminCustomersPage /></PermissionRoute>,
       },
-      { path: 'reposicion', element: <AdminReplenishmentPage /> },
-      { path: 'reportes', element: <AdminReportsPage /> },
+      { path: 'reposicion', element: <PermissionRoute permission="registrar:movimiento"><AdminReplenishmentPage /></PermissionRoute> },
+      { path: 'reportes', element: <PermissionRoute permission="ver:reportes"><AdminReportsPage /></PermissionRoute> },
       {
         path: 'configuracion',
         element: <PermissionRoute permission="configurar"><AdminSettingsPage /></PermissionRoute>,

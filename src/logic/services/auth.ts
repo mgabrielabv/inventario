@@ -30,13 +30,27 @@ const demoUsers: StoredUser[] = [
     passwordHash: '04f102745831d6142633e63d90c704f5825b6102af8fb44b37d9383febb0cf3d',
     active: true, creadoEn: '2026-01-01T00:00:00.000Z',
   },
+  {
+    id: 'u-catalogo', username: 'catalogo', name: 'Catálogo', role: 'Catalogador',
+    salt: 'inv-catalogo-2026',
+    passwordHash: '3930996feb56cb5ebf592deb3f150f297bef8c1cabcbec681ffb7f042e910b50',
+    active: true, creadoEn: '2026-01-01T00:00:00.000Z',
+  },
 ]
 
+/** Siembra idempotente: añade cuentas demo faltantes sin tocar usuarios ni auditoría. */
 export const getUsers = (): StoredUser[] => {
   const stored = readJson<StoredUser[] | null>(KEYS.users, null)
-  if (Array.isArray(stored) && stored.length > 0) return stored
-  writeJson(KEYS.users, demoUsers)
-  return demoUsers
+  if (!Array.isArray(stored) || stored.length === 0) {
+    writeJson(KEYS.users, demoUsers)
+    return demoUsers
+  }
+  const known = new Set(stored.map((user) => user.id || user.username))
+  const missing = demoUsers.filter((demo) => !known.has(demo.id) && !known.has(demo.username))
+  if (missing.length === 0) return stored
+  const merged = [...stored, ...missing]
+  writeJson(KEYS.users, merged)
+  return merged
 }
 
 export const saveUsers = (users: StoredUser[]): void => writeJson(KEYS.users, users)
@@ -73,7 +87,7 @@ export const authenticate = async (username: string, password: string): Promise<
   return { id: user.id, username: user.username, name: user.name, role: user.role }
 }
 
-const ROLES: UserRole[] = ['Administrador', 'Operador']
+const ROLES: UserRole[] = ['Administrador', 'Operador', 'Catalogador']
 
 export const isUser = (value: unknown): value is User => {
   if (typeof value !== 'object' || value === null) return false
