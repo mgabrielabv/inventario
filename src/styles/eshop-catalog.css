@@ -350,6 +350,7 @@
 /* --- Rejilla -------------------------------------------------------------- */
 
 .eshop-grid {
+  container-type: inline-size;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(208px, 1fr));
   gap: var(--s5);

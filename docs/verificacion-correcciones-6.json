@@ -1,0 +1,592 @@
+{
+  "total": 117,
+  "passed": 116,
+  "failed": 1,
+  "checks": [
+    {
+      "name": "1.nav@320 no desborde",
+      "pass": true,
+      "detail": "overflow=0"
+    },
+    {
+      "name": "1.nav@320 rejilla",
+      "pass": true,
+      "detail": "136px 0px 136px"
+    },
+    {
+      "name": "1.nav@320 logo=hero x",
+      "pass": true,
+      "detail": "16 vs 16"
+    },
+    {
+      "name": "1.nav@320 monograma 36",
+      "pass": true,
+      "detail": "36x36"
+    },
+    {
+      "name": "1.nav@320 centros ≤1",
+      "pass": true,
+      "detail": "[28,28,28]"
+    },
+    {
+      "name": "1.nav@320 progreso",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "1.nav@320 CTA+menú caben",
+      "pass": true,
+      "detail": "cta.right=252 menu.x=260"
+    },
+    {
+      "name": "1.nav@360 no desborde",
+      "pass": true,
+      "detail": "overflow=0"
+    },
+    {
+      "name": "1.nav@360 rejilla",
+      "pass": true,
+      "detail": "156px 0px 156px"
+    },
+    {
+      "name": "1.nav@360 logo=hero x",
+      "pass": true,
+      "detail": "16 vs 16"
+    },
+    {
+      "name": "1.nav@360 monograma 36",
+      "pass": true,
+      "detail": "36x36"
+    },
+    {
+      "name": "1.nav@360 centros ≤1",
+      "pass": true,
+      "detail": "[28,28,28]"
+    },
+    {
+      "name": "1.nav@360 progreso",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "1.nav@360 CTA+menú caben",
+      "pass": true,
+      "detail": "cta.right=292 menu.x=300"
+    },
+    {
+      "name": "1.nav@390 no desborde",
+      "pass": true,
+      "detail": "overflow=0"
+    },
+    {
+      "name": "1.nav@390 rejilla",
+      "pass": true,
+      "detail": "171px 0px 171px"
+    },
+    {
+      "name": "1.nav@390 logo=hero x",
+      "pass": true,
+      "detail": "16 vs 16"
+    },
+    {
+      "name": "1.nav@390 monograma 36",
+      "pass": true,
+      "detail": "36x36"
+    },
+    {
+      "name": "1.nav@390 centros ≤1",
+      "pass": true,
+      "detail": "[28,28,28]"
+    },
+    {
+      "name": "1.nav@390 progreso",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "1.nav@390 CTA+menú caben",
+      "pass": true,
+      "detail": "cta.right=322 menu.x=330"
+    },
+    {
+      "name": "1.nav@430 no desborde",
+      "pass": true,
+      "detail": "overflow=0"
+    },
+    {
+      "name": "1.nav@430 rejilla",
+      "pass": true,
+      "detail": "189.797px 0px 189.797px"
+    },
+    {
+      "name": "1.nav@430 logo=hero x",
+      "pass": true,
+      "detail": "17.2 vs 17.2"
+    },
+    {
+      "name": "1.nav@430 monograma 36",
+      "pass": true,
+      "detail": "36x36"
+    },
+    {
+      "name": "1.nav@430 centros ≤1",
+      "pass": true,
+      "detail": "[28,28,28]"
+    },
+    {
+      "name": "1.nav@430 progreso",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "1.nav@430 CTA+menú caben",
+      "pass": true,
+      "detail": "cta.right=360.79999999999995 menu.x=368.8"
+    },
+    {
+      "name": "1.nav@768 no desborde",
+      "pass": true,
+      "detail": "overflow=0"
+    },
+    {
+      "name": "1.nav@768 rejilla",
+      "pass": true,
+      "detail": "156.469px 369.594px 156.484px"
+    },
+    {
+      "name": "1.nav@768 logo=hero x",
+      "pass": true,
+      "detail": "30.7 vs 30.7"
+    },
+    {
+      "name": "1.nav@768 monograma 36",
+      "pass": true,
+      "detail": "36x36"
+    },
+    {
+      "name": "1.nav@768 centros ≤1",
+      "pass": true,
+      "detail": "[32,32]"
+    },
+    {
+      "name": "1.nav@768 progreso",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "1.nav@1280 no desborde",
+      "pass": true,
+      "detail": "overflow=0"
+    },
+    {
+      "name": "1.nav@1280 rejilla",
+      "pass": true,
+      "detail": "403.203px 369.594px 403.203px"
+    },
+    {
+      "name": "1.nav@1280 logo=hero x",
+      "pass": true,
+      "detail": "40 vs 40"
+    },
+    {
+      "name": "1.nav@1280 monograma 36",
+      "pass": true,
+      "detail": "36x36"
+    },
+    {
+      "name": "1.nav@1280 centros ≤1",
+      "pass": true,
+      "detail": "[32,32]"
+    },
+    {
+      "name": "1.nav@1280 progreso",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "1.nav@1440 no desborde",
+      "pass": true,
+      "detail": "overflow=0"
+    },
+    {
+      "name": "1.nav@1440 rejilla",
+      "pass": true,
+      "detail": "403.203px 369.594px 403.203px"
+    },
+    {
+      "name": "1.nav@1440 logo=hero x",
+      "pass": true,
+      "detail": "120 vs 120"
+    },
+    {
+      "name": "1.nav@1440 monograma 36",
+      "pass": true,
+      "detail": "36x36"
+    },
+    {
+      "name": "1.nav@1440 centros ≤1",
+      "pass": true,
+      "detail": "[32,32]"
+    },
+    {
+      "name": "1.nav@1440 progreso",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "1.nav@1920 no desborde",
+      "pass": true,
+      "detail": "overflow=0"
+    },
+    {
+      "name": "1.nav@1920 rejilla",
+      "pass": true,
+      "detail": "403.203px 369.594px 403.203px"
+    },
+    {
+      "name": "1.nav@1920 logo=hero x",
+      "pass": true,
+      "detail": "360 vs 360"
+    },
+    {
+      "name": "1.nav@1920 monograma 36",
+      "pass": true,
+      "detail": "36x36"
+    },
+    {
+      "name": "1.nav@1920 centros ≤1",
+      "pass": true,
+      "detail": "[32,32]"
+    },
+    {
+      "name": "1.nav@1920 progreso",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "1.menu abre hoja",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "1.menu bloquea scroll",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "1.menu enlaces grandes",
+      "pass": true,
+      "detail": "[\"01Escaparate\",\"02Cómo funciona\",\"03Departamentos\"]"
+    },
+    {
+      "name": "1.menu sin desborde",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "1.menu Esc cierra",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "2.bento@320 7 tarjetas",
+      "pass": true,
+      "detail": "7"
+    },
+    {
+      "name": "2.bento@320 sin celdas vacías",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "2.bento@320 con ilustración",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "2.bento@320 ilustración ≥55%",
+      "pass": true,
+      "detail": "[\"172/291.8\",\"140/257.5\",\"140/257.5\",\"140/257.5\",\"140/257.5\",\"140/240.1\",\"140/257.5\"]"
+    },
+    {
+      "name": "2.bento@320 sin desborde",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "2.bento@390 7 tarjetas",
+      "pass": true,
+      "detail": "7"
+    },
+    {
+      "name": "2.bento@390 sin celdas vacías",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "2.bento@390 con ilustración",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "2.bento@390 ilustración ≥55%",
+      "pass": true,
+      "detail": "[\"172/291.8\",\"140/240.1\",\"140/257.5\",\"140/240.1\",\"140/257.5\",\"140/240.1\",\"140/240.1\"]"
+    },
+    {
+      "name": "2.bento@390 sin desborde",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "2.bento@768 7 tarjetas",
+      "pass": true,
+      "detail": "7"
+    },
+    {
+      "name": "2.bento@768 sin celdas vacías",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "2.bento@768 con ilustración",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "2.bento@768 ilustración ≥55%",
+      "pass": false,
+      "detail": "[\"382.5/505.8\",\"140/317.8\",\"349.2/505.8\",\"328/484.6\",\"140/296.6\",\"157.4/296.6\",\"140/296.6\"]"
+    },
+    {
+      "name": "2.bento@768 sin desborde",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "2.bento@1440 7 tarjetas",
+      "pass": true,
+      "detail": "7"
+    },
+    {
+      "name": "2.bento@1440 sin celdas vacías",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "2.bento@1440 con ilustración",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "2.bento@1440 ilustración ≥55%",
+      "pass": true,
+      "detail": "[\"348.7/475.4\",\"140/287.4\",\"353.3/475.4\",\"328/450.1\",\"140/262.1\",\"157.4/262.1\",\"140/262.1\"]"
+    },
+    {
+      "name": "2.bento@1440 sin desborde",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "2.bento@1920 7 tarjetas",
+      "pass": true,
+      "detail": "7"
+    },
+    {
+      "name": "2.bento@1920 sin celdas vacías",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "2.bento@1920 con ilustración",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "2.bento@1920 ilustración ≥55%",
+      "pass": true,
+      "detail": "[\"348.7/475.4\",\"140/287.4\",\"353.3/475.4\",\"328/450.1\",\"140/262.1\",\"157.4/262.1\",\"140/262.1\"]"
+    },
+    {
+      "name": "2.bento@1920 sin desborde",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "3.paso2 carrito 48",
+      "pass": true,
+      "detail": "{\"w\":48,\"h\":48}"
+    },
+    {
+      "name": "3.paso2 insignia",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "3.paso2 vuelo foto",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "3.paso2 RollingNumber",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "3.paso3 4 nodos",
+      "pass": true,
+      "detail": "4"
+    },
+    {
+      "name": "3.paso3 etiquetas disjuntas",
+      "pass": true,
+      "detail": "[{\"l\":970,\"r\":1046},{\"l\":1050,\"r\":1126},{\"l\":1130,\"r\":1206},{\"l\":1210,\"r\":1286}]"
+    },
+    {
+      "name": "3.paso3 ghost ≤.15",
+      "pass": true,
+      "detail": "0.12"
+    },
+    {
+      "name": "4.ofertas ≤24",
+      "pass": true,
+      "detail": "24"
+    },
+    {
+      "name": "4.ofertas hero",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "4.ofertas contador",
+      "pass": true,
+      "detail": "24 productos vs 24"
+    },
+    {
+      "name": "4.ofertas ver todo",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "4.ofertas sin desborde",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "4.mas-vendidos ≤24",
+      "pass": true,
+      "detail": "22"
+    },
+    {
+      "name": "4.mas-vendidos hero",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "4.mas-vendidos contador",
+      "pass": true,
+      "detail": "22 productos vs 22"
+    },
+    {
+      "name": "4.mas-vendidos ver todo",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "4.mas-vendidos sin desborde",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "4.novedades ≤24",
+      "pass": true,
+      "detail": "24"
+    },
+    {
+      "name": "4.novedades hero",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "4.novedades contador",
+      "pass": true,
+      "detail": "24 productos vs 24"
+    },
+    {
+      "name": "4.novedades ver todo",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "4.novedades sin desborde",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "5.sin franja roja",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "5.altura ≤112",
+      "pass": true,
+      "detail": "110"
+    },
+    {
+      "name": "5.control ≤48",
+      "pass": true,
+      "detail": "46"
+    },
+    {
+      "name": "5.chip 40",
+      "pass": true,
+      "detail": "40"
+    },
+    {
+      "name": "5.Caracas una vez",
+      "pass": true,
+      "detail": "1"
+    },
+    {
+      "name": "5.tema en iconos",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "5.sin desborde",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "7.caja 22x22",
+      "pass": true,
+      "detail": "22x22"
+    },
+    {
+      "name": "7.área ≥44",
+      "pass": true,
+      "detail": "44x44"
+    },
+    {
+      "name": "7.texto alineado ±2",
+      "pass": true,
+      "detail": "878 vs 878"
+    },
+    {
+      "name": "7.enlaces términos",
+      "pass": true,
+      "detail": "2"
+    },
+    {
+      "name": "8.BoxStack render",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "10.barrido landing sin desborde",
+      "pass": true,
+      "detail": "0 fallos"
+    }
+  ]
+}

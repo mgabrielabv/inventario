@@ -369,7 +369,7 @@
   transition: border-color var(--motion-fast, 180ms) ease, background var(--motion-fast, 180ms) ease, box-shadow var(--motion-fast, 180ms) ease;
 }
 .checkbox.is-checked .checkbox__box { border-color: var(--primary); background: var(--primary); }
-.checkbox.is-invalid .checkbox__box { border-color: var(--status-critical, #890000); }
+.checkbox.is-invalid .checkbox__box { border-color: var(--status-critical); }
 .checkbox__input:focus-visible + .checkbox__box {
   outline: 3px solid var(--focus-ring);
   outline-offset: 2px;

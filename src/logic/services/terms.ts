@@ -1,3 +1,5 @@
+import { BRAND } from '../../config/brand'
+
 /** Versión de términos y condiciones. Se guarda con el pedido aceptado. */
 export const TERMS_VERSION = '2026-12-03.1'
 export const TERMS_UPDATED = '2026-12-03'
@@ -9,7 +11,7 @@ export const TERMS_SECTIONS: TermsSection[] = [
   {
     title: '1. Naturaleza de la demo',
     body:
-      'Ivoria es una demostración. El pago es simulado: no se realiza ningún cobro real ' +
+      `${BRAND.name} es una demostración. El pago es simulado: no se realiza ningún cobro real ` +
       'ni se procesa dinero. Todos los datos se guardan solo en tu navegador (localStorage/IndexedDB); ' +
       'no se envían a servidores externos.',
   },
@@ -39,7 +41,7 @@ export const TERMS_SECTIONS: TermsSection[] = [
   },
   {
     title: '6. Contacto',
-    body: 'Puedes escribirnos a hola@ivoria.com para cualquier duda sobre estos términos.',
+    body: `Puedes escribirnos a ${BRAND.supportEmail} para cualquier duda sobre estos términos.`,
   },
 ]
 
@@ -58,6 +60,6 @@ export const PRIVACY_SECTIONS: TermsSection[] = [
     title: 'Tus derechos',
     body:
       'Puedes borrar los datos borrando el almacenamiento del sitio o usando el restablecimiento de la ' +
-      'demo. Puedes consultarnos en hola@ivoria.com.',
+      `demo. Puedes consultarnos en ${BRAND.supportEmail}.`,
   },
 ]

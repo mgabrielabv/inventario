@@ -549,6 +549,7 @@
 
 .landing-bento { padding-block: var(--section-y); }
 .landing-bento__surface {
+  container-type: inline-size;
   --bento-x: 50%;
   --bento-y: 50%;
   position: relative;
@@ -606,7 +607,7 @@
   z-index: 0;
   display: flex;
   flex: 1 1 auto;
-  min-height: 92px;
+  min-height: 140px;
   align-items: center;
   justify-content: center;
   gap: var(--s3);
@@ -626,7 +627,7 @@
   margin: 0;
   max-width: 40ch;
   color: var(--text-2);
-  font-size: 13px;
+  font-size: 12px;
   line-height: 1.45;
 }
 .landing-bento__card--a h3 { font-size: clamp(20px, 3vw, 26px); }
