@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-26T22:43:25.932Z",
+  "generatedAt": "2026-12-03T19:07:53.454Z",
   "viewports": [
     {
       "name": "320x568",
@@ -102,7 +102,7 @@
           "right": 352
         },
         {
-          "el": "li «Accesorios68 productos»",
+          "el": "li «Accesorios63 productos»",
           "left": 282,
           "right": 531
         }
@@ -217,11 +217,6 @@
           "el": "span.eshop-card__shine",
           "left": -25,
           "right": 34
-        },
-        {
-          "el": "span.eshop-card__shine",
-          "left": -25,
-          "right": 34
         }
       ],
       "clipped": [],
@@ -247,7 +242,13 @@
       "overflowPx": 0,
       "overflowing": [],
       "clipped": [],
-      "smallTargets": [],
+      "smallTargets": [
+        {
+          "el": "button.order-box__copy «Copiar código IVO-2026-000001»",
+          "w": 87,
+          "h": 43
+        }
+      ],
       "smallFields": [],
       "covered": [],
       "cls": 0,
@@ -389,8 +390,8 @@
       "smallFields": [],
       "covered": [],
       "cls": 0,
-      "longTasks": 6,
-      "maxTask": 5588
+      "longTasks": 4,
+      "maxTask": 2386
     },
     "320x568|light|admin-pedidos": {
       "overflowPx": 0,
@@ -432,7 +433,7 @@
       "covered": [],
       "cls": 0,
       "longTasks": 1,
-      "maxTask": 877
+      "maxTask": 443
     },
     "320x568|light|admin-config": {
       "overflowPx": 0,
@@ -505,7 +506,7 @@
           "right": 352
         },
         {
-          "el": "li «Accesorios68 productos»",
+          "el": "li «Accesorios63 productos»",
           "left": 282,
           "right": 531
         }
@@ -620,11 +621,6 @@
           "el": "span.eshop-card__shine",
           "left": -25,
           "right": 34
-        },
-        {
-          "el": "span.eshop-card__shine",
-          "left": -25,
-          "right": 34
         }
       ],
       "clipped": [],
@@ -650,7 +646,13 @@
       "overflowPx": 0,
       "overflowing": [],
       "clipped": [],
-      "smallTargets": [],
+      "smallTargets": [
+        {
+          "el": "button.order-box__copy «Copiar código IVO-2026-000001»",
+          "w": 87,
+          "h": 43
+        }
+      ],
       "smallFields": [],
       "covered": [],
       "cls": 0,
@@ -792,8 +794,8 @@
       "smallFields": [],
       "covered": [],
       "cls": 0,
-      "longTasks": 6,
-      "maxTask": 5379
+      "longTasks": 4,
+      "maxTask": 2257
     },
     "320x568|dark|admin-pedidos": {
       "overflowPx": 0,
@@ -835,7 +837,7 @@
       "covered": [],
       "cls": 0,
       "longTasks": 1,
-      "maxTask": 876
+      "maxTask": 420
     },
     "320x568|dark|admin-config": {
       "overflowPx": 0,
@@ -1023,11 +1025,6 @@
           "el": "span.eshop-card__shine",
           "left": -25,
           "right": 34
-        },
-        {
-          "el": "span.eshop-card__shine",
-          "left": -25,
-          "right": 34
         }
       ],
       "clipped": [],
@@ -1053,7 +1050,13 @@
       "overflowPx": 0,
       "overflowing": [],
       "clipped": [],
-      "smallTargets": [],
+      "smallTargets": [
+        {
+          "el": "button.order-box__copy «Copiar código IVO-2026-000001»",
+          "w": 87,
+          "h": 43
+        }
+      ],
       "smallFields": [],
       "covered": [],
       "cls": 0,
@@ -1200,8 +1203,8 @@
       "smallFields": [],
       "covered": [],
       "cls": 0,
-      "longTasks": 6,
-      "maxTask": 6034
+      "longTasks": 5,
+      "maxTask": 2472
     },
     "360x740|light|admin-pedidos": {
       "overflowPx": 0,
@@ -1243,7 +1246,7 @@
       "covered": [],
       "cls": 0,
       "longTasks": 1,
-      "maxTask": 896
+      "maxTask": 524
     },
     "360x740|light|admin-config": {
       "overflowPx": 0,
@@ -1431,11 +1434,6 @@
           "el": "span.eshop-card__shine",
           "left": -25,
           "right": 34
-        },
-        {
-          "el": "span.eshop-card__shine",
-          "left": -25,
-          "right": 34
         }
       ],
       "clipped": [],
@@ -1461,7 +1459,13 @@
       "overflowPx": 0,
       "overflowing": [],
       "clipped": [],
-      "smallTargets": [],
+      "smallTargets": [
+        {
+          "el": "button.order-box__copy «Copiar código IVO-2026-000001»",
+          "w": 87,
+          "h": 43
+        }
+      ],
       "smallFields": [],
       "covered": [],
       "cls": 0,
@@ -1609,7 +1613,7 @@
       "covered": [],
       "cls": 0,
       "longTasks": 5,
-      "maxTask": 5022
+      "maxTask": 2260
     },
     "360x740|dark|admin-pedidos": {
       "overflowPx": 0,
@@ -1651,7 +1655,7 @@
       "covered": [],
       "cls": 0,
       "longTasks": 1,
-      "maxTask": 882
+      "maxTask": 438
     },
     "360x740|dark|admin-config": {
       "overflowPx": 0,
@@ -1776,8 +1780,8 @@
       "smallFields": [],
       "covered": [],
       "cls": 0,
-      "longTasks": 1,
-      "maxTask": 388
+      "longTasks": 0,
+      "maxTask": 0
     },
     "390x844|light|catalogo": {
       "overflowPx": 0,
@@ -1839,11 +1843,6 @@
           "el": "span.eshop-card__shine",
           "left": -25,
           "right": 34
-        },
-        {
-          "el": "span.eshop-card__shine",
-          "left": -25,
-          "right": 34
         }
       ],
       "clipped": [],
@@ -1869,7 +1868,13 @@
       "overflowPx": 0,
       "overflowing": [],
       "clipped": [],
-      "smallTargets": [],
+      "smallTargets": [
+        {
+          "el": "button.order-box__copy «Copiar código IVO-2026-000001»",
+          "w": 87,
+          "h": 43
+        }
+      ],
       "smallFields": [],
       "covered": [],
       "cls": 0,
@@ -2016,8 +2021,8 @@
       "smallFields": [],
       "covered": [],
       "cls": 0,
-      "longTasks": 6,
-      "maxTask": 5144
+      "longTasks": 4,
+      "maxTask": 2274
     },
     "390x844|light|admin-pedidos": {
       "overflowPx": 0,
@@ -2059,7 +2064,7 @@
       "covered": [],
       "cls": 0,
       "longTasks": 1,
-      "maxTask": 799
+      "maxTask": 416
     },
     "390x844|light|admin-config": {
       "overflowPx": 0,
@@ -2247,11 +2252,6 @@
           "el": "span.eshop-card__shine",
           "left": -25,
           "right": 34
-        },
-        {
-          "el": "span.eshop-card__shine",
-          "left": -25,
-          "right": 34
         }
       ],
       "clipped": [],
@@ -2277,7 +2277,13 @@
       "overflowPx": 0,
       "overflowing": [],
       "clipped": [],
-      "smallTargets": [],
+      "smallTargets": [
+        {
+          "el": "button.order-box__copy «Copiar código IVO-2026-000001»",
+          "w": 87,
+          "h": 43
+        }
+      ],
       "smallFields": [],
       "covered": [],
       "cls": 0,
@@ -2424,8 +2430,8 @@
       "smallFields": [],
       "covered": [],
       "cls": 0,
-      "longTasks": 6,
-      "maxTask": 5633
+      "longTasks": 4,
+      "maxTask": 2249
     },
     "390x844|dark|admin-pedidos": {
       "overflowPx": 0,
@@ -2467,7 +2473,7 @@
       "covered": [],
       "cls": 0,
       "longTasks": 1,
-      "maxTask": 967
+      "maxTask": 425
     },
     "390x844|dark|admin-config": {
       "overflowPx": 0,
@@ -2592,8 +2598,8 @@
       "smallFields": [],
       "covered": [],
       "cls": 0,
-      "longTasks": 1,
-      "maxTask": 375
+      "longTasks": 0,
+      "maxTask": 0
     },
     "412x915|light|catalogo": {
       "overflowPx": 0,
@@ -2655,11 +2661,6 @@
           "el": "span.eshop-card__shine",
           "left": -25,
           "right": 34
-        },
-        {
-          "el": "span.eshop-card__shine",
-          "left": -25,
-          "right": 34
         }
       ],
       "clipped": [],
@@ -2685,7 +2686,13 @@
       "overflowPx": 0,
       "overflowing": [],
       "clipped": [],
-      "smallTargets": [],
+      "smallTargets": [
+        {
+          "el": "button.order-box__copy «Copiar código IVO-2026-000001»",
+          "w": 87,
+          "h": 43
+        }
+      ],
       "smallFields": [],
       "covered": [],
       "cls": 0,
@@ -2833,7 +2840,7 @@
       "covered": [],
       "cls": 0,
       "longTasks": 5,
-      "maxTask": 5263
+      "maxTask": 2291
     },
     "412x915|light|admin-pedidos": {
       "overflowPx": 0,
@@ -2874,8 +2881,8 @@
       "smallFields": [],
       "covered": [],
       "cls": 0,
-      "longTasks": 0,
-      "maxTask": 0
+      "longTasks": 1,
+      "maxTask": 446
     },
     "412x915|light|admin-config": {
       "overflowPx": 0,
@@ -3063,11 +3070,6 @@
           "el": "span.eshop-card__shine",
           "left": -25,
           "right": 34
-        },
-        {
-          "el": "span.eshop-card__shine",
-          "left": -25,
-          "right": 34
         }
       ],
       "clipped": [],
@@ -3093,7 +3095,13 @@
       "overflowPx": 0,
       "overflowing": [],
       "clipped": [],
-      "smallTargets": [],
+      "smallTargets": [
+        {
+          "el": "button.order-box__copy «Copiar código IVO-2026-000001»",
+          "w": 87,
+          "h": 43
+        }
+      ],
       "smallFields": [],
       "covered": [],
       "cls": 0,
@@ -3241,7 +3249,7 @@
       "covered": [],
       "cls": 0,
       "longTasks": 5,
-      "maxTask": 5569
+      "maxTask": 2333
     },
     "412x915|dark|admin-pedidos": {
       "overflowPx": 0,
@@ -3282,8 +3290,8 @@
       "smallFields": [],
       "covered": [],
       "cls": 0,
-      "longTasks": 0,
-      "maxTask": 0
+      "longTasks": 1,
+      "maxTask": 428
     },
     "412x915|dark|admin-config": {
       "overflowPx": 0,
@@ -3471,11 +3479,6 @@
           "el": "span.eshop-card__shine",
           "left": -25,
           "right": 34
-        },
-        {
-          "el": "span.eshop-card__shine",
-          "left": -25,
-          "right": 34
         }
       ],
       "clipped": [],
@@ -3501,7 +3504,13 @@
       "overflowPx": 0,
       "overflowing": [],
       "clipped": [],
-      "smallTargets": [],
+      "smallTargets": [
+        {
+          "el": "button.order-box__copy «Copiar código IVO-2026-000001»",
+          "w": 87,
+          "h": 43
+        }
+      ],
       "smallFields": [],
       "covered": [],
       "cls": 0,
@@ -3648,8 +3657,8 @@
       "smallFields": [],
       "covered": [],
       "cls": 0,
-      "longTasks": 6,
-      "maxTask": 5373
+      "longTasks": 4,
+      "maxTask": 2336
     },
     "430x932|light|admin-pedidos": {
       "overflowPx": 0,
@@ -3690,8 +3699,8 @@
       "smallFields": [],
       "covered": [],
       "cls": 0,
-      "longTasks": 0,
-      "maxTask": 0
+      "longTasks": 1,
+      "maxTask": 431
     },
     "430x932|light|admin-config": {
       "overflowPx": 0,
@@ -3816,8 +3825,8 @@
       "smallFields": [],
       "covered": [],
       "cls": 0,
-      "longTasks": 1,
-      "maxTask": 350
+      "longTasks": 0,
+      "maxTask": 0
     },
     "430x932|dark|catalogo": {
       "overflowPx": 0,
@@ -3879,11 +3888,6 @@
           "el": "span.eshop-card__shine",
           "left": -25,
           "right": 34
-        },
-        {
-          "el": "span.eshop-card__shine",
-          "left": -25,
-          "right": 34
         }
       ],
       "clipped": [],
@@ -3909,7 +3913,13 @@
       "overflowPx": 0,
       "overflowing": [],
       "clipped": [],
-      "smallTargets": [],
+      "smallTargets": [
+        {
+          "el": "button.order-box__copy «Copiar código IVO-2026-000001»",
+          "w": 87,
+          "h": 43
+        }
+      ],
       "smallFields": [],
       "covered": [],
       "cls": 0,
@@ -4056,8 +4066,8 @@
       "smallFields": [],
       "covered": [],
       "cls": 0,
-      "longTasks": 6,
-      "maxTask": 5164
+      "longTasks": 3,
+      "maxTask": 2265
     },
     "430x932|dark|admin-pedidos": {
       "overflowPx": 0,
@@ -4168,13 +4178,13 @@
         },
         {
           "el": "li «Hogar y cocina63 productos»",
-          "left": 700,
-          "right": 912
+          "left": 718,
+          "right": 930
         },
         {
           "el": "a.landing-department «Hogar y cocina63 productos»",
-          "left": 700,
-          "right": 912
+          "left": 718,
+          "right": 930
         }
       ],
       "clipped": [],
@@ -4297,7 +4307,13 @@
       "overflowPx": 0,
       "overflowing": [],
       "clipped": [],
-      "smallTargets": [],
+      "smallTargets": [
+        {
+          "el": "button.order-box__copy «Copiar código IVO-2026-000001»",
+          "w": 87,
+          "h": 43
+        }
+      ],
       "smallFields": [],
       "covered": [],
       "cls": 0,
@@ -4440,7 +4456,7 @@
       "covered": [],
       "cls": 0,
       "longTasks": 6,
-      "maxTask": 5936
+      "maxTask": 2247
     },
     "844x390|light|admin-pedidos": {
       "overflowPx": 0,
@@ -4482,7 +4498,7 @@
       "covered": [],
       "cls": 0,
       "longTasks": 1,
-      "maxTask": 896
+      "maxTask": 446
     },
     "844x390|light|admin-config": {
       "overflowPx": 0,
@@ -4551,13 +4567,13 @@
         },
         {
           "el": "li «Hogar y cocina63 productos»",
-          "left": 700,
-          "right": 912
+          "left": 718,
+          "right": 930
         },
         {
           "el": "a.landing-department «Hogar y cocina63 productos»",
-          "left": 700,
-          "right": 912
+          "left": 718,
+          "right": 930
         }
       ],
       "clipped": [],
@@ -4607,8 +4623,8 @@
       "smallFields": [],
       "covered": [],
       "cls": 0,
-      "longTasks": 1,
-      "maxTask": 410
+      "longTasks": 0,
+      "maxTask": 0
     },
     "844x390|dark|catalogo": {
       "overflowPx": 0,
@@ -4680,7 +4696,13 @@
       "overflowPx": 0,
       "overflowing": [],
       "clipped": [],
-      "smallTargets": [],
+      "smallTargets": [
+        {
+          "el": "button.order-box__copy «Copiar código IVO-2026-000001»",
+          "w": 87,
+          "h": 43
+        }
+      ],
       "smallFields": [],
       "covered": [],
       "cls": 0,
@@ -4823,7 +4845,7 @@
       "covered": [],
       "cls": 0,
       "longTasks": 6,
-      "maxTask": 6754
+      "maxTask": 2343
     },
     "844x390|dark|admin-pedidos": {
       "overflowPx": 0,
@@ -4865,7 +4887,7 @@
       "covered": [],
       "cls": 0,
       "longTasks": 1,
-      "maxTask": 743
+      "maxTask": 421
     },
     "844x390|dark|admin-config": {
       "overflowPx": 0,
@@ -4934,13 +4956,13 @@
         },
         {
           "el": "li «Hogar y cocina63 productos»",
-          "left": 700,
-          "right": 912
+          "left": 715,
+          "right": 927
         },
         {
           "el": "a.landing-department «Hogar y cocina63 productos»",
-          "left": 700,
-          "right": 912
+          "left": 715,
+          "right": 927
         }
       ],
       "clipped": [],
@@ -4990,8 +5012,8 @@
       "smallFields": [],
       "covered": [],
       "cls": 0,
-      "longTasks": 1,
-      "maxTask": 365
+      "longTasks": 0,
+      "maxTask": 0
     },
     "768x1024|light|catalogo": {
       "overflowPx": 0,
@@ -5063,7 +5085,13 @@
       "overflowPx": 0,
       "overflowing": [],
       "clipped": [],
-      "smallTargets": [],
+      "smallTargets": [
+        {
+          "el": "button.order-box__copy «Copiar código IVO-2026-000001»",
+          "w": 87,
+          "h": 43
+        }
+      ],
       "smallFields": [],
       "covered": [],
       "cls": 0,
@@ -5205,8 +5233,8 @@
       "smallFields": [],
       "covered": [],
       "cls": 0,
-      "longTasks": 6,
-      "maxTask": 5464
+      "longTasks": 5,
+      "maxTask": 2262
     },
     "768x1024|light|admin-pedidos": {
       "overflowPx": 0,
@@ -5248,7 +5276,7 @@
       "covered": [],
       "cls": 0,
       "longTasks": 1,
-      "maxTask": 758
+      "maxTask": 438
     },
     "768x1024|light|admin-config": {
       "overflowPx": 0,
@@ -5317,13 +5345,13 @@
         },
         {
           "el": "li «Hogar y cocina63 productos»",
-          "left": 700,
-          "right": 912
+          "left": 715,
+          "right": 927
         },
         {
           "el": "a.landing-department «Hogar y cocina63 productos»",
-          "left": 700,
-          "right": 912
+          "left": 715,
+          "right": 927
         }
       ],
       "clipped": [],
@@ -5373,8 +5401,8 @@
       "smallFields": [],
       "covered": [],
       "cls": 0,
-      "longTasks": 1,
-      "maxTask": 343
+      "longTasks": 0,
+      "maxTask": 0
     },
     "768x1024|dark|catalogo": {
       "overflowPx": 0,
@@ -5446,7 +5474,13 @@
       "overflowPx": 0,
       "overflowing": [],
       "clipped": [],
-      "smallTargets": [],
+      "smallTargets": [
+        {
+          "el": "button.order-box__copy «Copiar código IVO-2026-000001»",
+          "w": 87,
+          "h": 43
+        }
+      ],
       "smallFields": [],
       "covered": [],
       "cls": 0,
@@ -5588,8 +5622,8 @@
       "smallFields": [],
       "covered": [],
       "cls": 0,
-      "longTasks": 6,
-      "maxTask": 5619
+      "longTasks": 4,
+      "maxTask": 2212
     },
     "768x1024|dark|admin-pedidos": {
       "overflowPx": 0,
@@ -5631,7 +5665,7 @@
       "covered": [],
       "cls": 0,
       "longTasks": 1,
-      "maxTask": 935
+      "maxTask": 437
     },
     "768x1024|dark|admin-config": {
       "overflowPx": 0,
@@ -5705,8 +5739,8 @@
         },
         {
           "el": "li «Hogar y cocina63 productos»",
-          "left": 700,
-          "right": 912
+          "left": 717,
+          "right": 929
         }
       ],
       "clipped": [],
@@ -5829,7 +5863,13 @@
       "overflowPx": 0,
       "overflowing": [],
       "clipped": [],
-      "smallTargets": [],
+      "smallTargets": [
+        {
+          "el": "button.order-box__copy «Copiar código IVO-2026-000001»",
+          "w": 87,
+          "h": 43
+        }
+      ],
       "smallFields": [],
       "covered": [],
       "cls": 0,
@@ -5977,7 +6017,7 @@
       "covered": [],
       "cls": 0,
       "longTasks": 5,
-      "maxTask": 6222
+      "maxTask": 2219
     },
     "820x1180|light|admin-pedidos": {
       "overflowPx": 0,
@@ -6092,9 +6132,9 @@
           "right": 902
         },
         {
-          "el": "li «Hogar y cocina63 productos»",
-          "left": 700,
-          "right": 912
+          "el": "div.hero-item__float «Apple AirPods Max SilverApple · Crea tu cu»",
+          "left": 498,
+          "right": 821
         }
       ],
       "clipped": [],
@@ -6144,8 +6184,8 @@
       "smallFields": [],
       "covered": [],
       "cls": 0,
-      "longTasks": 1,
-      "maxTask": 369
+      "longTasks": 0,
+      "maxTask": 0
     },
     "820x1180|dark|catalogo": {
       "overflowPx": 0,
@@ -6217,7 +6257,13 @@
       "overflowPx": 0,
       "overflowing": [],
       "clipped": [],
-      "smallTargets": [],
+      "smallTargets": [
+        {
+          "el": "button.order-box__copy «Copiar código IVO-2026-000001»",
+          "w": 87,
+          "h": 43
+        }
+      ],
       "smallFields": [],
       "covered": [],
       "cls": 0,
@@ -6365,7 +6411,7 @@
       "covered": [],
       "cls": 0,
       "longTasks": 5,
-      "maxTask": 5137
+      "maxTask": 2237
     },
     "820x1180|dark|admin-pedidos": {
       "overflowPx": 0,
@@ -6475,14 +6521,14 @@
           "right": 1347
         },
         {
-          "el": "li «Deportes y aire libre23 productos»",
-          "left": 1288,
-          "right": 1584
+          "el": "svg",
+          "left": -24,
+          "right": 1303
         },
         {
-          "el": "a.landing-department «Deportes y aire libre23 productos»",
-          "left": 1288,
-          "right": 1584
+          "el": "div.hero-item__float «Apple AirPods Max SilverApple · Crea tu cu»",
+          "left": 774,
+          "right": 1286
         }
       ],
       "clipped": [],
@@ -6532,8 +6578,8 @@
       "smallFields": [],
       "covered": [],
       "cls": 0,
-      "longTasks": 1,
-      "maxTask": 346
+      "longTasks": 0,
+      "maxTask": 0
     },
     "1280x800|light|catalogo": {
       "overflowPx": 0,
@@ -6589,7 +6635,13 @@
       "overflowPx": 0,
       "overflowing": [],
       "clipped": [],
-      "smallTargets": [],
+      "smallTargets": [
+        {
+          "el": "button.order-box__copy «Copiar código IVO-2026-000001»",
+          "w": 87,
+          "h": 43
+        }
+      ],
       "smallFields": [],
       "covered": [],
       "cls": 0,
@@ -6667,32 +6719,32 @@
         {
           "el": "table.table.table--cards «ProductoCategoríaUbicaciónStockReservadoDi»",
           "left": 267,
-          "right": 1325
+          "right": 1315
         },
         {
           "el": "thead «ProductoCategoríaUbicaciónStockReservadoDi»",
           "left": 267,
-          "right": 1325
+          "right": 1315
         },
         {
           "el": "tr «ProductoCategoríaUbicaciónStockReservadoDi»",
           "left": 267,
-          "right": 1325
+          "right": 1315
         },
         {
           "el": "th.admin-cell-right «Acciones»",
-          "left": 1189,
-          "right": 1325
+          "left": 1179,
+          "right": 1315
         },
         {
           "el": "tbody «OFF-3228857000166100% mie completOFF-32288»",
           "left": 267,
-          "right": 1325
+          "right": 1315
         },
         {
           "el": "tr «OFF-3228857000166100% mie completOFF-32288»",
           "left": 267,
-          "right": 1325
+          "right": 1315
         }
       ],
       "clipped": [],
@@ -6701,7 +6753,7 @@
       "covered": [],
       "cls": 0,
       "longTasks": 5,
-      "maxTask": 5777
+      "maxTask": 2196
     },
     "1280x800|light|admin-pedidos": {
       "overflowPx": 0,
@@ -6712,7 +6764,7 @@
       "covered": [],
       "cls": 0,
       "longTasks": 1,
-      "maxTask": 726
+      "maxTask": 408
     },
     "1280x800|light|admin-config": {
       "overflowPx": 0,
@@ -6749,14 +6801,14 @@
           "right": 1347
         },
         {
-          "el": "li «Deportes y aire libre23 productos»",
-          "left": 1288,
-          "right": 1584
+          "el": "svg",
+          "left": -23,
+          "right": 1302
         },
         {
-          "el": "a.landing-department «Deportes y aire libre23 productos»",
-          "left": 1288,
-          "right": 1584
+          "el": "div.hero-item__float «Apple AirPods Max SilverApple · Crea tu cu»",
+          "left": 774,
+          "right": 1285
         }
       ],
       "clipped": [],
@@ -6806,8 +6858,8 @@
       "smallFields": [],
       "covered": [],
       "cls": 0,
-      "longTasks": 1,
-      "maxTask": 338
+      "longTasks": 0,
+      "maxTask": 0
     },
     "1280x800|dark|catalogo": {
       "overflowPx": 0,
@@ -6863,7 +6915,13 @@
       "overflowPx": 0,
       "overflowing": [],
       "clipped": [],
-      "smallTargets": [],
+      "smallTargets": [
+        {
+          "el": "button.order-box__copy «Copiar código IVO-2026-000001»",
+          "w": 87,
+          "h": 43
+        }
+      ],
       "smallFields": [],
       "covered": [],
       "cls": 0,
@@ -6941,32 +6999,32 @@
         {
           "el": "table.table.table--cards «ProductoCategoríaUbicaciónStockReservadoDi»",
           "left": 267,
-          "right": 1325
+          "right": 1315
         },
         {
           "el": "thead «ProductoCategoríaUbicaciónStockReservadoDi»",
           "left": 267,
-          "right": 1325
+          "right": 1315
         },
         {
           "el": "tr «ProductoCategoríaUbicaciónStockReservadoDi»",
           "left": 267,
-          "right": 1325
+          "right": 1315
         },
         {
           "el": "th.admin-cell-right «Acciones»",
-          "left": 1189,
-          "right": 1325
+          "left": 1179,
+          "right": 1315
         },
         {
           "el": "tbody «OFF-3228857000166100% mie completOFF-32288»",
           "left": 267,
-          "right": 1325
+          "right": 1315
         },
         {
           "el": "tr «OFF-3228857000166100% mie completOFF-32288»",
           "left": 267,
-          "right": 1325
+          "right": 1315
         }
       ],
       "clipped": [],
@@ -6975,7 +7033,7 @@
       "covered": [],
       "cls": 0,
       "longTasks": 5,
-      "maxTask": 6366
+      "maxTask": 2343
     },
     "1280x800|dark|admin-pedidos": {
       "overflowPx": 0,
@@ -6986,7 +7044,7 @@
       "covered": [],
       "cls": 0,
       "longTasks": 1,
-      "maxTask": 903
+      "maxTask": 427
     },
     "1280x800|dark|admin-config": {
       "overflowPx": 0,
@@ -7024,11 +7082,11 @@
         },
         {
           "el": "svg",
-          "left": -13,
-          "right": 1453
+          "left": -18,
+          "right": 1457
         },
         {
-          "el": "li «Deportes y aire libre23 productos»",
+          "el": "li «Deportes y aire libre18 productos»",
           "left": 1368,
           "right": 1664
         }
@@ -7080,8 +7138,8 @@
       "smallFields": [],
       "covered": [],
       "cls": 0,
-      "longTasks": 1,
-      "maxTask": 366
+      "longTasks": 0,
+      "maxTask": 0
     },
     "1440x900|light|catalogo": {
       "overflowPx": 0,
@@ -7131,7 +7189,13 @@
       "overflowPx": 0,
       "overflowing": [],
       "clipped": [],
-      "smallTargets": [],
+      "smallTargets": [
+        {
+          "el": "button.order-box__copy «Copiar código IVO-2026-000001»",
+          "w": 87,
+          "h": 43
+        }
+      ],
       "smallFields": [],
       "covered": [],
       "cls": 0,
@@ -7211,8 +7275,8 @@
       "smallFields": [],
       "covered": [],
       "cls": 0,
-      "longTasks": 6,
-      "maxTask": 6158
+      "longTasks": 2,
+      "maxTask": 2219
     },
     "1440x900|light|admin-pedidos": {
       "overflowPx": 0,
@@ -7261,11 +7325,11 @@
         },
         {
           "el": "svg",
-          "left": -17,
-          "right": 1456
+          "left": -12,
+          "right": 1451
         },
         {
-          "el": "li «Deportes y aire libre23 productos»",
+          "el": "li «Deportes y aire libre18 productos»",
           "left": 1368,
           "right": 1664
         }
@@ -7317,8 +7381,8 @@
       "smallFields": [],
       "covered": [],
       "cls": 0,
-      "longTasks": 1,
-      "maxTask": 366
+      "longTasks": 0,
+      "maxTask": 0
     },
     "1440x900|dark|catalogo": {
       "overflowPx": 0,
@@ -7368,7 +7432,13 @@
       "overflowPx": 0,
       "overflowing": [],
       "clipped": [],
-      "smallTargets": [],
+      "smallTargets": [
+        {
+          "el": "button.order-box__copy «Copiar código IVO-2026-000001»",
+          "w": 87,
+          "h": 43
+        }
+      ],
       "smallFields": [],
       "covered": [],
       "cls": 0,
@@ -7448,8 +7518,8 @@
       "smallFields": [],
       "covered": [],
       "cls": 0,
-      "longTasks": 6,
-      "maxTask": 6184
+      "longTasks": 3,
+      "maxTask": 2240
     },
     "1440x900|dark|admin-pedidos": {
       "overflowPx": 0,
@@ -7459,8 +7529,8 @@
       "smallFields": [],
       "covered": [],
       "cls": 0,
-      "longTasks": 0,
-      "maxTask": 0
+      "longTasks": 1,
+      "maxTask": 450
     },
     "1440x900|dark|admin-config": {
       "overflowPx": 0,
@@ -7474,25 +7544,38 @@
       "maxTask": 0
     }
   },
-  "findings": [],
+  "findings": [
+    {
+      "id": "M2",
+      "file": "interactivos compartidos",
+      "problem": "Objetivos táctiles < 44 px",
+      "viewports": "320x568, 360x740, 390x844, 412x915, 430x932, 844x390, 768x1024, 820x1180, 1280x800, 1440x900",
+      "severity": "alta",
+      "status": "Confirmado en 20 combinaciones: 320x568|light|pedido (button.order-box__copy «Copiar código IVO-2026-000001»); 320x568|dark|pedido (button.order-box__copy «Copiar código IVO-2026-000001»); 360x740|light|pedido (button.order-box__copy «Copiar código IVO-2026-000001»)"
+    }
+  ],
   "staticAudit": {
     "breakpoints": [
       360,
       480,
       481,
+      767,
       768,
+      1023,
       1024,
       1280,
       1281
     ],
     "vh100": 4,
     "safeAreaUses": 4,
-    "hoverRules": 67,
-    "hoverRulesGuarded": 67,
+    "hoverRules": 77,
+    "hoverRulesGuarded": 74,
     "fsUi": "16",
     "colorLiteralsOutsideTokens": "ver check:palette"
   },
   "errors": [],
   "externalRequests": [],
-  "problems": []
+  "problems": [
+    "Hallazgo M2 sin corregir"
+  ]
 }

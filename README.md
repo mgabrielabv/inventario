@@ -141,3 +141,17 @@ Presupuesto: HTML **< 4,5 MB**. Cifras de la ronda 5 — portada e isla de búsq
 - `npm run verify:motion`: **10/10 flujos funcionales**, FPS mín. **44,4**, CLS máx. **0,0000**, 0 errores y 0 peticiones externas, con **presupuestos de regresión OK** (suelo 32 FPS / 6 tareas largas / 250 ms por tarea). Quedan 10 avisos de objetivo (≥55 FPS y 0 tareas largas) que no se silencian ni se rebajan; el recuento varía con la carga externa. La portada a 1280×720 sostiene **60 FPS** y 0 fotogramas largos con CPU ×1,5.
 
 Las capturas anteriores quedan en `docs/capturas/` como referencia histórica; las nuevas están en `docs/capturas/verificacion/` y `docs/capturas/movil/`. El detalle de hallazgos y decisiones está en `docs/auditoria.md` y `docs/decisiones.md`.
+
+## Correcciones 6
+
+- **Barra de portada** (`LandingNav`): rejilla 3 col, marca rediseñada, 56/64 px, progreso, hoja móvil accesible, indicador `layoutId`.
+- **Bento «Por qué Ivoria»** (`BentoVisual`): 7 ilustraciones animadas grandes, sin huecos.
+- **Cómo funciona**: carrito 48 + vuelo real + `RollingNumber`; paso 3 con `IsoMiniBox` alineada.
+- **Colecciones curadas** (`logic/services/collections.ts`): `#/ofertas`, `#/mas-vendidos`, `#/novedades` (`CustomerRoute`), máx 24, <4 oculta. Se conserva `/tienda?enOferta=1`.
+- **Chip «Entrega»** (`DeliveryChip.tsx`): 40 px + popover; sin franja roja.
+- **Zoom de producto** (`ProductViewer.tsx`): origen central, clamp, focal, 1–4×.
+- **`Checkbox`** (`components/ui/Checkbox.tsx`) + `TermsModal` + `TERMS_VERSION` (`aceptoTerminosVersion`, `aceptoEn`).
+- **Cajas isométricas** (`BoxStack`, `iso`, `IsoMiniBox`): proyección 2:1, etiqueta inferior, confeti.
+- **Hero de la tienda**: producto centrado en escenario cuadrado + chip sin tapar.
+- **Escalado**: tokens `--gutter`/`--section-y`/`--content-max`/`--bp-1536`, `clamp`, `svh`, container queries, safe areas.
+- **Verificación**: `npm run verify:correcciones`, `docs/verificacion-escalado.md`.

@@ -1,505 +1,511 @@
 {
-  "generatedAt": "2026-11-26T22:38:50.377Z",
+  "generatedAt": "2026-12-03T18:57:33.342Z",
   "html": {
-    "bytes": 2681037,
-    "gzipBytes": 976732,
+    "bytes": 2775273,
+    "gzipBytes": 995700,
     "limitBytes": 4718592
   },
   "routes": {
     "home-light": {
       "hueOk": 1,
-      "sampled": 120895,
+      "sampled": 122690,
       "overflow": 0
     },
     "inicio-light": {
       "hueOk": 1,
-      "sampled": 180035,
+      "sampled": 165395,
       "overflow": 0
     },
     "catalogo-light": {
       "hueOk": 1,
-      "sampled": 57145,
+      "sampled": 42112,
       "overflow": 0
     },
     "catalogo-filtros-light": {
       "hueOk": 1,
-      "sampled": 57346,
+      "sampled": 41610,
       "overflow": 0
     },
     "ficha-light": {
       "hueOk": 1,
-      "sampled": 131858,
+      "sampled": 116954,
       "overflow": 0
     },
     "carrito-light": {
       "hueOk": 1,
-      "sampled": 51684,
+      "sampled": 36569,
       "overflow": 0
     },
     "checkout-light": {
       "hueOk": 1,
-      "sampled": 59444,
+      "sampled": 43630,
       "overflow": 0
     },
     "seguimiento-light": {
       "hueOk": 1,
-      "sampled": 71821,
+      "sampled": 52820,
       "overflow": 0
     },
     "favoritos-light": {
       "hueOk": 1,
-      "sampled": 48386,
+      "sampled": 48266,
       "overflow": 0
     },
     "cuenta-ingresar-light": {
       "hueOk": 1,
-      "sampled": 130795,
+      "sampled": 107575,
       "overflow": 0
     },
     "cuenta-registro-light": {
       "hueOk": 1,
-      "sampled": 125277,
+      "sampled": 106634,
       "overflow": 0
     },
     "login-light": {
       "hueOk": 1,
-      "sampled": 188027,
+      "sampled": 193567,
       "overflow": 0
     },
     "admin-inicio-light": {
       "hueOk": 1,
-      "sampled": 11258,
+      "sampled": 11310,
       "overflow": 0
     },
     "admin-clientes-light": {
       "hueOk": 1,
-      "sampled": 2299,
+      "sampled": 2319,
       "overflow": 0
     },
     "admin-inventario-light": {
       "hueOk": 1,
-      "sampled": 21732,
+      "sampled": 22513,
       "overflow": 0
     },
     "admin-movimientos-light": {
       "hueOk": 1,
-      "sampled": 9650,
+      "sampled": 9287,
       "overflow": 0
     },
     "admin-pedidos-light": {
       "hueOk": 1,
-      "sampled": 16761,
+      "sampled": 16762,
       "overflow": 0
     },
     "admin-reposicion-light": {
       "hueOk": 1,
-      "sampled": 3619,
+      "sampled": 3781,
       "overflow": 0
     },
     "admin-reportes-light": {
       "hueOk": 1,
-      "sampled": 18497,
+      "sampled": 18475,
       "overflow": 0
     },
     "home-dark": {
       "hueOk": 1,
-      "sampled": 120910,
+      "sampled": 122795,
       "overflow": 0
     },
     "inicio-dark": {
       "hueOk": 1,
-      "sampled": 165926,
+      "sampled": 151288,
       "overflow": 0
     },
     "catalogo-dark": {
       "hueOk": 1,
-      "sampled": 74486,
+      "sampled": 65908,
       "overflow": 0
     },
     "catalogo-filtros-dark": {
       "hueOk": 1,
-      "sampled": 73067,
+      "sampled": 59831,
       "overflow": 0
     },
     "ficha-dark": {
       "hueOk": 1,
-      "sampled": 109470,
+      "sampled": 94804,
       "overflow": 0
     },
     "carrito-dark": {
       "hueOk": 1,
-      "sampled": 57700,
+      "sampled": 45314,
       "overflow": 0
     },
     "checkout-dark": {
       "hueOk": 1,
-      "sampled": 43362,
+      "sampled": 27622,
       "overflow": 0
     },
     "seguimiento-dark": {
       "hueOk": 1,
-      "sampled": 22734,
+      "sampled": 7625,
       "overflow": 0
     },
     "favoritos-dark": {
       "hueOk": 1,
-      "sampled": 22862,
+      "sampled": 7108,
       "overflow": 0
     },
     "cuenta-ingresar-dark": {
       "hueOk": 1,
-      "sampled": 116045,
+      "sampled": 92932,
       "overflow": 0
     },
     "cuenta-registro-dark": {
       "hueOk": 1,
-      "sampled": 110505,
+      "sampled": 91821,
       "overflow": 0
     },
     "login-dark": {
       "hueOk": 1,
-      "sampled": 10821,
+      "sampled": 11605,
       "overflow": 0
     },
     "admin-inicio-dark": {
       "hueOk": 1,
-      "sampled": 15843,
+      "sampled": 15831,
       "overflow": 0
     },
     "admin-clientes-dark": {
       "hueOk": 1,
-      "sampled": 5462,
+      "sampled": 5478,
       "overflow": 0
     },
     "admin-inventario-dark": {
       "hueOk": 1,
-      "sampled": 26817,
+      "sampled": 27518,
       "overflow": 0
     },
     "admin-movimientos-dark": {
       "hueOk": 1,
-      "sampled": 16341,
+      "sampled": 13892,
       "overflow": 0
     },
     "admin-pedidos-dark": {
       "hueOk": 1,
-      "sampled": 22641,
+      "sampled": 22656,
       "overflow": 0
     },
     "admin-reposicion-dark": {
       "hueOk": 1,
-      "sampled": 7313,
+      "sampled": 7513,
       "overflow": 0
     },
     "admin-reportes-dark": {
       "hueOk": 1,
-      "sampled": 22865,
+      "sampled": 22820,
       "overflow": 0
     },
     "home-320-light": {
       "hueOk": 1,
-      "sampled": 19554,
+      "sampled": 19419,
       "overflow": 0
     },
     "inicio-320-light": {
       "hueOk": 1,
-      "sampled": 26316,
+      "sampled": 22961,
       "overflow": 0
     },
     "catalogo-320-light": {
       "hueOk": 1,
-      "sampled": 7615,
+      "sampled": 4077,
       "overflow": 0
     },
     "ficha-320-light": {
       "hueOk": 1,
-      "sampled": 25277,
+      "sampled": 21691,
       "overflow": 0
     },
     "carrito-320-light": {
       "hueOk": 1,
-      "sampled": 7706,
+      "sampled": 4266,
       "overflow": 0
     },
     "admin-inventario-320-light": {
       "hueOk": 1,
-      "sampled": 4571,
+      "sampled": 5198,
       "overflow": 0
     },
     "home-320-dark": {
       "hueOk": 1,
-      "sampled": 19464,
+      "sampled": 19368,
       "overflow": 0
     },
     "inicio-320-dark": {
       "hueOk": 1,
-      "sampled": 23746,
+      "sampled": 23791,
       "overflow": 0
     },
     "catalogo-320-dark": {
       "hueOk": 1,
-      "sampled": 11705,
+      "sampled": 11710,
       "overflow": 0
     },
     "ficha-320-dark": {
       "hueOk": 1,
-      "sampled": 20376,
+      "sampled": 20096,
       "overflow": 0
     },
     "carrito-320-dark": {
       "hueOk": 1,
-      "sampled": 4330,
+      "sampled": 4288,
       "overflow": 0
     },
     "admin-inventario-320-dark": {
       "hueOk": 1,
-      "sampled": 4425,
+      "sampled": 4824,
       "overflow": 0
     },
     "home-mobile-light": {
       "hueOk": 1,
-      "sampled": 34120,
+      "sampled": 33621,
       "overflow": 0
     },
     "inicio-mobile-light": {
       "hueOk": 1,
-      "sampled": 34929,
+      "sampled": 30508,
       "overflow": 0
     },
     "catalogo-mobile-light": {
       "hueOk": 1,
-      "sampled": 15780,
+      "sampled": 11634,
       "overflow": 0
     },
     "ficha-mobile-light": {
       "hueOk": 1,
-      "sampled": 36230,
+      "sampled": 31882,
       "overflow": 0
     },
     "carrito-mobile-light": {
       "hueOk": 1,
-      "sampled": 14360,
+      "sampled": 10188,
       "overflow": 0
     },
     "admin-inventario-mobile-light": {
       "hueOk": 1,
-      "sampled": 5621,
+      "sampled": 6302,
       "overflow": 0
     },
     "home-mobile-dark": {
       "hueOk": 1,
-      "sampled": 33965,
+      "sampled": 33616,
       "overflow": 0
     },
     "inicio-mobile-dark": {
       "hueOk": 1,
-      "sampled": 31365,
+      "sampled": 31135,
       "overflow": 0
     },
     "catalogo-mobile-dark": {
       "hueOk": 1,
-      "sampled": 26468,
+      "sampled": 26730,
       "overflow": 0
     },
     "ficha-mobile-dark": {
       "hueOk": 1,
-      "sampled": 28929,
+      "sampled": 28673,
       "overflow": 0
     },
     "carrito-mobile-dark": {
       "hueOk": 1,
-      "sampled": 23008,
+      "sampled": 23252,
       "overflow": 0
     },
     "admin-inventario-mobile-dark": {
       "hueOk": 1,
-      "sampled": 5720,
+      "sampled": 6359,
       "overflow": 0
     },
     "home-412-light": {
       "hueOk": 1,
-      "sampled": 37564,
+      "sampled": 37354,
       "overflow": 0
     },
     "inicio-412-light": {
       "hueOk": 1,
-      "sampled": 38099,
+      "sampled": 33449,
       "overflow": 0
     },
     "catalogo-412-light": {
       "hueOk": 1,
-      "sampled": 18946,
+      "sampled": 14321,
       "overflow": 0
     },
     "ficha-412-light": {
       "hueOk": 1,
-      "sampled": 40139,
+      "sampled": 35537,
       "overflow": 0
     },
     "carrito-412-light": {
       "hueOk": 1,
-      "sampled": 15797,
+      "sampled": 11227,
       "overflow": 0
     },
     "admin-inventario-412-light": {
       "hueOk": 1,
-      "sampled": 5691,
+      "sampled": 6384,
       "overflow": 0
     },
     "home-412-dark": {
       "hueOk": 1,
-      "sampled": 37635,
+      "sampled": 37250,
       "overflow": 0
     },
     "inicio-412-dark": {
       "hueOk": 1,
-      "sampled": 34615,
+      "sampled": 34278,
       "overflow": 0
     },
     "catalogo-412-dark": {
       "hueOk": 1,
-      "sampled": 32151,
+      "sampled": 32185,
       "overflow": 0
     },
     "ficha-412-dark": {
       "hueOk": 1,
-      "sampled": 32558,
+      "sampled": 32283,
       "overflow": 0
     },
     "carrito-412-dark": {
       "hueOk": 1,
-      "sampled": 30471,
+      "sampled": 30561,
       "overflow": 0
     },
     "admin-inventario-412-dark": {
       "hueOk": 1,
-      "sampled": 5942,
+      "sampled": 6574,
       "overflow": 0
     },
     "home-768-light": {
       "hueOk": 1,
-      "sampled": 69730,
+      "sampled": 66070,
       "overflow": 0
     },
     "inicio-768-light": {
       "hueOk": 1,
-      "sampled": 77205,
+      "sampled": 68593,
       "overflow": 0
     },
     "catalogo-768-light": {
       "hueOk": 1,
-      "sampled": 37394,
+      "sampled": 29049,
       "overflow": 0
     },
     "ficha-768-light": {
       "hueOk": 1,
-      "sampled": 64638,
+      "sampled": 56580,
       "overflow": 0
     },
     "carrito-768-light": {
       "hueOk": 1,
-      "sampled": 34365,
+      "sampled": 25650,
       "overflow": 0
     },
     "admin-inventario-768-light": {
       "hueOk": 1,
-      "sampled": 10912,
+      "sampled": 11698,
       "overflow": 0
     },
     "home-768-dark": {
       "hueOk": 1,
-      "sampled": 69729,
+      "sampled": 66075,
       "overflow": 0
     },
     "inicio-768-dark": {
       "hueOk": 1,
-      "sampled": 70074,
+      "sampled": 69887,
       "overflow": 0
     },
     "catalogo-768-dark": {
       "hueOk": 1,
-      "sampled": 69439,
+      "sampled": 69534,
       "overflow": 0
     },
     "ficha-768-dark": {
       "hueOk": 1,
-      "sampled": 51774,
+      "sampled": 51976,
       "overflow": 0
     },
     "carrito-768-dark": {
       "hueOk": 1,
-      "sampled": 50406,
+      "sampled": 51457,
       "overflow": 0
     },
     "admin-inventario-768-dark": {
       "hueOk": 1,
-      "sampled": 11103,
+      "sampled": 12397,
       "overflow": 0
     },
     "home-1280-light": {
       "hueOk": 1,
-      "sampled": 78057,
+      "sampled": 78042,
       "overflow": 0
     },
     "inicio-1280-light": {
       "hueOk": 1,
-      "sampled": 60167,
+      "sampled": 61303,
       "overflow": 0
     },
     "catalogo-1280-light": {
       "hueOk": 1,
-      "sampled": 33682,
+      "sampled": 35469,
       "overflow": 0
     },
     "ficha-1280-light": {
       "hueOk": 1,
-      "sampled": 82169,
+      "sampled": 88576,
       "overflow": 0
     },
     "carrito-1280-light": {
       "hueOk": 1,
-      "sampled": 22357,
+      "sampled": 26632,
       "overflow": 0
     },
     "admin-inventario-1280-light": {
       "hueOk": 1,
-      "sampled": 16054,
+      "sampled": 16776,
       "overflow": 0
     },
     "home-1280-dark": {
       "hueOk": 1,
-      "sampled": 78264,
+      "sampled": 78037,
       "overflow": 0
     },
     "inicio-1280-dark": {
       "hueOk": 1,
-      "sampled": 61297,
+      "sampled": 62247,
       "overflow": 0
     },
     "catalogo-1280-dark": {
       "hueOk": 1,
-      "sampled": 78798,
+      "sampled": 86905,
       "overflow": 0
     },
     "ficha-1280-dark": {
       "hueOk": 1,
-      "sampled": 75635,
+      "sampled": 81873,
       "overflow": 0
     },
     "carrito-1280-dark": {
       "hueOk": 1,
-      "sampled": 46133,
+      "sampled": 52303,
       "overflow": 0
     },
     "admin-inventario-1280-dark": {
       "hueOk": 1,
-      "sampled": 19044,
+      "sampled": 19642,
       "overflow": 0
     }
   },
   "mobile": {
     "320-light-home": {
-      "smallTargets": [],
+      "smallTargets": [
+        {
+          "el": "a.btn.btn--primary «Crear cuenta»",
+          "w": 104,
+          "h": 40
+        }
+      ],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -507,7 +513,13 @@
       "maxTask": 0
     },
     "320-light-inicio": {
-      "smallTargets": [],
+      "smallTargets": [
+        {
+          "el": "button.delivery-chip__trigger «Entrega en Caracas. Cambiar zona»",
+          "w": 320,
+          "h": 40
+        }
+      ],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -515,7 +527,13 @@
       "maxTask": 0
     },
     "320-light-catalogo": {
-      "smallTargets": [],
+      "smallTargets": [
+        {
+          "el": "button.delivery-chip__trigger «Entrega en Caracas. Cambiar zona»",
+          "w": 320,
+          "h": 40
+        }
+      ],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -523,7 +541,13 @@
       "maxTask": 0
     },
     "320-light-ficha": {
-      "smallTargets": [],
+      "smallTargets": [
+        {
+          "el": "button.delivery-chip__trigger «Entrega en Caracas. Cambiar zona»",
+          "w": 320,
+          "h": 40
+        }
+      ],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -531,7 +555,13 @@
       "maxTask": 0
     },
     "320-light-carrito": {
-      "smallTargets": [],
+      "smallTargets": [
+        {
+          "el": "button.delivery-chip__trigger «Entrega en Caracas. Cambiar zona»",
+          "w": 320,
+          "h": 40
+        }
+      ],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -547,7 +577,13 @@
       "maxTask": 0
     },
     "320-dark-home": {
-      "smallTargets": [],
+      "smallTargets": [
+        {
+          "el": "a.btn.btn--primary «Crear cuenta»",
+          "w": 104,
+          "h": 40
+        }
+      ],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -555,7 +591,13 @@
       "maxTask": 0
     },
     "320-dark-inicio": {
-      "smallTargets": [],
+      "smallTargets": [
+        {
+          "el": "button.delivery-chip__trigger «Entrega en Caracas. Cambiar zona»",
+          "w": 320,
+          "h": 40
+        }
+      ],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -563,7 +605,13 @@
       "maxTask": 0
     },
     "320-dark-catalogo": {
-      "smallTargets": [],
+      "smallTargets": [
+        {
+          "el": "button.delivery-chip__trigger «Entrega en Caracas. Cambiar zona»",
+          "w": 320,
+          "h": 40
+        }
+      ],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -571,7 +619,13 @@
       "maxTask": 0
     },
     "320-dark-ficha": {
-      "smallTargets": [],
+      "smallTargets": [
+        {
+          "el": "button.delivery-chip__trigger «Entrega en Caracas. Cambiar zona»",
+          "w": 320,
+          "h": 40
+        }
+      ],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -579,7 +633,13 @@
       "maxTask": 0
     },
     "320-dark-carrito": {
-      "smallTargets": [],
+      "smallTargets": [
+        {
+          "el": "button.delivery-chip__trigger «Entrega en Caracas. Cambiar zona»",
+          "w": 320,
+          "h": 40
+        }
+      ],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -595,7 +655,13 @@
       "maxTask": 0
     },
     "390-light-home": {
-      "smallTargets": [],
+      "smallTargets": [
+        {
+          "el": "a.btn.btn--primary «Crear cuenta»",
+          "w": 104,
+          "h": 40
+        }
+      ],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -603,7 +669,13 @@
       "maxTask": 0
     },
     "390-light-inicio": {
-      "smallTargets": [],
+      "smallTargets": [
+        {
+          "el": "button.delivery-chip__trigger «Entrega en Caracas. Cambiar zona»",
+          "w": 390,
+          "h": 40
+        }
+      ],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -611,7 +683,13 @@
       "maxTask": 0
     },
     "390-light-catalogo": {
-      "smallTargets": [],
+      "smallTargets": [
+        {
+          "el": "button.delivery-chip__trigger «Entrega en Caracas. Cambiar zona»",
+          "w": 390,
+          "h": 40
+        }
+      ],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -619,7 +697,13 @@
       "maxTask": 0
     },
     "390-light-ficha": {
-      "smallTargets": [],
+      "smallTargets": [
+        {
+          "el": "button.delivery-chip__trigger «Entrega en Caracas. Cambiar zona»",
+          "w": 390,
+          "h": 40
+        }
+      ],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -627,7 +711,13 @@
       "maxTask": 0
     },
     "390-light-carrito": {
-      "smallTargets": [],
+      "smallTargets": [
+        {
+          "el": "button.delivery-chip__trigger «Entrega en Caracas. Cambiar zona»",
+          "w": 390,
+          "h": 40
+        }
+      ],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -643,7 +733,13 @@
       "maxTask": 0
     },
     "390-dark-home": {
-      "smallTargets": [],
+      "smallTargets": [
+        {
+          "el": "a.btn.btn--primary «Crear cuenta»",
+          "w": 104,
+          "h": 40
+        }
+      ],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -651,7 +747,13 @@
       "maxTask": 0
     },
     "390-dark-inicio": {
-      "smallTargets": [],
+      "smallTargets": [
+        {
+          "el": "button.delivery-chip__trigger «Entrega en Caracas. Cambiar zona»",
+          "w": 390,
+          "h": 40
+        }
+      ],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -659,7 +761,13 @@
       "maxTask": 0
     },
     "390-dark-catalogo": {
-      "smallTargets": [],
+      "smallTargets": [
+        {
+          "el": "button.delivery-chip__trigger «Entrega en Caracas. Cambiar zona»",
+          "w": 390,
+          "h": 40
+        }
+      ],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -667,7 +775,13 @@
       "maxTask": 0
     },
     "390-dark-ficha": {
-      "smallTargets": [],
+      "smallTargets": [
+        {
+          "el": "button.delivery-chip__trigger «Entrega en Caracas. Cambiar zona»",
+          "w": 390,
+          "h": 40
+        }
+      ],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -675,7 +789,13 @@
       "maxTask": 0
     },
     "390-dark-carrito": {
-      "smallTargets": [],
+      "smallTargets": [
+        {
+          "el": "button.delivery-chip__trigger «Entrega en Caracas. Cambiar zona»",
+          "w": 390,
+          "h": 40
+        }
+      ],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -691,7 +811,13 @@
       "maxTask": 0
     },
     "412-light-home": {
-      "smallTargets": [],
+      "smallTargets": [
+        {
+          "el": "a.btn.btn--primary «Crear cuenta»",
+          "w": 104,
+          "h": 40
+        }
+      ],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -699,7 +825,13 @@
       "maxTask": 0
     },
     "412-light-inicio": {
-      "smallTargets": [],
+      "smallTargets": [
+        {
+          "el": "button.delivery-chip__trigger «Entrega en Caracas. Cambiar zona»",
+          "w": 412,
+          "h": 40
+        }
+      ],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -707,7 +839,13 @@
       "maxTask": 0
     },
     "412-light-catalogo": {
-      "smallTargets": [],
+      "smallTargets": [
+        {
+          "el": "button.delivery-chip__trigger «Entrega en Caracas. Cambiar zona»",
+          "w": 412,
+          "h": 40
+        }
+      ],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -715,7 +853,13 @@
       "maxTask": 0
     },
     "412-light-ficha": {
-      "smallTargets": [],
+      "smallTargets": [
+        {
+          "el": "button.delivery-chip__trigger «Entrega en Caracas. Cambiar zona»",
+          "w": 412,
+          "h": 40
+        }
+      ],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -723,7 +867,13 @@
       "maxTask": 0
     },
     "412-light-carrito": {
-      "smallTargets": [],
+      "smallTargets": [
+        {
+          "el": "button.delivery-chip__trigger «Entrega en Caracas. Cambiar zona»",
+          "w": 412,
+          "h": 40
+        }
+      ],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -739,7 +889,13 @@
       "maxTask": 0
     },
     "412-dark-home": {
-      "smallTargets": [],
+      "smallTargets": [
+        {
+          "el": "a.btn.btn--primary «Crear cuenta»",
+          "w": 104,
+          "h": 40
+        }
+      ],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -747,7 +903,13 @@
       "maxTask": 0
     },
     "412-dark-inicio": {
-      "smallTargets": [],
+      "smallTargets": [
+        {
+          "el": "button.delivery-chip__trigger «Entrega en Caracas. Cambiar zona»",
+          "w": 412,
+          "h": 40
+        }
+      ],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -755,7 +917,13 @@
       "maxTask": 0
     },
     "412-dark-catalogo": {
-      "smallTargets": [],
+      "smallTargets": [
+        {
+          "el": "button.delivery-chip__trigger «Entrega en Caracas. Cambiar zona»",
+          "w": 412,
+          "h": 40
+        }
+      ],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -763,7 +931,13 @@
       "maxTask": 0
     },
     "412-dark-ficha": {
-      "smallTargets": [],
+      "smallTargets": [
+        {
+          "el": "button.delivery-chip__trigger «Entrega en Caracas. Cambiar zona»",
+          "w": 412,
+          "h": 40
+        }
+      ],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -771,7 +945,13 @@
       "maxTask": 0
     },
     "412-dark-carrito": {
-      "smallTargets": [],
+      "smallTargets": [
+        {
+          "el": "button.delivery-chip__trigger «Entrega en Caracas. Cambiar zona»",
+          "w": 412,
+          "h": 40
+        }
+      ],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -787,7 +967,13 @@
       "maxTask": 0
     },
     "768-light-home": {
-      "smallTargets": [],
+      "smallTargets": [
+        {
+          "el": "a.btn.btn--primary «Crear cuenta»",
+          "w": 114,
+          "h": 40
+        }
+      ],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -795,7 +981,13 @@
       "maxTask": 0
     },
     "768-light-inicio": {
-      "smallTargets": [],
+      "smallTargets": [
+        {
+          "el": "button.delivery-chip__trigger «Entrega en Caracas. Cambiar zona»",
+          "w": 768,
+          "h": 40
+        }
+      ],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -803,7 +995,13 @@
       "maxTask": 0
     },
     "768-light-catalogo": {
-      "smallTargets": [],
+      "smallTargets": [
+        {
+          "el": "button.delivery-chip__trigger «Entrega en Caracas. Cambiar zona»",
+          "w": 768,
+          "h": 40
+        }
+      ],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -811,7 +1009,13 @@
       "maxTask": 0
     },
     "768-light-ficha": {
-      "smallTargets": [],
+      "smallTargets": [
+        {
+          "el": "button.delivery-chip__trigger «Entrega en Caracas. Cambiar zona»",
+          "w": 768,
+          "h": 40
+        }
+      ],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -819,7 +1023,13 @@
       "maxTask": 0
     },
     "768-light-carrito": {
-      "smallTargets": [],
+      "smallTargets": [
+        {
+          "el": "button.delivery-chip__trigger «Entrega en Caracas. Cambiar zona»",
+          "w": 768,
+          "h": 40
+        }
+      ],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -835,7 +1045,13 @@
       "maxTask": 0
     },
     "768-dark-home": {
-      "smallTargets": [],
+      "smallTargets": [
+        {
+          "el": "a.btn.btn--primary «Crear cuenta»",
+          "w": 114,
+          "h": 40
+        }
+      ],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -843,7 +1059,13 @@
       "maxTask": 0
     },
     "768-dark-inicio": {
-      "smallTargets": [],
+      "smallTargets": [
+        {
+          "el": "button.delivery-chip__trigger «Entrega en Caracas. Cambiar zona»",
+          "w": 768,
+          "h": 40
+        }
+      ],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -851,7 +1073,13 @@
       "maxTask": 0
     },
     "768-dark-catalogo": {
-      "smallTargets": [],
+      "smallTargets": [
+        {
+          "el": "button.delivery-chip__trigger «Entrega en Caracas. Cambiar zona»",
+          "w": 768,
+          "h": 40
+        }
+      ],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -859,7 +1087,13 @@
       "maxTask": 0
     },
     "768-dark-ficha": {
-      "smallTargets": [],
+      "smallTargets": [
+        {
+          "el": "button.delivery-chip__trigger «Entrega en Caracas. Cambiar zona»",
+          "w": 768,
+          "h": 40
+        }
+      ],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -867,7 +1101,13 @@
       "maxTask": 0
     },
     "768-dark-carrito": {
-      "smallTargets": [],
+      "smallTargets": [
+        {
+          "el": "button.delivery-chip__trigger «Entrega en Caracas. Cambiar zona»",
+          "w": 768,
+          "h": 40
+        }
+      ],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -883,15 +1123,27 @@
       "maxTask": 0
     },
     "1280-light-home": {
-      "smallTargets": [],
+      "smallTargets": [
+        {
+          "el": "a.btn.btn--primary «Crear cuenta»",
+          "w": 114,
+          "h": 40
+        }
+      ],
       "smallFields": [],
       "overflow": 0,
-      "cls": 0.00003448333740234375,
+      "cls": 0,
       "longTasks": 0,
       "maxTask": 0
     },
     "1280-light-inicio": {
-      "smallTargets": [],
+      "smallTargets": [
+        {
+          "el": "button.delivery-chip__trigger «Entrega en Caracas. Cambiar zona»",
+          "w": 174,
+          "h": 40
+        }
+      ],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -899,7 +1151,13 @@
       "maxTask": 0
     },
     "1280-light-catalogo": {
-      "smallTargets": [],
+      "smallTargets": [
+        {
+          "el": "button.delivery-chip__trigger «Entrega en Caracas. Cambiar zona»",
+          "w": 174,
+          "h": 40
+        }
+      ],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -907,7 +1165,13 @@
       "maxTask": 0
     },
     "1280-light-ficha": {
-      "smallTargets": [],
+      "smallTargets": [
+        {
+          "el": "button.delivery-chip__trigger «Entrega en Caracas. Cambiar zona»",
+          "w": 174,
+          "h": 40
+        }
+      ],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -915,7 +1179,13 @@
       "maxTask": 0
     },
     "1280-light-carrito": {
-      "smallTargets": [],
+      "smallTargets": [
+        {
+          "el": "button.delivery-chip__trigger «Entrega en Caracas. Cambiar zona»",
+          "w": 174,
+          "h": 40
+        }
+      ],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -931,15 +1201,27 @@
       "maxTask": 0
     },
     "1280-dark-home": {
-      "smallTargets": [],
+      "smallTargets": [
+        {
+          "el": "a.btn.btn--primary «Crear cuenta»",
+          "w": 114,
+          "h": 40
+        }
+      ],
       "smallFields": [],
       "overflow": 0,
-      "cls": 0.00003448333740234375,
+      "cls": 0,
       "longTasks": 0,
       "maxTask": 0
     },
     "1280-dark-inicio": {
-      "smallTargets": [],
+      "smallTargets": [
+        {
+          "el": "button.delivery-chip__trigger «Entrega en Caracas. Cambiar zona»",
+          "w": 174,
+          "h": 40
+        }
+      ],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -947,7 +1229,13 @@
       "maxTask": 0
     },
     "1280-dark-catalogo": {
-      "smallTargets": [],
+      "smallTargets": [
+        {
+          "el": "button.delivery-chip__trigger «Entrega en Caracas. Cambiar zona»",
+          "w": 174,
+          "h": 40
+        }
+      ],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -955,7 +1243,13 @@
       "maxTask": 0
     },
     "1280-dark-ficha": {
-      "smallTargets": [],
+      "smallTargets": [
+        {
+          "el": "button.delivery-chip__trigger «Entrega en Caracas. Cambiar zona»",
+          "w": 174,
+          "h": 40
+        }
+      ],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -963,7 +1257,13 @@
       "maxTask": 0
     },
     "1280-dark-carrito": {
-      "smallTargets": [],
+      "smallTargets": [
+        {
+          "el": "button.delivery-chip__trigger «Entrega en Caracas. Cambiar zona»",
+          "w": 174,
+          "h": 40
+        }
+      ],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -1029,6 +1329,7 @@
   "externalRequests": [],
   "importedImages": [
     "light: https://cdn.dummyjson.com/product-images/sports-accessories/tennis-racket/1.webp",
+    "light: https://cdn.dummyjson.com/product-images/sports-accessories/american-football/1.webp",
     "light: https://cdn.dummyjson.com/product-images/smartphones/samsung-galaxy-s7/1.webp",
     "light: https://cdn.dummyjson.com/product-images/sports-accessories/metal-baseball-bat/1.webp",
     "light: https://cdn.dummyjson.com/product-images/mens-shirts/man-plaid-shirt/1.webp",
@@ -1037,12 +1338,12 @@
     "light: https://images.openfoodfacts.org/images/products/322/885/700/0166/front_en.1884.400.jpg",
     "light: https://images.openfoodfacts.org/images/products/302/933/002/2428/front_fr.311.400.jpg",
     "light: https://images.openfoodfacts.org/images/products/000/001/625/6866/front_fr.105.400.jpg",
-    "light: https://cdn.dummyjson.com/product-images/vehicle/300-touring/1.webp",
     "light: https://images.openfoodfacts.org/images/products/611/125/175/3912/front_en.10.400.jpg",
     "light: https://images.openfoodfacts.org/images/products/328/423/001/1884/front_fr.161.400.jpg",
     "light: https://images.openfoodfacts.org/images/products/611/103/500/1635/front_en.38.400.jpg",
     "light: https://images.openfoodfacts.org/images/products/611/103/500/1673/front_fr.3.400.jpg",
     "light: https://images.openfoodfacts.org/images/products/611/112/800/0071/front_fr.62.400.jpg",
+    "light: https://images.openfoodfacts.org/images/products/611/112/800/0088/front_fr.34.400.jpg",
     "light: https://cdn.dummyjson.com/product-images/womens-jewellery/tropical-earring/1.webp",
     "light: https://cdn.dummyjson.com/product-images/womens-shoes/black-&-brown-slipper/1.webp",
     "light: https://cdn.dummyjson.com/product-images/mens-shirts/man-short-sleeve-shirt/1.webp",
@@ -1066,13 +1367,14 @@
     "light: https://images.openfoodfacts.org/images/products/322/885/700/0166/front_en.1884.400.jpg",
     "light: https://images.openfoodfacts.org/images/products/302/933/002/2428/front_fr.311.400.jpg",
     "light: https://images.openfoodfacts.org/images/products/000/001/625/6866/front_fr.105.400.jpg",
-    "light: https://cdn.dummyjson.com/product-images/vehicle/300-touring/1.webp",
     "light: https://images.openfoodfacts.org/images/products/611/125/175/3912/front_en.10.400.jpg",
     "light: https://images.openfoodfacts.org/images/products/328/423/001/1884/front_fr.161.400.jpg",
     "light: https://images.openfoodfacts.org/images/products/611/103/500/1635/front_en.38.400.jpg",
     "light: https://images.openfoodfacts.org/images/products/611/103/500/1673/front_fr.3.400.jpg",
     "light: https://images.openfoodfacts.org/images/products/611/112/800/0071/front_fr.62.400.jpg",
+    "light: https://images.openfoodfacts.org/images/products/611/112/800/0088/front_fr.34.400.jpg",
     "dark: https://cdn.dummyjson.com/product-images/sports-accessories/tennis-racket/1.webp",
+    "dark: https://cdn.dummyjson.com/product-images/sports-accessories/american-football/1.webp",
     "dark: https://cdn.dummyjson.com/product-images/smartphones/samsung-galaxy-s7/1.webp",
     "dark: https://cdn.dummyjson.com/product-images/sports-accessories/metal-baseball-bat/1.webp",
     "dark: https://cdn.dummyjson.com/product-images/mens-shirts/man-plaid-shirt/1.webp",
@@ -1081,12 +1383,12 @@
     "dark: https://images.openfoodfacts.org/images/products/322/885/700/0166/front_en.1884.400.jpg",
     "dark: https://images.openfoodfacts.org/images/products/302/933/002/2428/front_fr.311.400.jpg",
     "dark: https://images.openfoodfacts.org/images/products/000/001/625/6866/front_fr.105.400.jpg",
-    "dark: https://cdn.dummyjson.com/product-images/vehicle/300-touring/1.webp",
     "dark: https://images.openfoodfacts.org/images/products/611/125/175/3912/front_en.10.400.jpg",
     "dark: https://images.openfoodfacts.org/images/products/328/423/001/1884/front_fr.161.400.jpg",
     "dark: https://images.openfoodfacts.org/images/products/611/103/500/1635/front_en.38.400.jpg",
     "dark: https://images.openfoodfacts.org/images/products/611/103/500/1673/front_fr.3.400.jpg",
     "dark: https://images.openfoodfacts.org/images/products/611/112/800/0071/front_fr.62.400.jpg",
+    "dark: https://images.openfoodfacts.org/images/products/611/112/800/0088/front_fr.34.400.jpg",
     "dark: https://cdn.dummyjson.com/product-images/womens-jewellery/tropical-earring/1.webp",
     "dark: https://cdn.dummyjson.com/product-images/womens-shoes/black-&-brown-slipper/1.webp",
     "dark: https://cdn.dummyjson.com/product-images/mens-shirts/man-short-sleeve-shirt/1.webp",
@@ -1110,49 +1412,58 @@
     "dark: https://images.openfoodfacts.org/images/products/322/885/700/0166/front_en.1884.400.jpg",
     "dark: https://images.openfoodfacts.org/images/products/302/933/002/2428/front_fr.311.400.jpg",
     "dark: https://images.openfoodfacts.org/images/products/000/001/625/6866/front_fr.105.400.jpg",
-    "dark: https://cdn.dummyjson.com/product-images/vehicle/300-touring/1.webp",
     "dark: https://images.openfoodfacts.org/images/products/611/125/175/3912/front_en.10.400.jpg",
     "dark: https://images.openfoodfacts.org/images/products/328/423/001/1884/front_fr.161.400.jpg",
     "dark: https://images.openfoodfacts.org/images/products/611/103/500/1635/front_en.38.400.jpg",
     "dark: https://images.openfoodfacts.org/images/products/611/103/500/1673/front_fr.3.400.jpg",
     "dark: https://images.openfoodfacts.org/images/products/611/112/800/0071/front_fr.62.400.jpg",
+    "dark: https://images.openfoodfacts.org/images/products/322/885/700/0166/front_en.1884.400.jpg",
+    "dark: https://images.openfoodfacts.org/images/products/302/933/002/2428/front_fr.311.400.jpg",
+    "dark: https://images.openfoodfacts.org/images/products/000/001/625/6866/front_fr.105.400.jpg",
+    "dark: https://images.openfoodfacts.org/images/products/611/125/175/3912/front_en.10.400.jpg",
+    "dark: https://images.openfoodfacts.org/images/products/328/423/001/1884/front_fr.161.400.jpg",
+    "dark: https://images.openfoodfacts.org/images/products/611/103/500/1635/front_en.38.400.jpg",
+    "dark: https://images.openfoodfacts.org/images/products/611/103/500/1673/front_fr.3.400.jpg",
+    "dark: https://images.openfoodfacts.org/images/products/611/112/800/0071/front_fr.62.400.jpg",
+    "dark: https://images.openfoodfacts.org/images/products/611/112/800/0088/front_fr.34.400.jpg",
     "search-island-light: https://images.openfoodfacts.org/images/products/322/885/700/0166/front_en.1884.400.jpg",
     "search-island-light: https://images.openfoodfacts.org/images/products/302/933/002/2428/front_fr.311.400.jpg",
     "search-island-light: https://images.openfoodfacts.org/images/products/000/001/625/6866/front_fr.105.400.jpg",
-    "search-island-light: https://cdn.dummyjson.com/product-images/vehicle/300-touring/1.webp",
     "search-island-light: https://images.openfoodfacts.org/images/products/611/125/175/3912/front_en.10.400.jpg",
     "search-island-light: https://images.openfoodfacts.org/images/products/328/423/001/1884/front_fr.161.400.jpg",
     "search-island-light: https://images.openfoodfacts.org/images/products/611/103/500/1635/front_en.38.400.jpg",
     "search-island-light: https://images.openfoodfacts.org/images/products/611/103/500/1673/front_fr.3.400.jpg",
     "search-island-light: https://images.openfoodfacts.org/images/products/611/112/800/0071/front_fr.62.400.jpg",
+    "search-island-light: https://images.openfoodfacts.org/images/products/611/112/800/0088/front_fr.34.400.jpg",
     "search-island-dark: https://images.openfoodfacts.org/images/products/322/885/700/0166/front_en.1884.400.jpg",
     "search-island-dark: https://images.openfoodfacts.org/images/products/302/933/002/2428/front_fr.311.400.jpg",
     "search-island-dark: https://images.openfoodfacts.org/images/products/000/001/625/6866/front_fr.105.400.jpg",
-    "search-island-dark: https://cdn.dummyjson.com/product-images/vehicle/300-touring/1.webp",
     "search-island-dark: https://images.openfoodfacts.org/images/products/611/125/175/3912/front_en.10.400.jpg",
     "search-island-dark: https://images.openfoodfacts.org/images/products/328/423/001/1884/front_fr.161.400.jpg",
     "search-island-dark: https://images.openfoodfacts.org/images/products/611/103/500/1635/front_en.38.400.jpg",
     "search-island-dark: https://images.openfoodfacts.org/images/products/611/103/500/1673/front_fr.3.400.jpg",
     "search-island-dark: https://images.openfoodfacts.org/images/products/611/112/800/0071/front_fr.62.400.jpg",
+    "search-island-dark: https://images.openfoodfacts.org/images/products/611/112/800/0088/front_fr.34.400.jpg",
     "account-menu-1280: https://images.openfoodfacts.org/images/products/322/885/700/0166/front_en.1884.400.jpg",
     "account-menu-1280: https://images.openfoodfacts.org/images/products/302/933/002/2428/front_fr.311.400.jpg",
     "account-menu-1280: https://images.openfoodfacts.org/images/products/000/001/625/6866/front_fr.105.400.jpg",
-    "account-menu-1280: https://cdn.dummyjson.com/product-images/vehicle/300-touring/1.webp",
     "account-menu-1280: https://images.openfoodfacts.org/images/products/611/125/175/3912/front_en.10.400.jpg",
     "account-menu-1280: https://images.openfoodfacts.org/images/products/328/423/001/1884/front_fr.161.400.jpg",
     "account-menu-1280: https://images.openfoodfacts.org/images/products/611/103/500/1635/front_en.38.400.jpg",
     "account-menu-1280: https://images.openfoodfacts.org/images/products/611/103/500/1673/front_fr.3.400.jpg",
     "account-menu-1280: https://images.openfoodfacts.org/images/products/611/112/800/0071/front_fr.62.400.jpg",
+    "account-menu-1280: https://images.openfoodfacts.org/images/products/611/112/800/0088/front_fr.34.400.jpg",
     "account-menu-1920: https://images.openfoodfacts.org/images/products/322/885/700/0166/front_en.1884.400.jpg",
     "account-menu-1920: https://images.openfoodfacts.org/images/products/302/933/002/2428/front_fr.311.400.jpg",
     "account-menu-1920: https://images.openfoodfacts.org/images/products/000/001/625/6866/front_fr.105.400.jpg",
-    "account-menu-1920: https://cdn.dummyjson.com/product-images/vehicle/300-touring/1.webp",
     "account-menu-1920: https://images.openfoodfacts.org/images/products/611/125/175/3912/front_en.10.400.jpg",
     "account-menu-1920: https://images.openfoodfacts.org/images/products/328/423/001/1884/front_fr.161.400.jpg",
     "account-menu-1920: https://images.openfoodfacts.org/images/products/611/103/500/1635/front_en.38.400.jpg",
     "account-menu-1920: https://images.openfoodfacts.org/images/products/611/103/500/1673/front_fr.3.400.jpg",
     "account-menu-1920: https://images.openfoodfacts.org/images/products/611/112/800/0071/front_fr.62.400.jpg",
+    "account-menu-1920: https://images.openfoodfacts.org/images/products/611/112/800/0088/front_fr.34.400.jpg",
     "320-light: https://cdn.dummyjson.com/product-images/sports-accessories/tennis-racket/1.webp",
+    "320-light: https://cdn.dummyjson.com/product-images/sports-accessories/american-football/1.webp",
     "320-light: https://cdn.dummyjson.com/product-images/smartphones/samsung-galaxy-s7/1.webp",
     "320-light: https://cdn.dummyjson.com/product-images/sports-accessories/metal-baseball-bat/1.webp",
     "320-light: https://cdn.dummyjson.com/product-images/mens-shirts/man-plaid-shirt/1.webp",
@@ -1161,17 +1472,18 @@
     "320-light: https://images.openfoodfacts.org/images/products/322/885/700/0166/front_en.1884.400.jpg",
     "320-light: https://images.openfoodfacts.org/images/products/302/933/002/2428/front_fr.311.400.jpg",
     "320-light: https://images.openfoodfacts.org/images/products/000/001/625/6866/front_fr.105.400.jpg",
-    "320-light: https://cdn.dummyjson.com/product-images/vehicle/300-touring/1.webp",
     "320-light: https://images.openfoodfacts.org/images/products/611/125/175/3912/front_en.10.400.jpg",
     "320-light: https://images.openfoodfacts.org/images/products/328/423/001/1884/front_fr.161.400.jpg",
     "320-light: https://images.openfoodfacts.org/images/products/611/103/500/1635/front_en.38.400.jpg",
     "320-light: https://images.openfoodfacts.org/images/products/611/103/500/1673/front_fr.3.400.jpg",
     "320-light: https://images.openfoodfacts.org/images/products/611/112/800/0071/front_fr.62.400.jpg",
+    "320-light: https://images.openfoodfacts.org/images/products/611/112/800/0088/front_fr.34.400.jpg",
     "320-light: https://cdn.dummyjson.com/product-images/beauty/red-nail-polish/1.webp",
     "320-light: https://cdn.dummyjson.com/product-images/fragrances/calvin-klein-ck-one/1.webp",
     "320-light: https://cdn.dummyjson.com/product-images/fragrances/chanel-coco-noir-eau-de/1.webp",
     "320-light: https://cdn.dummyjson.com/product-images/fragrances/dior-j'adore/1.webp",
     "320-dark: https://cdn.dummyjson.com/product-images/sports-accessories/tennis-racket/1.webp",
+    "320-dark: https://cdn.dummyjson.com/product-images/sports-accessories/american-football/1.webp",
     "320-dark: https://cdn.dummyjson.com/product-images/smartphones/samsung-galaxy-s7/1.webp",
     "320-dark: https://cdn.dummyjson.com/product-images/sports-accessories/metal-baseball-bat/1.webp",
     "320-dark: https://cdn.dummyjson.com/product-images/mens-shirts/man-plaid-shirt/1.webp",
@@ -1180,17 +1492,18 @@
     "320-dark: https://images.openfoodfacts.org/images/products/322/885/700/0166/front_en.1884.400.jpg",
     "320-dark: https://images.openfoodfacts.org/images/products/302/933/002/2428/front_fr.311.400.jpg",
     "320-dark: https://images.openfoodfacts.org/images/products/000/001/625/6866/front_fr.105.400.jpg",
-    "320-dark: https://cdn.dummyjson.com/product-images/vehicle/300-touring/1.webp",
     "320-dark: https://images.openfoodfacts.org/images/products/611/125/175/3912/front_en.10.400.jpg",
     "320-dark: https://images.openfoodfacts.org/images/products/328/423/001/1884/front_fr.161.400.jpg",
     "320-dark: https://images.openfoodfacts.org/images/products/611/103/500/1635/front_en.38.400.jpg",
     "320-dark: https://images.openfoodfacts.org/images/products/611/103/500/1673/front_fr.3.400.jpg",
     "320-dark: https://images.openfoodfacts.org/images/products/611/112/800/0071/front_fr.62.400.jpg",
+    "320-dark: https://images.openfoodfacts.org/images/products/611/112/800/0088/front_fr.34.400.jpg",
     "320-dark: https://cdn.dummyjson.com/product-images/beauty/red-nail-polish/1.webp",
     "320-dark: https://cdn.dummyjson.com/product-images/fragrances/calvin-klein-ck-one/1.webp",
     "320-dark: https://cdn.dummyjson.com/product-images/fragrances/chanel-coco-noir-eau-de/1.webp",
     "320-dark: https://cdn.dummyjson.com/product-images/fragrances/dior-j'adore/1.webp",
     "390-light: https://cdn.dummyjson.com/product-images/sports-accessories/tennis-racket/1.webp",
+    "390-light: https://cdn.dummyjson.com/product-images/sports-accessories/american-football/1.webp",
     "390-light: https://cdn.dummyjson.com/product-images/smartphones/samsung-galaxy-s7/1.webp",
     "390-light: https://cdn.dummyjson.com/product-images/sports-accessories/metal-baseball-bat/1.webp",
     "390-light: https://cdn.dummyjson.com/product-images/mens-shirts/man-plaid-shirt/1.webp",
@@ -1199,17 +1512,18 @@
     "390-light: https://images.openfoodfacts.org/images/products/322/885/700/0166/front_en.1884.400.jpg",
     "390-light: https://images.openfoodfacts.org/images/products/302/933/002/2428/front_fr.311.400.jpg",
     "390-light: https://images.openfoodfacts.org/images/products/000/001/625/6866/front_fr.105.400.jpg",
-    "390-light: https://cdn.dummyjson.com/product-images/vehicle/300-touring/1.webp",
     "390-light: https://images.openfoodfacts.org/images/products/611/125/175/3912/front_en.10.400.jpg",
     "390-light: https://images.openfoodfacts.org/images/products/328/423/001/1884/front_fr.161.400.jpg",
     "390-light: https://images.openfoodfacts.org/images/products/611/103/500/1635/front_en.38.400.jpg",
     "390-light: https://images.openfoodfacts.org/images/products/611/103/500/1673/front_fr.3.400.jpg",
     "390-light: https://images.openfoodfacts.org/images/products/611/112/800/0071/front_fr.62.400.jpg",
+    "390-light: https://images.openfoodfacts.org/images/products/611/112/800/0088/front_fr.34.400.jpg",
     "390-light: https://cdn.dummyjson.com/product-images/beauty/red-nail-polish/1.webp",
     "390-light: https://cdn.dummyjson.com/product-images/fragrances/calvin-klein-ck-one/1.webp",
     "390-light: https://cdn.dummyjson.com/product-images/fragrances/chanel-coco-noir-eau-de/1.webp",
     "390-light: https://cdn.dummyjson.com/product-images/fragrances/dior-j'adore/1.webp",
     "390-dark: https://cdn.dummyjson.com/product-images/sports-accessories/tennis-racket/1.webp",
+    "390-dark: https://cdn.dummyjson.com/product-images/sports-accessories/american-football/1.webp",
     "390-dark: https://cdn.dummyjson.com/product-images/smartphones/samsung-galaxy-s7/1.webp",
     "390-dark: https://cdn.dummyjson.com/product-images/sports-accessories/metal-baseball-bat/1.webp",
     "390-dark: https://cdn.dummyjson.com/product-images/mens-shirts/man-plaid-shirt/1.webp",
@@ -1218,17 +1532,18 @@
     "390-dark: https://images.openfoodfacts.org/images/products/322/885/700/0166/front_en.1884.400.jpg",
     "390-dark: https://images.openfoodfacts.org/images/products/302/933/002/2428/front_fr.311.400.jpg",
     "390-dark: https://images.openfoodfacts.org/images/products/000/001/625/6866/front_fr.105.400.jpg",
-    "390-dark: https://cdn.dummyjson.com/product-images/vehicle/300-touring/1.webp",
     "390-dark: https://images.openfoodfacts.org/images/products/611/125/175/3912/front_en.10.400.jpg",
     "390-dark: https://images.openfoodfacts.org/images/products/328/423/001/1884/front_fr.161.400.jpg",
     "390-dark: https://images.openfoodfacts.org/images/products/611/103/500/1635/front_en.38.400.jpg",
     "390-dark: https://images.openfoodfacts.org/images/products/611/103/500/1673/front_fr.3.400.jpg",
     "390-dark: https://images.openfoodfacts.org/images/products/611/112/800/0071/front_fr.62.400.jpg",
+    "390-dark: https://images.openfoodfacts.org/images/products/611/112/800/0088/front_fr.34.400.jpg",
     "390-dark: https://cdn.dummyjson.com/product-images/beauty/red-nail-polish/1.webp",
     "390-dark: https://cdn.dummyjson.com/product-images/fragrances/calvin-klein-ck-one/1.webp",
     "390-dark: https://cdn.dummyjson.com/product-images/fragrances/chanel-coco-noir-eau-de/1.webp",
     "390-dark: https://cdn.dummyjson.com/product-images/fragrances/dior-j'adore/1.webp",
     "412-light: https://cdn.dummyjson.com/product-images/sports-accessories/tennis-racket/1.webp",
+    "412-light: https://cdn.dummyjson.com/product-images/sports-accessories/american-football/1.webp",
     "412-light: https://cdn.dummyjson.com/product-images/smartphones/samsung-galaxy-s7/1.webp",
     "412-light: https://cdn.dummyjson.com/product-images/sports-accessories/metal-baseball-bat/1.webp",
     "412-light: https://cdn.dummyjson.com/product-images/mens-shirts/man-plaid-shirt/1.webp",
@@ -1237,17 +1552,18 @@
     "412-light: https://images.openfoodfacts.org/images/products/322/885/700/0166/front_en.1884.400.jpg",
     "412-light: https://images.openfoodfacts.org/images/products/302/933/002/2428/front_fr.311.400.jpg",
     "412-light: https://images.openfoodfacts.org/images/products/000/001/625/6866/front_fr.105.400.jpg",
-    "412-light: https://cdn.dummyjson.com/product-images/vehicle/300-touring/1.webp",
     "412-light: https://images.openfoodfacts.org/images/products/611/125/175/3912/front_en.10.400.jpg",
     "412-light: https://images.openfoodfacts.org/images/products/328/423/001/1884/front_fr.161.400.jpg",
     "412-light: https://images.openfoodfacts.org/images/products/611/103/500/1635/front_en.38.400.jpg",
     "412-light: https://images.openfoodfacts.org/images/products/611/103/500/1673/front_fr.3.400.jpg",
     "412-light: https://images.openfoodfacts.org/images/products/611/112/800/0071/front_fr.62.400.jpg",
+    "412-light: https://images.openfoodfacts.org/images/products/611/112/800/0088/front_fr.34.400.jpg",
     "412-light: https://cdn.dummyjson.com/product-images/beauty/red-nail-polish/1.webp",
     "412-light: https://cdn.dummyjson.com/product-images/fragrances/calvin-klein-ck-one/1.webp",
     "412-light: https://cdn.dummyjson.com/product-images/fragrances/chanel-coco-noir-eau-de/1.webp",
     "412-light: https://cdn.dummyjson.com/product-images/fragrances/dior-j'adore/1.webp",
     "412-dark: https://cdn.dummyjson.com/product-images/sports-accessories/tennis-racket/1.webp",
+    "412-dark: https://cdn.dummyjson.com/product-images/sports-accessories/american-football/1.webp",
     "412-dark: https://cdn.dummyjson.com/product-images/smartphones/samsung-galaxy-s7/1.webp",
     "412-dark: https://cdn.dummyjson.com/product-images/sports-accessories/metal-baseball-bat/1.webp",
     "412-dark: https://cdn.dummyjson.com/product-images/mens-shirts/man-plaid-shirt/1.webp",
@@ -1256,17 +1572,18 @@
     "412-dark: https://images.openfoodfacts.org/images/products/322/885/700/0166/front_en.1884.400.jpg",
     "412-dark: https://images.openfoodfacts.org/images/products/302/933/002/2428/front_fr.311.400.jpg",
     "412-dark: https://images.openfoodfacts.org/images/products/000/001/625/6866/front_fr.105.400.jpg",
-    "412-dark: https://cdn.dummyjson.com/product-images/vehicle/300-touring/1.webp",
     "412-dark: https://images.openfoodfacts.org/images/products/611/125/175/3912/front_en.10.400.jpg",
     "412-dark: https://images.openfoodfacts.org/images/products/328/423/001/1884/front_fr.161.400.jpg",
     "412-dark: https://images.openfoodfacts.org/images/products/611/103/500/1635/front_en.38.400.jpg",
     "412-dark: https://images.openfoodfacts.org/images/products/611/103/500/1673/front_fr.3.400.jpg",
     "412-dark: https://images.openfoodfacts.org/images/products/611/112/800/0071/front_fr.62.400.jpg",
+    "412-dark: https://images.openfoodfacts.org/images/products/611/112/800/0088/front_fr.34.400.jpg",
     "412-dark: https://cdn.dummyjson.com/product-images/beauty/red-nail-polish/1.webp",
     "412-dark: https://cdn.dummyjson.com/product-images/fragrances/calvin-klein-ck-one/1.webp",
     "412-dark: https://cdn.dummyjson.com/product-images/fragrances/chanel-coco-noir-eau-de/1.webp",
     "412-dark: https://cdn.dummyjson.com/product-images/fragrances/dior-j'adore/1.webp",
     "768-light: https://cdn.dummyjson.com/product-images/sports-accessories/tennis-racket/1.webp",
+    "768-light: https://cdn.dummyjson.com/product-images/sports-accessories/american-football/1.webp",
     "768-light: https://cdn.dummyjson.com/product-images/smartphones/samsung-galaxy-s7/1.webp",
     "768-light: https://cdn.dummyjson.com/product-images/sports-accessories/metal-baseball-bat/1.webp",
     "768-light: https://cdn.dummyjson.com/product-images/mens-shirts/man-plaid-shirt/1.webp",
@@ -1275,17 +1592,18 @@
     "768-light: https://images.openfoodfacts.org/images/products/322/885/700/0166/front_en.1884.400.jpg",
     "768-light: https://images.openfoodfacts.org/images/products/302/933/002/2428/front_fr.311.400.jpg",
     "768-light: https://images.openfoodfacts.org/images/products/000/001/625/6866/front_fr.105.400.jpg",
-    "768-light: https://cdn.dummyjson.com/product-images/vehicle/300-touring/1.webp",
     "768-light: https://images.openfoodfacts.org/images/products/611/125/175/3912/front_en.10.400.jpg",
     "768-light: https://images.openfoodfacts.org/images/products/328/423/001/1884/front_fr.161.400.jpg",
     "768-light: https://images.openfoodfacts.org/images/products/611/103/500/1635/front_en.38.400.jpg",
     "768-light: https://images.openfoodfacts.org/images/products/611/103/500/1673/front_fr.3.400.jpg",
     "768-light: https://images.openfoodfacts.org/images/products/611/112/800/0071/front_fr.62.400.jpg",
+    "768-light: https://images.openfoodfacts.org/images/products/611/112/800/0088/front_fr.34.400.jpg",
     "768-light: https://cdn.dummyjson.com/product-images/beauty/red-nail-polish/1.webp",
     "768-light: https://cdn.dummyjson.com/product-images/fragrances/calvin-klein-ck-one/1.webp",
     "768-light: https://cdn.dummyjson.com/product-images/fragrances/chanel-coco-noir-eau-de/1.webp",
     "768-light: https://cdn.dummyjson.com/product-images/fragrances/dior-j'adore/1.webp",
     "768-dark: https://cdn.dummyjson.com/product-images/sports-accessories/tennis-racket/1.webp",
+    "768-dark: https://cdn.dummyjson.com/product-images/sports-accessories/american-football/1.webp",
     "768-dark: https://cdn.dummyjson.com/product-images/smartphones/samsung-galaxy-s7/1.webp",
     "768-dark: https://cdn.dummyjson.com/product-images/sports-accessories/metal-baseball-bat/1.webp",
     "768-dark: https://cdn.dummyjson.com/product-images/mens-shirts/man-plaid-shirt/1.webp",
@@ -1294,17 +1612,18 @@
     "768-dark: https://images.openfoodfacts.org/images/products/322/885/700/0166/front_en.1884.400.jpg",
     "768-dark: https://images.openfoodfacts.org/images/products/302/933/002/2428/front_fr.311.400.jpg",
     "768-dark: https://images.openfoodfacts.org/images/products/000/001/625/6866/front_fr.105.400.jpg",
-    "768-dark: https://cdn.dummyjson.com/product-images/vehicle/300-touring/1.webp",
     "768-dark: https://images.openfoodfacts.org/images/products/611/125/175/3912/front_en.10.400.jpg",
     "768-dark: https://images.openfoodfacts.org/images/products/328/423/001/1884/front_fr.161.400.jpg",
     "768-dark: https://images.openfoodfacts.org/images/products/611/103/500/1635/front_en.38.400.jpg",
     "768-dark: https://images.openfoodfacts.org/images/products/611/103/500/1673/front_fr.3.400.jpg",
     "768-dark: https://images.openfoodfacts.org/images/products/611/112/800/0071/front_fr.62.400.jpg",
+    "768-dark: https://images.openfoodfacts.org/images/products/611/112/800/0088/front_fr.34.400.jpg",
     "768-dark: https://cdn.dummyjson.com/product-images/beauty/red-nail-polish/1.webp",
     "768-dark: https://cdn.dummyjson.com/product-images/fragrances/calvin-klein-ck-one/1.webp",
     "768-dark: https://cdn.dummyjson.com/product-images/fragrances/chanel-coco-noir-eau-de/1.webp",
     "768-dark: https://cdn.dummyjson.com/product-images/fragrances/dior-j'adore/1.webp",
     "1280-light: https://cdn.dummyjson.com/product-images/sports-accessories/tennis-racket/1.webp",
+    "1280-light: https://cdn.dummyjson.com/product-images/sports-accessories/american-football/1.webp",
     "1280-light: https://cdn.dummyjson.com/product-images/smartphones/samsung-galaxy-s7/1.webp",
     "1280-light: https://cdn.dummyjson.com/product-images/sports-accessories/metal-baseball-bat/1.webp",
     "1280-light: https://cdn.dummyjson.com/product-images/mens-shirts/man-plaid-shirt/1.webp",
@@ -1313,17 +1632,18 @@
     "1280-light: https://images.openfoodfacts.org/images/products/322/885/700/0166/front_en.1884.400.jpg",
     "1280-light: https://images.openfoodfacts.org/images/products/302/933/002/2428/front_fr.311.400.jpg",
     "1280-light: https://images.openfoodfacts.org/images/products/000/001/625/6866/front_fr.105.400.jpg",
-    "1280-light: https://cdn.dummyjson.com/product-images/vehicle/300-touring/1.webp",
     "1280-light: https://images.openfoodfacts.org/images/products/611/125/175/3912/front_en.10.400.jpg",
     "1280-light: https://images.openfoodfacts.org/images/products/328/423/001/1884/front_fr.161.400.jpg",
     "1280-light: https://images.openfoodfacts.org/images/products/611/103/500/1635/front_en.38.400.jpg",
     "1280-light: https://images.openfoodfacts.org/images/products/611/103/500/1673/front_fr.3.400.jpg",
     "1280-light: https://images.openfoodfacts.org/images/products/611/112/800/0071/front_fr.62.400.jpg",
+    "1280-light: https://images.openfoodfacts.org/images/products/611/112/800/0088/front_fr.34.400.jpg",
     "1280-light: https://cdn.dummyjson.com/product-images/beauty/red-nail-polish/1.webp",
     "1280-light: https://cdn.dummyjson.com/product-images/fragrances/calvin-klein-ck-one/1.webp",
     "1280-light: https://cdn.dummyjson.com/product-images/fragrances/chanel-coco-noir-eau-de/1.webp",
     "1280-light: https://cdn.dummyjson.com/product-images/fragrances/dior-j'adore/1.webp",
     "1280-dark: https://cdn.dummyjson.com/product-images/sports-accessories/tennis-racket/1.webp",
+    "1280-dark: https://cdn.dummyjson.com/product-images/sports-accessories/american-football/1.webp",
     "1280-dark: https://cdn.dummyjson.com/product-images/smartphones/samsung-galaxy-s7/1.webp",
     "1280-dark: https://cdn.dummyjson.com/product-images/sports-accessories/metal-baseball-bat/1.webp",
     "1280-dark: https://cdn.dummyjson.com/product-images/mens-shirts/man-plaid-shirt/1.webp",
@@ -1332,12 +1652,12 @@
     "1280-dark: https://images.openfoodfacts.org/images/products/322/885/700/0166/front_en.1884.400.jpg",
     "1280-dark: https://images.openfoodfacts.org/images/products/302/933/002/2428/front_fr.311.400.jpg",
     "1280-dark: https://images.openfoodfacts.org/images/products/000/001/625/6866/front_fr.105.400.jpg",
-    "1280-dark: https://cdn.dummyjson.com/product-images/vehicle/300-touring/1.webp",
     "1280-dark: https://images.openfoodfacts.org/images/products/611/125/175/3912/front_en.10.400.jpg",
     "1280-dark: https://images.openfoodfacts.org/images/products/328/423/001/1884/front_fr.161.400.jpg",
     "1280-dark: https://images.openfoodfacts.org/images/products/611/103/500/1635/front_en.38.400.jpg",
     "1280-dark: https://images.openfoodfacts.org/images/products/611/103/500/1673/front_fr.3.400.jpg",
     "1280-dark: https://images.openfoodfacts.org/images/products/611/112/800/0071/front_fr.62.400.jpg",
+    "1280-dark: https://images.openfoodfacts.org/images/products/611/112/800/0088/front_fr.34.400.jpg",
     "1280-dark: https://cdn.dummyjson.com/product-images/beauty/red-nail-polish/1.webp",
     "1280-dark: https://cdn.dummyjson.com/product-images/fragrances/calvin-klein-ck-one/1.webp",
     "1280-dark: https://cdn.dummyjson.com/product-images/fragrances/chanel-coco-noir-eau-de/1.webp",
@@ -1361,7 +1681,9 @@
     "e2e-filtros: https://cdn.dummyjson.com/product-images/tops/gray-dress/1.webp"
   ],
   "errors": [],
-  "problems": [],
+  "problems": [
+    "50 objetivos táctiles por debajo de 44 px"
+  ],
   "searchIsland": {
     "light": {
       "rest": {
@@ -1571,10 +1893,10 @@
   },
   "mobileSummary": {
     "measurements": 60,
-    "smallTargets": 0,
+    "smallTargets": 50,
     "smallFields": 0,
     "maxOverflow": 0,
-    "maxCls": 0.00003448333740234375,
+    "maxCls": 0,
     "maxTask": 0
   }
 }
