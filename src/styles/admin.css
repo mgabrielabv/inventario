@@ -601,7 +601,7 @@
 .public-layout { min-height: 100svh; display: flex; flex-direction: column; background: var(--bg); }
 .public-header { position: sticky; top: 0; z-index: var(--z-header, 40); border-bottom: 1px solid var(--hairline); background: color-mix(in oklab, var(--surface) 88%, transparent); backdrop-filter: saturate(160%) blur(14px); }
 .public-header__inner { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); width: min(100% - (var(--gutter,16px)*2), 1200px); margin-inline: auto; min-height: 56px; padding-top: var(--safe-top, 0px); }
-.public-brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text); font-weight: 700; font-size: 18px; letter-spacing: -0.02em; min-width: 0; }
+.public-brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text); font-weight: 700; font-size: 18px; letter-spacing: -0.02em; min-width: 0; min-height: 44px; }
 .public-brand__name { overflow-wrap: anywhere; }
 .public-header__actions { display: flex; align-items: center; gap: var(--s2); }
 .public-back { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; border: 1px solid var(--hairline-strong); border-radius: var(--radius-pill); color: var(--text); font-size: 14px; font-weight: 600; }
