@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-12-03T18:57:33.342Z",
+  "generatedAt": "2026-12-03T22:24:28.720Z",
   "html": {
-    "bytes": 2775273,
-    "gzipBytes": 995700,
+    "bytes": 2787395,
+    "gzipBytes": 998243,
     "limitBytes": 4718592
   },
   "routes": {
     "home-light": {
       "hueOk": 1,
-      "sampled": 122690,
+      "sampled": 122735,
       "overflow": 0
     },
     "inicio-light": {
@@ -38,32 +38,32 @@
     },
     "checkout-light": {
       "hueOk": 1,
-      "sampled": 43630,
+      "sampled": 43631,
       "overflow": 0
     },
     "seguimiento-light": {
       "hueOk": 1,
-      "sampled": 52820,
+      "sampled": 6482,
       "overflow": 0
     },
     "favoritos-light": {
       "hueOk": 1,
-      "sampled": 48266,
+      "sampled": 48268,
       "overflow": 0
     },
     "cuenta-ingresar-light": {
       "hueOk": 1,
-      "sampled": 107575,
+      "sampled": 90105,
       "overflow": 0
     },
     "cuenta-registro-light": {
       "hueOk": 1,
-      "sampled": 106634,
+      "sampled": 92367,
       "overflow": 0
     },
     "login-light": {
       "hueOk": 1,
-      "sampled": 193567,
+      "sampled": 194396,
       "overflow": 0
     },
     "admin-inicio-light": {
@@ -83,12 +83,12 @@
     },
     "admin-movimientos-light": {
       "hueOk": 1,
-      "sampled": 9287,
+      "sampled": 9732,
       "overflow": 0
     },
     "admin-pedidos-light": {
       "hueOk": 1,
-      "sampled": 16762,
+      "sampled": 16798,
       "overflow": 0
     },
     "admin-reposicion-light": {
@@ -103,7 +103,7 @@
     },
     "home-dark": {
       "hueOk": 1,
-      "sampled": 122795,
+      "sampled": 122829,
       "overflow": 0
     },
     "inicio-dark": {
@@ -133,12 +133,12 @@
     },
     "checkout-dark": {
       "hueOk": 1,
-      "sampled": 27622,
+      "sampled": 27620,
       "overflow": 0
     },
     "seguimiento-dark": {
       "hueOk": 1,
-      "sampled": 7625,
+      "sampled": 6010,
       "overflow": 0
     },
     "favoritos-dark": {
@@ -148,17 +148,17 @@
     },
     "cuenta-ingresar-dark": {
       "hueOk": 1,
-      "sampled": 92932,
+      "sampled": 91370,
       "overflow": 0
     },
     "cuenta-registro-dark": {
       "hueOk": 1,
-      "sampled": 91821,
+      "sampled": 93387,
       "overflow": 0
     },
     "login-dark": {
       "hueOk": 1,
-      "sampled": 11605,
+      "sampled": 10931,
       "overflow": 0
     },
     "admin-inicio-dark": {
@@ -178,12 +178,12 @@
     },
     "admin-movimientos-dark": {
       "hueOk": 1,
-      "sampled": 13892,
+      "sampled": 16096,
       "overflow": 0
     },
     "admin-pedidos-dark": {
       "hueOk": 1,
-      "sampled": 22656,
+      "sampled": 22729,
       "overflow": 0
     },
     "admin-reposicion-dark": {
@@ -198,27 +198,27 @@
     },
     "home-320-light": {
       "hueOk": 1,
-      "sampled": 19419,
+      "sampled": 19417,
       "overflow": 0
     },
     "inicio-320-light": {
       "hueOk": 1,
-      "sampled": 22961,
+      "sampled": 22951,
       "overflow": 0
     },
     "catalogo-320-light": {
       "hueOk": 1,
-      "sampled": 4077,
+      "sampled": 4137,
       "overflow": 0
     },
     "ficha-320-light": {
       "hueOk": 1,
-      "sampled": 21691,
+      "sampled": 21710,
       "overflow": 0
     },
     "carrito-320-light": {
       "hueOk": 1,
-      "sampled": 4266,
+      "sampled": 4268,
       "overflow": 0
     },
     "admin-inventario-320-light": {
@@ -228,22 +228,22 @@
     },
     "home-320-dark": {
       "hueOk": 1,
-      "sampled": 19368,
+      "sampled": 19412,
       "overflow": 0
     },
     "inicio-320-dark": {
       "hueOk": 1,
-      "sampled": 23791,
+      "sampled": 23761,
       "overflow": 0
     },
     "catalogo-320-dark": {
       "hueOk": 1,
-      "sampled": 11710,
+      "sampled": 11674,
       "overflow": 0
     },
     "ficha-320-dark": {
       "hueOk": 1,
-      "sampled": 20096,
+      "sampled": 20088,
       "overflow": 0
     },
     "carrito-320-dark": {
@@ -253,32 +253,32 @@
     },
     "admin-inventario-320-dark": {
       "hueOk": 1,
-      "sampled": 4824,
+      "sampled": 4820,
       "overflow": 0
     },
     "home-mobile-light": {
       "hueOk": 1,
-      "sampled": 33621,
+      "sampled": 33599,
       "overflow": 0
     },
     "inicio-mobile-light": {
       "hueOk": 1,
-      "sampled": 30508,
+      "sampled": 30684,
       "overflow": 0
     },
     "catalogo-mobile-light": {
       "hueOk": 1,
-      "sampled": 11634,
+      "sampled": 11516,
       "overflow": 0
     },
     "ficha-mobile-light": {
       "hueOk": 1,
-      "sampled": 31882,
+      "sampled": 31900,
       "overflow": 0
     },
     "carrito-mobile-light": {
       "hueOk": 1,
-      "sampled": 10188,
+      "sampled": 10130,
       "overflow": 0
     },
     "admin-inventario-mobile-light": {
@@ -288,77 +288,77 @@
     },
     "home-mobile-dark": {
       "hueOk": 1,
-      "sampled": 33616,
+      "sampled": 33643,
       "overflow": 0
     },
     "inicio-mobile-dark": {
       "hueOk": 1,
-      "sampled": 31135,
+      "sampled": 31322,
       "overflow": 0
     },
     "catalogo-mobile-dark": {
       "hueOk": 1,
-      "sampled": 26730,
+      "sampled": 26433,
       "overflow": 0
     },
     "ficha-mobile-dark": {
       "hueOk": 1,
-      "sampled": 28673,
+      "sampled": 28662,
       "overflow": 0
     },
     "carrito-mobile-dark": {
       "hueOk": 1,
-      "sampled": 23252,
+      "sampled": 22970,
       "overflow": 0
     },
     "admin-inventario-mobile-dark": {
       "hueOk": 1,
-      "sampled": 6359,
+      "sampled": 6353,
       "overflow": 0
     },
     "home-412-light": {
       "hueOk": 1,
-      "sampled": 37354,
+      "sampled": 37324,
       "overflow": 0
     },
     "inicio-412-light": {
       "hueOk": 1,
-      "sampled": 33449,
+      "sampled": 33679,
       "overflow": 0
     },
     "catalogo-412-light": {
       "hueOk": 1,
-      "sampled": 14321,
+      "sampled": 14484,
       "overflow": 0
     },
     "ficha-412-light": {
       "hueOk": 1,
-      "sampled": 35537,
+      "sampled": 35561,
       "overflow": 0
     },
     "carrito-412-light": {
       "hueOk": 1,
-      "sampled": 11227,
+      "sampled": 11241,
       "overflow": 0
     },
     "admin-inventario-412-light": {
       "hueOk": 1,
-      "sampled": 6384,
+      "sampled": 6381,
       "overflow": 0
     },
     "home-412-dark": {
       "hueOk": 1,
-      "sampled": 37250,
+      "sampled": 37322,
       "overflow": 0
     },
     "inicio-412-dark": {
       "hueOk": 1,
-      "sampled": 34278,
+      "sampled": 34478,
       "overflow": 0
     },
     "catalogo-412-dark": {
       "hueOk": 1,
-      "sampled": 32185,
+      "sampled": 32124,
       "overflow": 0
     },
     "ficha-412-dark": {
@@ -368,7 +368,7 @@
     },
     "carrito-412-dark": {
       "hueOk": 1,
-      "sampled": 30561,
+      "sampled": 30428,
       "overflow": 0
     },
     "admin-inventario-412-dark": {
@@ -378,27 +378,27 @@
     },
     "home-768-light": {
       "hueOk": 1,
-      "sampled": 66070,
+      "sampled": 66073,
       "overflow": 0
     },
     "inicio-768-light": {
       "hueOk": 1,
-      "sampled": 68593,
+      "sampled": 68775,
       "overflow": 0
     },
     "catalogo-768-light": {
       "hueOk": 1,
-      "sampled": 29049,
+      "sampled": 28929,
       "overflow": 0
     },
     "ficha-768-light": {
       "hueOk": 1,
-      "sampled": 56580,
+      "sampled": 56164,
       "overflow": 0
     },
     "carrito-768-light": {
       "hueOk": 1,
-      "sampled": 25650,
+      "sampled": 25589,
       "overflow": 0
     },
     "admin-inventario-768-light": {
@@ -408,27 +408,27 @@
     },
     "home-768-dark": {
       "hueOk": 1,
-      "sampled": 66075,
+      "sampled": 66066,
       "overflow": 0
     },
     "inicio-768-dark": {
       "hueOk": 1,
-      "sampled": 69887,
+      "sampled": 70088,
       "overflow": 0
     },
     "catalogo-768-dark": {
       "hueOk": 1,
-      "sampled": 69534,
+      "sampled": 69397,
       "overflow": 0
     },
     "ficha-768-dark": {
       "hueOk": 1,
-      "sampled": 51976,
+      "sampled": 51539,
       "overflow": 0
     },
     "carrito-768-dark": {
       "hueOk": 1,
-      "sampled": 51457,
+      "sampled": 51231,
       "overflow": 0
     },
     "admin-inventario-768-dark": {
@@ -438,7 +438,7 @@
     },
     "home-1280-light": {
       "hueOk": 1,
-      "sampled": 78042,
+      "sampled": 78191,
       "overflow": 0
     },
     "inicio-1280-light": {
@@ -448,12 +448,12 @@
     },
     "catalogo-1280-light": {
       "hueOk": 1,
-      "sampled": 35469,
+      "sampled": 35461,
       "overflow": 0
     },
     "ficha-1280-light": {
       "hueOk": 1,
-      "sampled": 88576,
+      "sampled": 88319,
       "overflow": 0
     },
     "carrito-1280-light": {
@@ -468,7 +468,7 @@
     },
     "home-1280-dark": {
       "hueOk": 1,
-      "sampled": 78037,
+      "sampled": 78326,
       "overflow": 0
     },
     "inicio-1280-dark": {
@@ -483,12 +483,12 @@
     },
     "ficha-1280-dark": {
       "hueOk": 1,
-      "sampled": 81873,
+      "sampled": 81811,
       "overflow": 0
     },
     "carrito-1280-dark": {
       "hueOk": 1,
-      "sampled": 52303,
+      "sampled": 52298,
       "overflow": 0
     },
     "admin-inventario-1280-dark": {
@@ -499,13 +499,7 @@
   },
   "mobile": {
     "320-light-home": {
-      "smallTargets": [
-        {
-          "el": "a.btn.btn--primary «Crear cuenta»",
-          "w": 104,
-          "h": 40
-        }
-      ],
+      "smallTargets": [],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -513,13 +507,7 @@
       "maxTask": 0
     },
     "320-light-inicio": {
-      "smallTargets": [
-        {
-          "el": "button.delivery-chip__trigger «Entrega en Caracas. Cambiar zona»",
-          "w": 320,
-          "h": 40
-        }
-      ],
+      "smallTargets": [],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -527,13 +515,7 @@
       "maxTask": 0
     },
     "320-light-catalogo": {
-      "smallTargets": [
-        {
-          "el": "button.delivery-chip__trigger «Entrega en Caracas. Cambiar zona»",
-          "w": 320,
-          "h": 40
-        }
-      ],
+      "smallTargets": [],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -541,13 +523,7 @@
       "maxTask": 0
     },
     "320-light-ficha": {
-      "smallTargets": [
-        {
-          "el": "button.delivery-chip__trigger «Entrega en Caracas. Cambiar zona»",
-          "w": 320,
-          "h": 40
-        }
-      ],
+      "smallTargets": [],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -555,13 +531,7 @@
       "maxTask": 0
     },
     "320-light-carrito": {
-      "smallTargets": [
-        {
-          "el": "button.delivery-chip__trigger «Entrega en Caracas. Cambiar zona»",
-          "w": 320,
-          "h": 40
-        }
-      ],
+      "smallTargets": [],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -577,13 +547,7 @@
       "maxTask": 0
     },
     "320-dark-home": {
-      "smallTargets": [
-        {
-          "el": "a.btn.btn--primary «Crear cuenta»",
-          "w": 104,
-          "h": 40
-        }
-      ],
+      "smallTargets": [],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -591,13 +555,7 @@
       "maxTask": 0
     },
     "320-dark-inicio": {
-      "smallTargets": [
-        {
-          "el": "button.delivery-chip__trigger «Entrega en Caracas. Cambiar zona»",
-          "w": 320,
-          "h": 40
-        }
-      ],
+      "smallTargets": [],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -605,13 +563,7 @@
       "maxTask": 0
     },
     "320-dark-catalogo": {
-      "smallTargets": [
-        {
-          "el": "button.delivery-chip__trigger «Entrega en Caracas. Cambiar zona»",
-          "w": 320,
-          "h": 40
-        }
-      ],
+      "smallTargets": [],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -619,13 +571,7 @@
       "maxTask": 0
     },
     "320-dark-ficha": {
-      "smallTargets": [
-        {
-          "el": "button.delivery-chip__trigger «Entrega en Caracas. Cambiar zona»",
-          "w": 320,
-          "h": 40
-        }
-      ],
+      "smallTargets": [],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -633,13 +579,7 @@
       "maxTask": 0
     },
     "320-dark-carrito": {
-      "smallTargets": [
-        {
-          "el": "button.delivery-chip__trigger «Entrega en Caracas. Cambiar zona»",
-          "w": 320,
-          "h": 40
-        }
-      ],
+      "smallTargets": [],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -655,13 +595,7 @@
       "maxTask": 0
     },
     "390-light-home": {
-      "smallTargets": [
-        {
-          "el": "a.btn.btn--primary «Crear cuenta»",
-          "w": 104,
-          "h": 40
-        }
-      ],
+      "smallTargets": [],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -669,13 +603,7 @@
       "maxTask": 0
     },
     "390-light-inicio": {
-      "smallTargets": [
-        {
-          "el": "button.delivery-chip__trigger «Entrega en Caracas. Cambiar zona»",
-          "w": 390,
-          "h": 40
-        }
-      ],
+      "smallTargets": [],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -683,13 +611,7 @@
       "maxTask": 0
     },
     "390-light-catalogo": {
-      "smallTargets": [
-        {
-          "el": "button.delivery-chip__trigger «Entrega en Caracas. Cambiar zona»",
-          "w": 390,
-          "h": 40
-        }
-      ],
+      "smallTargets": [],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -697,13 +619,7 @@
       "maxTask": 0
     },
     "390-light-ficha": {
-      "smallTargets": [
-        {
-          "el": "button.delivery-chip__trigger «Entrega en Caracas. Cambiar zona»",
-          "w": 390,
-          "h": 40
-        }
-      ],
+      "smallTargets": [],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -711,13 +627,7 @@
       "maxTask": 0
     },
     "390-light-carrito": {
-      "smallTargets": [
-        {
-          "el": "button.delivery-chip__trigger «Entrega en Caracas. Cambiar zona»",
-          "w": 390,
-          "h": 40
-        }
-      ],
+      "smallTargets": [],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -733,13 +643,7 @@
       "maxTask": 0
     },
     "390-dark-home": {
-      "smallTargets": [
-        {
-          "el": "a.btn.btn--primary «Crear cuenta»",
-          "w": 104,
-          "h": 40
-        }
-      ],
+      "smallTargets": [],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -747,13 +651,7 @@
       "maxTask": 0
     },
     "390-dark-inicio": {
-      "smallTargets": [
-        {
-          "el": "button.delivery-chip__trigger «Entrega en Caracas. Cambiar zona»",
-          "w": 390,
-          "h": 40
-        }
-      ],
+      "smallTargets": [],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -761,13 +659,7 @@
       "maxTask": 0
     },
     "390-dark-catalogo": {
-      "smallTargets": [
-        {
-          "el": "button.delivery-chip__trigger «Entrega en Caracas. Cambiar zona»",
-          "w": 390,
-          "h": 40
-        }
-      ],
+      "smallTargets": [],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -775,13 +667,7 @@
       "maxTask": 0
     },
     "390-dark-ficha": {
-      "smallTargets": [
-        {
-          "el": "button.delivery-chip__trigger «Entrega en Caracas. Cambiar zona»",
-          "w": 390,
-          "h": 40
-        }
-      ],
+      "smallTargets": [],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -789,13 +675,7 @@
       "maxTask": 0
     },
     "390-dark-carrito": {
-      "smallTargets": [
-        {
-          "el": "button.delivery-chip__trigger «Entrega en Caracas. Cambiar zona»",
-          "w": 390,
-          "h": 40
-        }
-      ],
+      "smallTargets": [],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -811,13 +691,7 @@
       "maxTask": 0
     },
     "412-light-home": {
-      "smallTargets": [
-        {
-          "el": "a.btn.btn--primary «Crear cuenta»",
-          "w": 104,
-          "h": 40
-        }
-      ],
+      "smallTargets": [],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -825,13 +699,7 @@
       "maxTask": 0
     },
     "412-light-inicio": {
-      "smallTargets": [
-        {
-          "el": "button.delivery-chip__trigger «Entrega en Caracas. Cambiar zona»",
-          "w": 412,
-          "h": 40
-        }
-      ],
+      "smallTargets": [],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -839,13 +707,7 @@
       "maxTask": 0
     },
     "412-light-catalogo": {
-      "smallTargets": [
-        {
-          "el": "button.delivery-chip__trigger «Entrega en Caracas. Cambiar zona»",
-          "w": 412,
-          "h": 40
-        }
-      ],
+      "smallTargets": [],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -853,13 +715,7 @@
       "maxTask": 0
     },
     "412-light-ficha": {
-      "smallTargets": [
-        {
-          "el": "button.delivery-chip__trigger «Entrega en Caracas. Cambiar zona»",
-          "w": 412,
-          "h": 40
-        }
-      ],
+      "smallTargets": [],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -867,13 +723,7 @@
       "maxTask": 0
     },
     "412-light-carrito": {
-      "smallTargets": [
-        {
-          "el": "button.delivery-chip__trigger «Entrega en Caracas. Cambiar zona»",
-          "w": 412,
-          "h": 40
-        }
-      ],
+      "smallTargets": [],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -889,13 +739,7 @@
       "maxTask": 0
     },
     "412-dark-home": {
-      "smallTargets": [
-        {
-          "el": "a.btn.btn--primary «Crear cuenta»",
-          "w": 104,
-          "h": 40
-        }
-      ],
+      "smallTargets": [],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -903,13 +747,7 @@
       "maxTask": 0
     },
     "412-dark-inicio": {
-      "smallTargets": [
-        {
-          "el": "button.delivery-chip__trigger «Entrega en Caracas. Cambiar zona»",
-          "w": 412,
-          "h": 40
-        }
-      ],
+      "smallTargets": [],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -917,13 +755,7 @@
       "maxTask": 0
     },
     "412-dark-catalogo": {
-      "smallTargets": [
-        {
-          "el": "button.delivery-chip__trigger «Entrega en Caracas. Cambiar zona»",
-          "w": 412,
-          "h": 40
-        }
-      ],
+      "smallTargets": [],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -931,13 +763,7 @@
       "maxTask": 0
     },
     "412-dark-ficha": {
-      "smallTargets": [
-        {
-          "el": "button.delivery-chip__trigger «Entrega en Caracas. Cambiar zona»",
-          "w": 412,
-          "h": 40
-        }
-      ],
+      "smallTargets": [],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -945,13 +771,7 @@
       "maxTask": 0
     },
     "412-dark-carrito": {
-      "smallTargets": [
-        {
-          "el": "button.delivery-chip__trigger «Entrega en Caracas. Cambiar zona»",
-          "w": 412,
-          "h": 40
-        }
-      ],
+      "smallTargets": [],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -967,13 +787,7 @@
       "maxTask": 0
     },
     "768-light-home": {
-      "smallTargets": [
-        {
-          "el": "a.btn.btn--primary «Crear cuenta»",
-          "w": 114,
-          "h": 40
-        }
-      ],
+      "smallTargets": [],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -981,13 +795,7 @@
       "maxTask": 0
     },
     "768-light-inicio": {
-      "smallTargets": [
-        {
-          "el": "button.delivery-chip__trigger «Entrega en Caracas. Cambiar zona»",
-          "w": 768,
-          "h": 40
-        }
-      ],
+      "smallTargets": [],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -995,13 +803,7 @@
       "maxTask": 0
     },
     "768-light-catalogo": {
-      "smallTargets": [
-        {
-          "el": "button.delivery-chip__trigger «Entrega en Caracas. Cambiar zona»",
-          "w": 768,
-          "h": 40
-        }
-      ],
+      "smallTargets": [],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -1009,13 +811,7 @@
       "maxTask": 0
     },
     "768-light-ficha": {
-      "smallTargets": [
-        {
-          "el": "button.delivery-chip__trigger «Entrega en Caracas. Cambiar zona»",
-          "w": 768,
-          "h": 40
-        }
-      ],
+      "smallTargets": [],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -1023,13 +819,7 @@
       "maxTask": 0
     },
     "768-light-carrito": {
-      "smallTargets": [
-        {
-          "el": "button.delivery-chip__trigger «Entrega en Caracas. Cambiar zona»",
-          "w": 768,
-          "h": 40
-        }
-      ],
+      "smallTargets": [],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -1045,13 +835,7 @@
       "maxTask": 0
     },
     "768-dark-home": {
-      "smallTargets": [
-        {
-          "el": "a.btn.btn--primary «Crear cuenta»",
-          "w": 114,
-          "h": 40
-        }
-      ],
+      "smallTargets": [],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -1059,13 +843,7 @@
       "maxTask": 0
     },
     "768-dark-inicio": {
-      "smallTargets": [
-        {
-          "el": "button.delivery-chip__trigger «Entrega en Caracas. Cambiar zona»",
-          "w": 768,
-          "h": 40
-        }
-      ],
+      "smallTargets": [],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -1073,13 +851,7 @@
       "maxTask": 0
     },
     "768-dark-catalogo": {
-      "smallTargets": [
-        {
-          "el": "button.delivery-chip__trigger «Entrega en Caracas. Cambiar zona»",
-          "w": 768,
-          "h": 40
-        }
-      ],
+      "smallTargets": [],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -1087,13 +859,7 @@
       "maxTask": 0
     },
     "768-dark-ficha": {
-      "smallTargets": [
-        {
-          "el": "button.delivery-chip__trigger «Entrega en Caracas. Cambiar zona»",
-          "w": 768,
-          "h": 40
-        }
-      ],
+      "smallTargets": [],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -1101,13 +867,7 @@
       "maxTask": 0
     },
     "768-dark-carrito": {
-      "smallTargets": [
-        {
-          "el": "button.delivery-chip__trigger «Entrega en Caracas. Cambiar zona»",
-          "w": 768,
-          "h": 40
-        }
-      ],
+      "smallTargets": [],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -1123,13 +883,7 @@
       "maxTask": 0
     },
     "1280-light-home": {
-      "smallTargets": [
-        {
-          "el": "a.btn.btn--primary «Crear cuenta»",
-          "w": 114,
-          "h": 40
-        }
-      ],
+      "smallTargets": [],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -1137,13 +891,7 @@
       "maxTask": 0
     },
     "1280-light-inicio": {
-      "smallTargets": [
-        {
-          "el": "button.delivery-chip__trigger «Entrega en Caracas. Cambiar zona»",
-          "w": 174,
-          "h": 40
-        }
-      ],
+      "smallTargets": [],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -1151,13 +899,7 @@
       "maxTask": 0
     },
     "1280-light-catalogo": {
-      "smallTargets": [
-        {
-          "el": "button.delivery-chip__trigger «Entrega en Caracas. Cambiar zona»",
-          "w": 174,
-          "h": 40
-        }
-      ],
+      "smallTargets": [],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -1165,13 +907,7 @@
       "maxTask": 0
     },
     "1280-light-ficha": {
-      "smallTargets": [
-        {
-          "el": "button.delivery-chip__trigger «Entrega en Caracas. Cambiar zona»",
-          "w": 174,
-          "h": 40
-        }
-      ],
+      "smallTargets": [],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -1179,13 +915,7 @@
       "maxTask": 0
     },
     "1280-light-carrito": {
-      "smallTargets": [
-        {
-          "el": "button.delivery-chip__trigger «Entrega en Caracas. Cambiar zona»",
-          "w": 174,
-          "h": 40
-        }
-      ],
+      "smallTargets": [],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -1201,13 +931,7 @@
       "maxTask": 0
     },
     "1280-dark-home": {
-      "smallTargets": [
-        {
-          "el": "a.btn.btn--primary «Crear cuenta»",
-          "w": 114,
-          "h": 40
-        }
-      ],
+      "smallTargets": [],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -1215,13 +939,7 @@
       "maxTask": 0
     },
     "1280-dark-inicio": {
-      "smallTargets": [
-        {
-          "el": "button.delivery-chip__trigger «Entrega en Caracas. Cambiar zona»",
-          "w": 174,
-          "h": 40
-        }
-      ],
+      "smallTargets": [],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -1229,13 +947,7 @@
       "maxTask": 0
     },
     "1280-dark-catalogo": {
-      "smallTargets": [
-        {
-          "el": "button.delivery-chip__trigger «Entrega en Caracas. Cambiar zona»",
-          "w": 174,
-          "h": 40
-        }
-      ],
+      "smallTargets": [],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -1243,13 +955,7 @@
       "maxTask": 0
     },
     "1280-dark-ficha": {
-      "smallTargets": [
-        {
-          "el": "button.delivery-chip__trigger «Entrega en Caracas. Cambiar zona»",
-          "w": 174,
-          "h": 40
-        }
-      ],
+      "smallTargets": [],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -1257,13 +963,7 @@
       "maxTask": 0
     },
     "1280-dark-carrito": {
-      "smallTargets": [
-        {
-          "el": "button.delivery-chip__trigger «Entrega en Caracas. Cambiar zona»",
-          "w": 174,
-          "h": 40
-        }
-      ],
+      "smallTargets": [],
       "smallFields": [],
       "overflow": 0,
       "cls": 0,
@@ -1373,6 +1073,18 @@
     "light: https://images.openfoodfacts.org/images/products/611/103/500/1673/front_fr.3.400.jpg",
     "light: https://images.openfoodfacts.org/images/products/611/112/800/0071/front_fr.62.400.jpg",
     "light: https://images.openfoodfacts.org/images/products/611/112/800/0088/front_fr.34.400.jpg",
+    "light: https://images.openfoodfacts.org/images/products/611/112/800/0163/front_fr.63.400.jpg",
+    "light: https://images.openfoodfacts.org/images/products/611/124/836/0130/front_fr.52.400.jpg",
+    "light: https://images.openfoodfacts.org/images/products/541/118/811/0835/front_en.704.400.jpg",
+    "light: https://images.openfoodfacts.org/images/products/322/885/700/0166/front_en.1884.400.jpg",
+    "light: https://images.openfoodfacts.org/images/products/302/933/002/2428/front_fr.311.400.jpg",
+    "light: https://images.openfoodfacts.org/images/products/000/001/625/6866/front_fr.105.400.jpg",
+    "light: https://images.openfoodfacts.org/images/products/611/125/175/3912/front_en.10.400.jpg",
+    "light: https://images.openfoodfacts.org/images/products/328/423/001/1884/front_fr.161.400.jpg",
+    "light: https://images.openfoodfacts.org/images/products/611/103/500/1635/front_en.38.400.jpg",
+    "light: https://images.openfoodfacts.org/images/products/611/103/500/1673/front_fr.3.400.jpg",
+    "light: https://images.openfoodfacts.org/images/products/611/112/800/0071/front_fr.62.400.jpg",
+    "light: https://images.openfoodfacts.org/images/products/611/112/800/0088/front_fr.34.400.jpg",
     "dark: https://cdn.dummyjson.com/product-images/sports-accessories/tennis-racket/1.webp",
     "dark: https://cdn.dummyjson.com/product-images/sports-accessories/american-football/1.webp",
     "dark: https://cdn.dummyjson.com/product-images/smartphones/samsung-galaxy-s7/1.webp",
@@ -1409,14 +1121,6 @@
     "dark: https://cdn.dummyjson.com/product-images/fragrances/calvin-klein-ck-one/1.webp",
     "dark: https://cdn.dummyjson.com/product-images/fragrances/chanel-coco-noir-eau-de/1.webp",
     "dark: https://cdn.dummyjson.com/product-images/fragrances/dior-j'adore/1.webp",
-    "dark: https://images.openfoodfacts.org/images/products/322/885/700/0166/front_en.1884.400.jpg",
-    "dark: https://images.openfoodfacts.org/images/products/302/933/002/2428/front_fr.311.400.jpg",
-    "dark: https://images.openfoodfacts.org/images/products/000/001/625/6866/front_fr.105.400.jpg",
-    "dark: https://images.openfoodfacts.org/images/products/611/125/175/3912/front_en.10.400.jpg",
-    "dark: https://images.openfoodfacts.org/images/products/328/423/001/1884/front_fr.161.400.jpg",
-    "dark: https://images.openfoodfacts.org/images/products/611/103/500/1635/front_en.38.400.jpg",
-    "dark: https://images.openfoodfacts.org/images/products/611/103/500/1673/front_fr.3.400.jpg",
-    "dark: https://images.openfoodfacts.org/images/products/611/112/800/0071/front_fr.62.400.jpg",
     "dark: https://images.openfoodfacts.org/images/products/322/885/700/0166/front_en.1884.400.jpg",
     "dark: https://images.openfoodfacts.org/images/products/302/933/002/2428/front_fr.311.400.jpg",
     "dark: https://images.openfoodfacts.org/images/products/000/001/625/6866/front_fr.105.400.jpg",
@@ -1681,9 +1385,7 @@
     "e2e-filtros: https://cdn.dummyjson.com/product-images/tops/gray-dress/1.webp"
   ],
   "errors": [],
-  "problems": [
-    "50 objetivos táctiles por debajo de 44 px"
-  ],
+  "problems": [],
   "searchIsland": {
     "light": {
       "rest": {
@@ -1893,7 +1595,7 @@
   },
   "mobileSummary": {
     "measurements": 60,
-    "smallTargets": 50,
+    "smallTargets": 0,
     "smallFields": 0,
     "maxOverflow": 0,
     "maxCls": 0,

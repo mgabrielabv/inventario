@@ -1,0 +1,427 @@
+{
+  "total": 84,
+  "passed": 68,
+  "failed": 16,
+  "checks": [
+    {
+      "name": "1.order.light svg",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "1.order.light 3 cajas",
+      "pass": true,
+      "detail": "3"
+    },
+    {
+      "name": "1.order.light 3 caras con bbox",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "1.order.light caras con área",
+      "pass": false,
+      "detail": ""
+    },
+    {
+      "name": "1.order.light sin desborde",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "1.order.light etiqueta debajo",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "1.login.light svg",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "1.login.light 3 cajas",
+      "pass": true,
+      "detail": "3"
+    },
+    {
+      "name": "1.login.light 3 caras con bbox",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "1.login.light caras con área",
+      "pass": false,
+      "detail": ""
+    },
+    {
+      "name": "1.login.light sin desborde",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "2.light (sin sesión personal, omitido)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "3.light 4 etiquetas",
+      "pass": true,
+      "detail": "4"
+    },
+    {
+      "name": "3.light etiquetas disjuntas",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "3.light 1 línea",
+      "pass": false,
+      "detail": ""
+    },
+    {
+      "name": "3.light centrado 1521",
+      "pass": true,
+      "detail": "{\"l\":160.5,\"r\":160.5}"
+    },
+    {
+      "name": "4.#/cuenta/registro.light sin enlaces tienda",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "4.#/cuenta/registro.light sin palabras tienda",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "4.#/cuenta/registro.light volver al inicio",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "4.#/cuenta/registro.light ≥44",
+      "pass": false,
+      "detail": "84.6x28"
+    },
+    {
+      "name": "4.#/cuenta/registro.light sin desborde",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "4.#/cuenta/ingresar.light sin enlaces tienda",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "4.#/cuenta/ingresar.light sin palabras tienda",
+      "pass": false,
+      "detail": ""
+    },
+    {
+      "name": "4.#/cuenta/ingresar.light volver al inicio",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "4.#/cuenta/ingresar.light ≥44",
+      "pass": false,
+      "detail": "84.6x28"
+    },
+    {
+      "name": "4.#/cuenta/ingresar.light sin desborde",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "4.#/cuenta/recuperar.light sin enlaces tienda",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "4.#/cuenta/recuperar.light sin palabras tienda",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "4.#/cuenta/recuperar.light volver al inicio",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "4.#/cuenta/recuperar.light ≥44",
+      "pass": false,
+      "detail": "84.6x28"
+    },
+    {
+      "name": "4.#/cuenta/recuperar.light sin desborde",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "4.#/seguimiento.light sin enlaces tienda",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "4.#/seguimiento.light sin palabras tienda",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "4.#/seguimiento.light volver al inicio",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "4.#/seguimiento.light ≥44",
+      "pass": false,
+      "detail": "84.6x28"
+    },
+    {
+      "name": "4.#/seguimiento.light sin desborde",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "1.order.dark svg",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "1.order.dark 3 cajas",
+      "pass": true,
+      "detail": "3"
+    },
+    {
+      "name": "1.order.dark 3 caras con bbox",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "1.order.dark caras con área",
+      "pass": false,
+      "detail": ""
+    },
+    {
+      "name": "1.order.dark sin desborde",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "1.order.dark etiqueta debajo",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "1.login.dark svg",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "1.login.dark 3 cajas",
+      "pass": true,
+      "detail": "3"
+    },
+    {
+      "name": "1.login.dark 3 caras con bbox",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "1.login.dark caras con área",
+      "pass": false,
+      "detail": ""
+    },
+    {
+      "name": "1.login.dark sin desborde",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "2.dark (sin sesión personal, omitido)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "3.dark 4 etiquetas",
+      "pass": true,
+      "detail": "4"
+    },
+    {
+      "name": "3.dark etiquetas disjuntas",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "3.dark 1 línea",
+      "pass": false,
+      "detail": ""
+    },
+    {
+      "name": "3.dark centrado 1521",
+      "pass": true,
+      "detail": "{\"l\":160.5,\"r\":160.5}"
+    },
+    {
+      "name": "4.#/cuenta/registro.dark sin enlaces tienda",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "4.#/cuenta/registro.dark sin palabras tienda",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "4.#/cuenta/registro.dark volver al inicio",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "4.#/cuenta/registro.dark ≥44",
+      "pass": false,
+      "detail": "84.6x28"
+    },
+    {
+      "name": "4.#/cuenta/registro.dark sin desborde",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "4.#/cuenta/ingresar.dark sin enlaces tienda",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "4.#/cuenta/ingresar.dark sin palabras tienda",
+      "pass": false,
+      "detail": ""
+    },
+    {
+      "name": "4.#/cuenta/ingresar.dark volver al inicio",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "4.#/cuenta/ingresar.dark ≥44",
+      "pass": false,
+      "detail": "84.6x28"
+    },
+    {
+      "name": "4.#/cuenta/ingresar.dark sin desborde",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "4.#/cuenta/recuperar.dark sin enlaces tienda",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "4.#/cuenta/recuperar.dark sin palabras tienda",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "4.#/cuenta/recuperar.dark volver al inicio",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "4.#/cuenta/recuperar.dark ≥44",
+      "pass": false,
+      "detail": "84.6x28"
+    },
+    {
+      "name": "4.#/cuenta/recuperar.dark sin desborde",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "4.#/seguimiento.dark sin enlaces tienda",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "4.#/seguimiento.dark sin palabras tienda",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "4.#/seguimiento.dark volver al inicio",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "4.#/seguimiento.dark ≥44",
+      "pass": false,
+      "detail": "84.6x28"
+    },
+    {
+      "name": "4.#/seguimiento.dark sin desborde",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "5.320 sin desborde",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "5.320 no oculto bajo cabecera",
+      "pass": true,
+      "detail": "titleTop vs 56"
+    },
+    {
+      "name": "5.390 sin desborde",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "5.390 no oculto bajo cabecera",
+      "pass": true,
+      "detail": "titleTop vs 56"
+    },
+    {
+      "name": "5.768 sin desborde",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "5.768 no oculto bajo cabecera",
+      "pass": true,
+      "detail": "titleTop vs 56"
+    },
+    {
+      "name": "5.1440 sin desborde",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "5.1440 no oculto bajo cabecera",
+      "pass": true,
+      "detail": "titleTop vs 0"
+    },
+    {
+      "name": "5.1920 sin desborde",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "5.1920 no oculto bajo cabecera",
+      "pass": true,
+      "detail": "titleTop vs 0"
+    },
+    {
+      "name": "5.2560 sin desborde",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "5.2560 no oculto bajo cabecera",
+      "pass": true,
+      "detail": "titleTop vs 0"
+    }
+  ]
+}

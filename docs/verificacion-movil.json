@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T19:07:53.454Z",
+  "generatedAt": "2026-12-03T22:27:35.061Z",
   "viewports": [
     {
       "name": "320x568",
@@ -244,6 +244,11 @@
       "clipped": [],
       "smallTargets": [
         {
+          "el": "a.public-brand «Ivoria, volver al inicio»",
+          "w": 85,
+          "h": 28
+        },
+        {
           "el": "button.order-box__copy «Copiar código IVO-2026-000001»",
           "w": 87,
           "h": 43
@@ -259,7 +264,13 @@
       "overflowPx": 0,
       "overflowing": [],
       "clipped": [],
-      "smallTargets": [],
+      "smallTargets": [
+        {
+          "el": "a.public-brand «Ivoria, volver al inicio»",
+          "w": 85,
+          "h": 28
+        }
+      ],
       "smallFields": [],
       "covered": [],
       "cls": 0,
@@ -390,8 +401,8 @@
       "smallFields": [],
       "covered": [],
       "cls": 0,
-      "longTasks": 4,
-      "maxTask": 2386
+      "longTasks": 6,
+      "maxTask": 3173
     },
     "320x568|light|admin-pedidos": {
       "overflowPx": 0,
@@ -433,7 +444,7 @@
       "covered": [],
       "cls": 0,
       "longTasks": 1,
-      "maxTask": 443
+      "maxTask": 540
     },
     "320x568|light|admin-config": {
       "overflowPx": 0,
@@ -648,6 +659,11 @@
       "clipped": [],
       "smallTargets": [
         {
+          "el": "a.public-brand «Ivoria, volver al inicio»",
+          "w": 85,
+          "h": 28
+        },
+        {
           "el": "button.order-box__copy «Copiar código IVO-2026-000001»",
           "w": 87,
           "h": 43
@@ -663,7 +679,13 @@
       "overflowPx": 0,
       "overflowing": [],
       "clipped": [],
-      "smallTargets": [],
+      "smallTargets": [
+        {
+          "el": "a.public-brand «Ivoria, volver al inicio»",
+          "w": 85,
+          "h": 28
+        }
+      ],
       "smallFields": [],
       "covered": [],
       "cls": 0,
@@ -794,8 +816,8 @@
       "smallFields": [],
       "covered": [],
       "cls": 0,
-      "longTasks": 4,
-      "maxTask": 2257
+      "longTasks": 5,
+      "maxTask": 3204
     },
     "320x568|dark|admin-pedidos": {
       "overflowPx": 0,
@@ -837,7 +859,7 @@
       "covered": [],
       "cls": 0,
       "longTasks": 1,
-      "maxTask": 420
+      "maxTask": 556
     },
     "320x568|dark|admin-config": {
       "overflowPx": 0,
@@ -1052,6 +1074,11 @@
       "clipped": [],
       "smallTargets": [
         {
+          "el": "a.public-brand «Ivoria, volver al inicio»",
+          "w": 85,
+          "h": 28
+        },
+        {
           "el": "button.order-box__copy «Copiar código IVO-2026-000001»",
           "w": 87,
           "h": 43
@@ -1067,7 +1094,13 @@
       "overflowPx": 0,
       "overflowing": [],
       "clipped": [],
-      "smallTargets": [],
+      "smallTargets": [
+        {
+          "el": "a.public-brand «Ivoria, volver al inicio»",
+          "w": 85,
+          "h": 28
+        }
+      ],
       "smallFields": [],
       "covered": [],
       "cls": 0,
@@ -1203,8 +1236,8 @@
       "smallFields": [],
       "covered": [],
       "cls": 0,
-      "longTasks": 5,
-      "maxTask": 2472
+      "longTasks": 6,
+      "maxTask": 3269
     },
     "360x740|light|admin-pedidos": {
       "overflowPx": 0,
@@ -1246,7 +1279,7 @@
       "covered": [],
       "cls": 0,
       "longTasks": 1,
-      "maxTask": 524
+      "maxTask": 569
     },
     "360x740|light|admin-config": {
       "overflowPx": 0,
@@ -1461,6 +1494,11 @@
       "clipped": [],
       "smallTargets": [
         {
+          "el": "a.public-brand «Ivoria, volver al inicio»",
+          "w": 85,
+          "h": 28
+        },
+        {
           "el": "button.order-box__copy «Copiar código IVO-2026-000001»",
           "w": 87,
           "h": 43
@@ -1476,7 +1514,13 @@
       "overflowPx": 0,
       "overflowing": [],
       "clipped": [],
-      "smallTargets": [],
+      "smallTargets": [
+        {
+          "el": "a.public-brand «Ivoria, volver al inicio»",
+          "w": 85,
+          "h": 28
+        }
+      ],
       "smallFields": [],
       "covered": [],
       "cls": 0,
@@ -1612,8 +1656,8 @@
       "smallFields": [],
       "covered": [],
       "cls": 0,
-      "longTasks": 5,
-      "maxTask": 2260
+      "longTasks": 7,
+      "maxTask": 3087
     },
     "360x740|dark|admin-pedidos": {
       "overflowPx": 0,
@@ -1655,7 +1699,7 @@
       "covered": [],
       "cls": 0,
       "longTasks": 1,
-      "maxTask": 438
+      "maxTask": 533
     },
     "360x740|dark|admin-config": {
       "overflowPx": 0,
@@ -1870,6 +1914,11 @@
       "clipped": [],
       "smallTargets": [
         {
+          "el": "a.public-brand «Ivoria, volver al inicio»",
+          "w": 85,
+          "h": 28
+        },
+        {
           "el": "button.order-box__copy «Copiar código IVO-2026-000001»",
           "w": 87,
           "h": 43
@@ -1885,7 +1934,13 @@
       "overflowPx": 0,
       "overflowing": [],
       "clipped": [],
-      "smallTargets": [],
+      "smallTargets": [
+        {
+          "el": "a.public-brand «Ivoria, volver al inicio»",
+          "w": 85,
+          "h": 28
+        }
+      ],
       "smallFields": [],
       "covered": [],
       "cls": 0,
@@ -2021,8 +2076,8 @@
       "smallFields": [],
       "covered": [],
       "cls": 0,
-      "longTasks": 4,
-      "maxTask": 2274
+      "longTasks": 5,
+      "maxTask": 3229
     },
     "390x844|light|admin-pedidos": {
       "overflowPx": 0,
@@ -2064,7 +2119,7 @@
       "covered": [],
       "cls": 0,
       "longTasks": 1,
-      "maxTask": 416
+      "maxTask": 544
     },
     "390x844|light|admin-config": {
       "overflowPx": 0,
@@ -2279,6 +2334,11 @@
       "clipped": [],
       "smallTargets": [
         {
+          "el": "a.public-brand «Ivoria, volver al inicio»",
+          "w": 85,
+          "h": 28
+        },
+        {
           "el": "button.order-box__copy «Copiar código IVO-2026-000001»",
           "w": 87,
           "h": 43
@@ -2294,7 +2354,13 @@
       "overflowPx": 0,
       "overflowing": [],
       "clipped": [],
-      "smallTargets": [],
+      "smallTargets": [
+        {
+          "el": "a.public-brand «Ivoria, volver al inicio»",
+          "w": 85,
+          "h": 28
+        }
+      ],
       "smallFields": [],
       "covered": [],
       "cls": 0,
@@ -2430,8 +2496,8 @@
       "smallFields": [],
       "covered": [],
       "cls": 0,
-      "longTasks": 4,
-      "maxTask": 2249
+      "longTasks": 5,
+      "maxTask": 3181
     },
     "390x844|dark|admin-pedidos": {
       "overflowPx": 0,
@@ -2473,7 +2539,7 @@
       "covered": [],
       "cls": 0,
       "longTasks": 1,
-      "maxTask": 425
+      "maxTask": 542
     },
     "390x844|dark|admin-config": {
       "overflowPx": 0,
@@ -2688,6 +2754,11 @@
       "clipped": [],
       "smallTargets": [
         {
+          "el": "a.public-brand «Ivoria, volver al inicio»",
+          "w": 85,
+          "h": 28
+        },
+        {
           "el": "button.order-box__copy «Copiar código IVO-2026-000001»",
           "w": 87,
           "h": 43
@@ -2703,7 +2774,13 @@
       "overflowPx": 0,
       "overflowing": [],
       "clipped": [],
-      "smallTargets": [],
+      "smallTargets": [
+        {
+          "el": "a.public-brand «Ivoria, volver al inicio»",
+          "w": 85,
+          "h": 28
+        }
+      ],
       "smallFields": [],
       "covered": [],
       "cls": 0,
@@ -2839,8 +2916,8 @@
       "smallFields": [],
       "covered": [],
       "cls": 0,
-      "longTasks": 5,
-      "maxTask": 2291
+      "longTasks": 3,
+      "maxTask": 3111
     },
     "412x915|light|admin-pedidos": {
       "overflowPx": 0,
@@ -2881,8 +2958,8 @@
       "smallFields": [],
       "covered": [],
       "cls": 0,
-      "longTasks": 1,
-      "maxTask": 446
+      "longTasks": 0,
+      "maxTask": 0
     },
     "412x915|light|admin-config": {
       "overflowPx": 0,
@@ -3097,6 +3174,11 @@
       "clipped": [],
       "smallTargets": [
         {
+          "el": "a.public-brand «Ivoria, volver al inicio»",
+          "w": 85,
+          "h": 28
+        },
+        {
           "el": "button.order-box__copy «Copiar código IVO-2026-000001»",
           "w": 87,
           "h": 43
@@ -3112,7 +3194,13 @@
       "overflowPx": 0,
       "overflowing": [],
       "clipped": [],
-      "smallTargets": [],
+      "smallTargets": [
+        {
+          "el": "a.public-brand «Ivoria, volver al inicio»",
+          "w": 85,
+          "h": 28
+        }
+      ],
       "smallFields": [],
       "covered": [],
       "cls": 0,
@@ -3248,8 +3336,8 @@
       "smallFields": [],
       "covered": [],
       "cls": 0,
-      "longTasks": 5,
-      "maxTask": 2333
+      "longTasks": 4,
+      "maxTask": 3010
     },
     "412x915|dark|admin-pedidos": {
       "overflowPx": 0,
@@ -3290,8 +3378,8 @@
       "smallFields": [],
       "covered": [],
       "cls": 0,
-      "longTasks": 1,
-      "maxTask": 428
+      "longTasks": 0,
+      "maxTask": 0
     },
     "412x915|dark|admin-config": {
       "overflowPx": 0,
@@ -3506,6 +3594,11 @@
       "clipped": [],
       "smallTargets": [
         {
+          "el": "a.public-brand «Ivoria, volver al inicio»",
+          "w": 85,
+          "h": 28
+        },
+        {
           "el": "button.order-box__copy «Copiar código IVO-2026-000001»",
           "w": 87,
           "h": 43
@@ -3521,7 +3614,13 @@
       "overflowPx": 0,
       "overflowing": [],
       "clipped": [],
-      "smallTargets": [],
+      "smallTargets": [
+        {
+          "el": "a.public-brand «Ivoria, volver al inicio»",
+          "w": 85,
+          "h": 28
+        }
+      ],
       "smallFields": [],
       "covered": [],
       "cls": 0,
@@ -3658,7 +3757,7 @@
       "covered": [],
       "cls": 0,
       "longTasks": 4,
-      "maxTask": 2336
+      "maxTask": 3335
     },
     "430x932|light|admin-pedidos": {
       "overflowPx": 0,
@@ -3700,7 +3799,7 @@
       "covered": [],
       "cls": 0,
       "longTasks": 1,
-      "maxTask": 431
+      "maxTask": 558
     },
     "430x932|light|admin-config": {
       "overflowPx": 0,
@@ -3915,6 +4014,11 @@
       "clipped": [],
       "smallTargets": [
         {
+          "el": "a.public-brand «Ivoria, volver al inicio»",
+          "w": 85,
+          "h": 28
+        },
+        {
           "el": "button.order-box__copy «Copiar código IVO-2026-000001»",
           "w": 87,
           "h": 43
@@ -3930,7 +4034,13 @@
       "overflowPx": 0,
       "overflowing": [],
       "clipped": [],
-      "smallTargets": [],
+      "smallTargets": [
+        {
+          "el": "a.public-brand «Ivoria, volver al inicio»",
+          "w": 85,
+          "h": 28
+        }
+      ],
       "smallFields": [],
       "covered": [],
       "cls": 0,
@@ -4066,8 +4176,8 @@
       "smallFields": [],
       "covered": [],
       "cls": 0,
-      "longTasks": 3,
-      "maxTask": 2265
+      "longTasks": 4,
+      "maxTask": 3246
     },
     "430x932|dark|admin-pedidos": {
       "overflowPx": 0,
@@ -4108,8 +4218,8 @@
       "smallFields": [],
       "covered": [],
       "cls": 0,
-      "longTasks": 0,
-      "maxTask": 0
+      "longTasks": 1,
+      "maxTask": 557
     },
     "430x932|dark|admin-config": {
       "overflowPx": 0,
@@ -4309,6 +4419,11 @@
       "clipped": [],
       "smallTargets": [
         {
+          "el": "a.public-brand «Ivoria, volver al inicio»",
+          "w": 85,
+          "h": 28
+        },
+        {
           "el": "button.order-box__copy «Copiar código IVO-2026-000001»",
           "w": 87,
           "h": 43
@@ -4324,7 +4439,13 @@
       "overflowPx": 0,
       "overflowing": [],
       "clipped": [],
-      "smallTargets": [],
+      "smallTargets": [
+        {
+          "el": "a.public-brand «Ivoria, volver al inicio»",
+          "w": 85,
+          "h": 28
+        }
+      ],
       "smallFields": [],
       "covered": [],
       "cls": 0,
@@ -4455,8 +4576,8 @@
       "smallFields": [],
       "covered": [],
       "cls": 0,
-      "longTasks": 6,
-      "maxTask": 2247
+      "longTasks": 7,
+      "maxTask": 3030
     },
     "844x390|light|admin-pedidos": {
       "overflowPx": 0,
@@ -4498,7 +4619,7 @@
       "covered": [],
       "cls": 0,
       "longTasks": 1,
-      "maxTask": 446
+      "maxTask": 520
     },
     "844x390|light|admin-config": {
       "overflowPx": 0,
@@ -4698,6 +4819,11 @@
       "clipped": [],
       "smallTargets": [
         {
+          "el": "a.public-brand «Ivoria, volver al inicio»",
+          "w": 85,
+          "h": 28
+        },
+        {
           "el": "button.order-box__copy «Copiar código IVO-2026-000001»",
           "w": 87,
           "h": 43
@@ -4713,7 +4839,13 @@
       "overflowPx": 0,
       "overflowing": [],
       "clipped": [],
-      "smallTargets": [],
+      "smallTargets": [
+        {
+          "el": "a.public-brand «Ivoria, volver al inicio»",
+          "w": 85,
+          "h": 28
+        }
+      ],
       "smallFields": [],
       "covered": [],
       "cls": 0,
@@ -4845,7 +4977,7 @@
       "covered": [],
       "cls": 0,
       "longTasks": 6,
-      "maxTask": 2343
+      "maxTask": 3360
     },
     "844x390|dark|admin-pedidos": {
       "overflowPx": 0,
@@ -4887,7 +5019,7 @@
       "covered": [],
       "cls": 0,
       "longTasks": 1,
-      "maxTask": 421
+      "maxTask": 549
     },
     "844x390|dark|admin-config": {
       "overflowPx": 0,
@@ -5087,6 +5219,11 @@
       "clipped": [],
       "smallTargets": [
         {
+          "el": "a.public-brand «Ivoria, volver al inicio»",
+          "w": 85,
+          "h": 28
+        },
+        {
           "el": "button.order-box__copy «Copiar código IVO-2026-000001»",
           "w": 87,
           "h": 43
@@ -5102,7 +5239,13 @@
       "overflowPx": 0,
       "overflowing": [],
       "clipped": [],
-      "smallTargets": [],
+      "smallTargets": [
+        {
+          "el": "a.public-brand «Ivoria, volver al inicio»",
+          "w": 85,
+          "h": 28
+        }
+      ],
       "smallFields": [],
       "covered": [],
       "cls": 0,
@@ -5233,8 +5376,8 @@
       "smallFields": [],
       "covered": [],
       "cls": 0,
-      "longTasks": 5,
-      "maxTask": 2262
+      "longTasks": 4,
+      "maxTask": 3298
     },
     "768x1024|light|admin-pedidos": {
       "overflowPx": 0,
@@ -5276,7 +5419,7 @@
       "covered": [],
       "cls": 0,
       "longTasks": 1,
-      "maxTask": 438
+      "maxTask": 547
     },
     "768x1024|light|admin-config": {
       "overflowPx": 0,
@@ -5476,6 +5619,11 @@
       "clipped": [],
       "smallTargets": [
         {
+          "el": "a.public-brand «Ivoria, volver al inicio»",
+          "w": 85,
+          "h": 28
+        },
+        {
           "el": "button.order-box__copy «Copiar código IVO-2026-000001»",
           "w": 87,
           "h": 43
@@ -5491,7 +5639,13 @@
       "overflowPx": 0,
       "overflowing": [],
       "clipped": [],
-      "smallTargets": [],
+      "smallTargets": [
+        {
+          "el": "a.public-brand «Ivoria, volver al inicio»",
+          "w": 85,
+          "h": 28
+        }
+      ],
       "smallFields": [],
       "covered": [],
       "cls": 0,
@@ -5623,7 +5777,7 @@
       "covered": [],
       "cls": 0,
       "longTasks": 4,
-      "maxTask": 2212
+      "maxTask": 3247
     },
     "768x1024|dark|admin-pedidos": {
       "overflowPx": 0,
@@ -5665,7 +5819,7 @@
       "covered": [],
       "cls": 0,
       "longTasks": 1,
-      "maxTask": 437
+      "maxTask": 526
     },
     "768x1024|dark|admin-config": {
       "overflowPx": 0,
@@ -5865,6 +6019,11 @@
       "clipped": [],
       "smallTargets": [
         {
+          "el": "a.public-brand «Ivoria, volver al inicio»",
+          "w": 85,
+          "h": 28
+        },
+        {
           "el": "button.order-box__copy «Copiar código IVO-2026-000001»",
           "w": 87,
           "h": 43
@@ -5880,7 +6039,13 @@
       "overflowPx": 0,
       "overflowing": [],
       "clipped": [],
-      "smallTargets": [],
+      "smallTargets": [
+        {
+          "el": "a.public-brand «Ivoria, volver al inicio»",
+          "w": 85,
+          "h": 28
+        }
+      ],
       "smallFields": [],
       "covered": [],
       "cls": 0,
@@ -6017,7 +6182,7 @@
       "covered": [],
       "cls": 0,
       "longTasks": 5,
-      "maxTask": 2219
+      "maxTask": 3238
     },
     "820x1180|light|admin-pedidos": {
       "overflowPx": 0,
@@ -6132,9 +6297,9 @@
           "right": 902
         },
         {
-          "el": "div.hero-item__float «Apple AirPods Max SilverApple · Crea tu cu»",
-          "left": 498,
-          "right": 821
+          "el": "li «Hogar y cocina63 productos»",
+          "left": 717,
+          "right": 929
         }
       ],
       "clipped": [],
@@ -6259,6 +6424,11 @@
       "clipped": [],
       "smallTargets": [
         {
+          "el": "a.public-brand «Ivoria, volver al inicio»",
+          "w": 85,
+          "h": 28
+        },
+        {
           "el": "button.order-box__copy «Copiar código IVO-2026-000001»",
           "w": 87,
           "h": 43
@@ -6274,7 +6444,13 @@
       "overflowPx": 0,
       "overflowing": [],
       "clipped": [],
-      "smallTargets": [],
+      "smallTargets": [
+        {
+          "el": "a.public-brand «Ivoria, volver al inicio»",
+          "w": 85,
+          "h": 28
+        }
+      ],
       "smallFields": [],
       "covered": [],
       "cls": 0,
@@ -6411,7 +6587,7 @@
       "covered": [],
       "cls": 0,
       "longTasks": 5,
-      "maxTask": 2237
+      "maxTask": 3127
     },
     "820x1180|dark|admin-pedidos": {
       "overflowPx": 0,
@@ -6522,13 +6698,13 @@
         },
         {
           "el": "svg",
-          "left": -24,
-          "right": 1303
+          "left": -19,
+          "right": 1298
         },
         {
           "el": "div.hero-item__float «Apple AirPods Max SilverApple · Crea tu cu»",
-          "left": 774,
-          "right": 1286
+          "left": 777,
+          "right": 1282
         }
       ],
       "clipped": [],
@@ -6637,6 +6813,11 @@
       "clipped": [],
       "smallTargets": [
         {
+          "el": "a.public-brand «Ivoria, volver al inicio»",
+          "w": 85,
+          "h": 28
+        },
+        {
           "el": "button.order-box__copy «Copiar código IVO-2026-000001»",
           "w": 87,
           "h": 43
@@ -6652,7 +6833,13 @@
       "overflowPx": 0,
       "overflowing": [],
       "clipped": [],
-      "smallTargets": [],
+      "smallTargets": [
+        {
+          "el": "a.public-brand «Ivoria, volver al inicio»",
+          "w": 85,
+          "h": 28
+        }
+      ],
       "smallFields": [],
       "covered": [],
       "cls": 0,
@@ -6753,7 +6940,7 @@
       "covered": [],
       "cls": 0,
       "longTasks": 5,
-      "maxTask": 2196
+      "maxTask": 3119
     },
     "1280x800|light|admin-pedidos": {
       "overflowPx": 0,
@@ -6764,7 +6951,7 @@
       "covered": [],
       "cls": 0,
       "longTasks": 1,
-      "maxTask": 408
+      "maxTask": 521
     },
     "1280x800|light|admin-config": {
       "overflowPx": 0,
@@ -6802,13 +6989,13 @@
         },
         {
           "el": "svg",
-          "left": -23,
-          "right": 1302
+          "left": -20,
+          "right": 1299
         },
         {
           "el": "div.hero-item__float «Apple AirPods Max SilverApple · Crea tu cu»",
-          "left": 774,
-          "right": 1285
+          "left": 776,
+          "right": 1283
         }
       ],
       "clipped": [],
@@ -6917,6 +7104,11 @@
       "clipped": [],
       "smallTargets": [
         {
+          "el": "a.public-brand «Ivoria, volver al inicio»",
+          "w": 85,
+          "h": 28
+        },
+        {
           "el": "button.order-box__copy «Copiar código IVO-2026-000001»",
           "w": 87,
           "h": 43
@@ -6932,7 +7124,13 @@
       "overflowPx": 0,
       "overflowing": [],
       "clipped": [],
-      "smallTargets": [],
+      "smallTargets": [
+        {
+          "el": "a.public-brand «Ivoria, volver al inicio»",
+          "w": 85,
+          "h": 28
+        }
+      ],
       "smallFields": [],
       "covered": [],
       "cls": 0,
@@ -7033,7 +7231,7 @@
       "covered": [],
       "cls": 0,
       "longTasks": 5,
-      "maxTask": 2343
+      "maxTask": 3108
     },
     "1280x800|dark|admin-pedidos": {
       "overflowPx": 0,
@@ -7044,7 +7242,7 @@
       "covered": [],
       "cls": 0,
       "longTasks": 1,
-      "maxTask": 427
+      "maxTask": 536
     },
     "1280x800|dark|admin-config": {
       "overflowPx": 0,
@@ -7081,12 +7279,12 @@
           "right": 1515
         },
         {
-          "el": "svg",
-          "left": -18,
-          "right": 1457
+          "el": "li «Deportes y aire libre18 productos»",
+          "left": 1368,
+          "right": 1664
         },
         {
-          "el": "li «Deportes y aire libre18 productos»",
+          "el": "a.landing-department «Deportes y aire libre18 productos»",
           "left": 1368,
           "right": 1664
         }
@@ -7191,6 +7389,11 @@
       "clipped": [],
       "smallTargets": [
         {
+          "el": "a.public-brand «Ivoria, volver al inicio»",
+          "w": 85,
+          "h": 28
+        },
+        {
           "el": "button.order-box__copy «Copiar código IVO-2026-000001»",
           "w": 87,
           "h": 43
@@ -7206,7 +7409,13 @@
       "overflowPx": 0,
       "overflowing": [],
       "clipped": [],
-      "smallTargets": [],
+      "smallTargets": [
+        {
+          "el": "a.public-brand «Ivoria, volver al inicio»",
+          "w": 85,
+          "h": 28
+        }
+      ],
       "smallFields": [],
       "covered": [],
       "cls": 0,
@@ -7275,8 +7484,8 @@
       "smallFields": [],
       "covered": [],
       "cls": 0,
-      "longTasks": 2,
-      "maxTask": 2219
+      "longTasks": 4,
+      "maxTask": 3291
     },
     "1440x900|light|admin-pedidos": {
       "overflowPx": 0,
@@ -7286,8 +7495,8 @@
       "smallFields": [],
       "covered": [],
       "cls": 0,
-      "longTasks": 0,
-      "maxTask": 0
+      "longTasks": 1,
+      "maxTask": 545
     },
     "1440x900|light|admin-config": {
       "overflowPx": 0,
@@ -7324,12 +7533,12 @@
           "right": 1515
         },
         {
-          "el": "svg",
-          "left": -12,
-          "right": 1451
+          "el": "li «Deportes y aire libre18 productos»",
+          "left": 1368,
+          "right": 1664
         },
         {
-          "el": "li «Deportes y aire libre18 productos»",
+          "el": "a.landing-department «Deportes y aire libre18 productos»",
           "left": 1368,
           "right": 1664
         }
@@ -7434,6 +7643,11 @@
       "clipped": [],
       "smallTargets": [
         {
+          "el": "a.public-brand «Ivoria, volver al inicio»",
+          "w": 85,
+          "h": 28
+        },
+        {
           "el": "button.order-box__copy «Copiar código IVO-2026-000001»",
           "w": 87,
           "h": 43
@@ -7449,7 +7663,13 @@
       "overflowPx": 0,
       "overflowing": [],
       "clipped": [],
-      "smallTargets": [],
+      "smallTargets": [
+        {
+          "el": "a.public-brand «Ivoria, volver al inicio»",
+          "w": 85,
+          "h": 28
+        }
+      ],
       "smallFields": [],
       "covered": [],
       "cls": 0,
@@ -7518,8 +7738,8 @@
       "smallFields": [],
       "covered": [],
       "cls": 0,
-      "longTasks": 3,
-      "maxTask": 2240
+      "longTasks": 4,
+      "maxTask": 3053
     },
     "1440x900|dark|admin-pedidos": {
       "overflowPx": 0,
@@ -7530,7 +7750,7 @@
       "covered": [],
       "cls": 0,
       "longTasks": 1,
-      "maxTask": 450
+      "maxTask": 548
     },
     "1440x900|dark|admin-config": {
       "overflowPx": 0,
@@ -7551,12 +7771,13 @@
       "problem": "Objetivos táctiles < 44 px",
       "viewports": "320x568, 360x740, 390x844, 412x915, 430x932, 844x390, 768x1024, 820x1180, 1280x800, 1440x900",
       "severity": "alta",
-      "status": "Confirmado en 20 combinaciones: 320x568|light|pedido (button.order-box__copy «Copiar código IVO-2026-000001»); 320x568|dark|pedido (button.order-box__copy «Copiar código IVO-2026-000001»); 360x740|light|pedido (button.order-box__copy «Copiar código IVO-2026-000001»)"
+      "status": "Confirmado en 40 combinaciones: 320x568|light|pedido (a.public-brand «Ivoria, volver al inicio»); 320x568|light|seguimiento (a.public-brand «Ivoria, volver al inicio»); 320x568|dark|pedido (a.public-brand «Ivoria, volver al inicio»)"
     }
   ],
   "staticAudit": {
     "breakpoints": [
       360,
+      479,
       480,
       481,
       767,
@@ -7567,9 +7788,9 @@
       1281
     ],
     "vh100": 4,
-    "safeAreaUses": 4,
-    "hoverRules": 77,
-    "hoverRulesGuarded": 74,
+    "safeAreaUses": 5,
+    "hoverRules": 78,
+    "hoverRulesGuarded": 75,
     "fsUi": "16",
     "colorLiteralsOutsideTokens": "ver check:palette"
   },

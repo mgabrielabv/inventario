@@ -187,3 +187,11 @@ Resueltas en esta ronda: el nombre comercial (Ivoria), el monograma «I» como m
 - **Bento.** `BentoVisual`: 7 ilustraciones grandes ≥55 %, sin icono pequeño, pausa fuera de pantalla + `document.hidden`, reduced-motion final. `grid-template-areas` sin huecos 4/2/1. (Punto 2.)
 - **Cómo funciona.** Paso 2 carrito 48 + badge 20 + vuelo de miniatura real (arco + `useFlyToCart` lógica + `RollingNumber`) + «Agregado» + ripple. Paso 3 4 nodos 44 equiespaciados + `IsoMiniBox` alineada ±2 + línea sincronizada + chip 12 + numeral «03» sombra ≤0.15. (Punto 3.)
 - **Escalado.** Tokens `--gutter`, `--section-y`, `--content-max`, `--bp-1536`; `clamp`, `svh`, `min`, `max`, container queries, grid auto-fit `minmax(min(100%,260px),1fr)`, safe areas, sin overflow. `scripts/verify-correcciones-6.mjs` + `docs/verificacion-escalado.md`. (Punto 10.) Verificación de escalado exhaustiva multi-ruta no se ejecutó en tiempo; se verificó barrido en landing + lista generada. 
+
+## Decisiones «correcciones 7»
+
+- **`BoxStack` reescrito.** Proyección 2:1 `iso(x,y,z,A)`. Pila 3 (100/80/62 %), eje X=0, `viewBox` auto, cinta *proyectada* (top+cara izq; no rect en pantalla), etiqueta en cara derecha, sombra centrada, `spring.settle`, no salir del `viewBox`, temas. `OrderBox` etiqueta debajo. (P7-1.)
+- **`AdminUserMenu`.** Portal, `background:var(--surface)`, `role=menu`, foco atrapado+devuelto, flip/shift, Esc/`Arrow`, sin nombre==rol (`@username`), chip de rol, tema, Ir a tienda, Cerrar sesión; móvil bottom-sheet. (P7-2.)
+- **Bento «Tu pedido».** 4 col, etiquetas cortas, 1 línea, caja centrada, línea z-0, padding; sección `margin-inline:auto`. (P7-3.)
+- **`PublicLayout`.** visitante sin tienda (no categorías/buscador/carrito/favoritos/entrega/Ofertas/Más vendidos/Novedades); Volver al inicio; panel registro sin ofertas; `pedido/:codigo` y `seguimiento` públicos fuera de `StoreLayout`. (P7-4.)
+- **Responsive.** móvil 56px top + buscar/fav/carrito/menú, `safe-area`, no ocultar bajo cabecera, `clamp`, container queries, `min-width:0`. `verify-correcciones-7`. (P7-5.)

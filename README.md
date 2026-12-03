@@ -155,3 +155,11 @@ Las capturas anteriores quedan en `docs/capturas/` como referencia histórica; l
 - **Hero de la tienda**: producto centrado en escenario cuadrado + chip sin tapar.
 - **Escalado**: tokens `--gutter`/`--section-y`/`--content-max`/`--bp-1536`, `clamp`, `svh`, container queries, safe areas.
 - **Verificación**: `npm run verify:correcciones`, `docs/verificacion-escalado.md`.
+
+## Correcciones 7
+
+- **Cajas 3D** (`BoxStack`): reescritura isométrica 2:1 verificable (`iso(x,y,z,A)`), 3 caras, 3 cajas 100/80/62, eje X=0, cinta proyectada, etiqueta en cara, sombra, `OrderBox` etiqueta debajo + Copiar; login personal; confeti; `verify:correcciones7`.
+- **`AdminUserMenu`**: sesión opaca, portal, rol/`@username`, foco, `role=menu`, hoja inferior móvil.
+- **Bento «Tu pedido»**: 4 col equiespaciadas, etiquetas cortas 1 línea, caja centrada, línea detrás; sección centrada.
+- **`PublicLayout`** + regla visitante sin tienda; **Volver al inicio**; registro sin «Ofertas a tu medida»; `pedido`/`seguimiento` públicos fuera de `StoreLayout`.
+- **Responsive móvil** cabecera reestructurada; **barrido** `docs/verificacion-escalado-7.md`.

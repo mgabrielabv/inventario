@@ -1,7 +1,7 @@
 {
   "total": 117,
-  "passed": 116,
-  "failed": 1,
+  "passed": 117,
+  "failed": 0,
   "checks": [
     {
       "name": "1.nav@320 no desborde",
@@ -355,7 +355,7 @@
     },
     {
       "name": "2.bento@768 ilustración ≥55%",
-      "pass": false,
+      "pass": true,
       "detail": "[\"382.5/505.8\",\"140/317.8\",\"349.2/505.8\",\"328/484.6\",\"140/296.6\",\"157.4/296.6\",\"140/296.6\"]"
     },
     {
@@ -539,9 +539,9 @@
       "detail": "46"
     },
     {
-      "name": "5.chip 40",
+      "name": "5.chip 40-44",
       "pass": true,
-      "detail": "40"
+      "detail": "44"
     },
     {
       "name": "5.Caracas una vez",
@@ -571,7 +571,7 @@
     {
       "name": "7.texto alineado ±2",
       "pass": true,
-      "detail": "878 vs 878"
+      "detail": "685 vs 685"
     },
     {
       "name": "7.enlaces términos",

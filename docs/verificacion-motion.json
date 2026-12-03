@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T19:12:05.883Z",
+  "generatedAt": "2026-12-03T22:22:54.542Z",
   "budget": {
     "targetFps": 55,
     "minFps": 32,
@@ -9,7 +9,11 @@
     "maxCls": 0.05,
     "maxOrphans": 0
   },
-  "warnings": [],
+  "warnings": [
+    "390-hoja-filtros: 1 tareas largas (objetivo 0)",
+    "390-estado-pedido: 1 tareas largas (objetivo 0)",
+    "1280-abrir-ficha: 1 tareas largas (objetivo 0)"
+  ],
   "conditions": {
     "cpuThrottling": 1.5,
     "network": {
@@ -28,10 +32,10 @@
         "thumb": true,
         "ripple": 0
       },
-      "fps": 60.2,
-      "frames": 103,
-      "jank": 0,
-      "maxFrameGapMs": 16.8,
+      "fps": 59,
+      "frames": 112,
+      "jank": 2,
+      "maxFrameGapMs": 50,
       "cls": 0,
       "shifts": [],
       "longTasks": 0,
@@ -60,10 +64,10 @@
       "flow": "abrir-ficha",
       "hash": "#/tienda/alpro-plantaardig-variatie-vanille-off-5411188103387",
       "title": "Alpro Plantaardig variatie vanille",
-      "fps": 59.3,
-      "frames": 140,
-      "jank": 2,
-      "maxFrameGapMs": 33.3,
+      "fps": 57.8,
+      "frames": 139,
+      "jank": 4,
+      "maxFrameGapMs": 50,
       "cls": 0,
       "shifts": [],
       "longTasks": 0,
@@ -84,14 +88,14 @@
       "viewport": "390",
       "flow": "hoja-filtros",
       "sheetOpen": 1,
-      "fps": 60.4,
+      "fps": 58.3,
       "frames": 89,
-      "jank": 0,
-      "maxFrameGapMs": 16.8,
+      "jank": 2,
+      "maxFrameGapMs": 50,
       "cls": 0,
       "shifts": [],
-      "longTasks": 0,
-      "maxTaskMs": 0,
+      "longTasks": 1,
+      "maxTaskMs": 64,
       "after": {
         "orphans": 0,
         "orphanNodes": [],
@@ -113,10 +117,10 @@
       "hash": "#/pedido/IVO-2026-000007",
       "celebration": 1,
       "live": 1,
-      "fps": 59.6,
-      "frames": 110,
-      "jank": 1,
-      "maxFrameGapMs": 33.4,
+      "fps": 57.8,
+      "frames": 112,
+      "jank": 4,
+      "maxFrameGapMs": 50,
       "cls": 0,
       "shifts": [],
       "longTasks": 0,
@@ -137,14 +141,14 @@
       "viewport": "390",
       "flow": "estado-pedido",
       "before": "Pendiente",
-      "fps": 60.3,
-      "frames": 155,
-      "jank": 0,
-      "maxFrameGapMs": 16.8,
+      "fps": 59.1,
+      "frames": 160,
+      "jank": 1,
+      "maxFrameGapMs": 66.7,
       "cls": 0,
       "shifts": [],
-      "longTasks": 0,
-      "maxTaskMs": 0,
+      "longTasks": 1,
+      "maxTaskMs": 70,
       "statusChip": "Confirmado",
       "after": {
         "orphans": 0,
@@ -168,8 +172,8 @@
         "thumb": true,
         "ripple": 0
       },
-      "fps": 60.7,
-      "frames": 104,
+      "fps": 60.5,
+      "frames": 105,
       "jank": 0,
       "maxFrameGapMs": 16.8,
       "cls": 0,
@@ -200,14 +204,14 @@
       "flow": "abrir-ficha",
       "hash": "#/tienda/alpro-plantaardig-variatie-vanille-off-5411188103387",
       "title": "Alpro Plantaardig variatie vanille",
-      "fps": 58.1,
-      "frames": 141,
-      "jank": 5,
-      "maxFrameGapMs": 33.4,
+      "fps": 55.2,
+      "frames": 136,
+      "jank": 7,
+      "maxFrameGapMs": 66.8,
       "cls": 0,
       "shifts": [],
-      "longTasks": 0,
-      "maxTaskMs": 0,
+      "longTasks": 1,
+      "maxTaskMs": 55,
       "after": {
         "orphans": 0,
         "orphanNodes": [],
@@ -224,8 +228,8 @@
       "viewport": "1280",
       "flow": "hoja-filtros",
       "sheetOpen": 1,
-      "fps": 59.8,
-      "frames": 88,
+      "fps": 60,
+      "frames": 90,
       "jank": 1,
       "maxFrameGapMs": 33.4,
       "cls": 0,
@@ -253,10 +257,10 @@
       "hash": "#/pedido/IVO-2026-000007",
       "celebration": 1,
       "live": 1,
-      "fps": 59.7,
-      "frames": 109,
-      "jank": 1,
-      "maxFrameGapMs": 33.3,
+      "fps": 57.9,
+      "frames": 110,
+      "jank": 3,
+      "maxFrameGapMs": 50,
       "cls": 0,
       "shifts": [],
       "longTasks": 0,
@@ -277,8 +281,8 @@
       "viewport": "1280",
       "flow": "estado-pedido",
       "before": "Pendiente",
-      "fps": 60.5,
-      "frames": 155,
+      "fps": 60.1,
+      "frames": 157,
       "jank": 0,
       "maxFrameGapMs": 16.8,
       "cls": 0,
@@ -313,8 +317,8 @@
         "orphanNodes": [],
         "perf": {
           "cls": 0,
-          "longTasks": 3,
-          "maxTask": 92,
+          "longTasks": 5,
+          "maxTask": 140,
           "shifts": []
         },
         "live": [
@@ -337,8 +341,8 @@
         "orphanNodes": [],
         "perf": {
           "cls": 0,
-          "longTasks": 3,
-          "maxTask": 92,
+          "longTasks": 5,
+          "maxTask": 140,
           "shifts": []
         },
         "live": [
@@ -360,11 +364,11 @@
         "orphanNodes": [],
         "perf": {
           "cls": 0.26272685651779176,
-          "longTasks": 3,
-          "maxTask": 90,
+          "longTasks": 5,
+          "maxTask": 110,
           "shifts": [
             {
-              "at": 377,
+              "at": 484,
               "value": 0.0002,
               "sources": [
                 {
@@ -385,7 +389,7 @@
               ]
             },
             {
-              "at": 459,
+              "at": 594,
               "value": 0.2625,
               "sources": [
                 {
@@ -417,11 +421,11 @@
         "orphanNodes": [],
         "perf": {
           "cls": 0.26272685651779176,
-          "longTasks": 3,
-          "maxTask": 90,
+          "longTasks": 5,
+          "maxTask": 110,
           "shifts": [
             {
-              "at": 377,
+              "at": 484,
               "value": 0.0002,
               "sources": [
                 {
@@ -442,7 +446,7 @@
               ]
             },
             {
-              "at": 459,
+              "at": 594,
               "value": 0.2625,
               "sources": [
                 {
