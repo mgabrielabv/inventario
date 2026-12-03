@@ -1,21 +1,21 @@
 # Verificación móvil — Ivoria (ronda 2, Fase 2)
 
-Generado: 2026-12-03T22:32:29.057Z. Se recorrieron 10 viewports × 2 temas × 14 rutas sobre el HTML único con `file://` y Chrome sin cabecera, con `hasTouch: true` en teléfono/tablet y puntero fino en escritorio.
+Generado: 2026-12-03T22:42:02.035Z. Se recorrieron 10 viewports × 2 temas × 14 rutas sobre el HTML único con `file://` y Chrome sin cabecera, con `hasTouch: true` en teléfono/tablet y puntero fino en escritorio.
 
 ## Resumen por viewport
 
 | Viewport | Dispositivo | Claro | Oscuro | Desborde máx. | Objetivos <44 px | Campos <16 px | CLS máx. |
 | --- | --- | --- | --- | ---: | ---: | ---: | ---: |
-| 320x568 | Teléfono pequeño | 1/14 rutas con hallazgos | 1/14 rutas con hallazgos | 0 px | 2 | 0 | 0.0000 |
+| 320x568 | Teléfono pequeño | 1/14 rutas con hallazgos | 1/14 rutas con hallazgos | 0 px | 2 | 0 | 0.0004 |
 | 360x740 | Android | 1/14 rutas con hallazgos | 1/14 rutas con hallazgos | 0 px | 2 | 0 | 0.0000 |
 | 390x844 | iPhone | 1/14 rutas con hallazgos | 1/14 rutas con hallazgos | 0 px | 2 | 0 | 0.0000 |
-| 412x915 | Android grande | 1/14 rutas con hallazgos | 1/14 rutas con hallazgos | 0 px | 2 | 0 | 0.0000 |
+| 412x915 | Android grande | 1/14 rutas con hallazgos | 1/14 rutas con hallazgos | 0 px | 2 | 0 | 0.0001 |
 | 430x932 | iPhone grande | 1/14 rutas con hallazgos | 1/14 rutas con hallazgos | 0 px | 2 | 0 | 0.0000 |
 | 844x390 | Apaisado | 1/14 rutas con hallazgos | 1/14 rutas con hallazgos | 0 px | 2 | 0 | 0.0001 |
 | 768x1024 | Tablet | 1/14 rutas con hallazgos | 1/14 rutas con hallazgos | 0 px | 2 | 0 | 0.0000 |
 | 820x1180 | Tablet grande | 1/14 rutas con hallazgos | 1/14 rutas con hallazgos | 0 px | 2 | 0 | 0.0000 |
-| 1280x800 | Escritorio | 1/14 rutas con hallazgos | 1/14 rutas con hallazgos | 0 px | 2 | 0 | 0.0001 |
-| 1440x900 | Escritorio grande | 1/14 rutas con hallazgos | 1/14 rutas con hallazgos | 0 px | 2 | 0 | 0.0000 |
+| 1280x800 | Escritorio | 1/14 rutas con hallazgos | 1/14 rutas con hallazgos | 0 px | 2 | 0 | 0.0000 |
+| 1440x900 | Escritorio grande | 1/14 rutas con hallazgos | 1/14 rutas con hallazgos | 0 px | 2 | 0 | 0.0001 |
 
 ## Hallazgos confirmados
 
