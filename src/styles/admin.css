@@ -558,3 +558,41 @@
   .admin-flow-bars { height: 120px; }
   .admin-flow-labels span:nth-child(even) { display: none; }
 }
+
+/* AdminUserMenu: superficie opaca, portal, hoja inferior en móvil */
+.admin-user__menu {
+  position: fixed !important;
+  right: auto !important;
+  z-index: var(--z-popover, 60) !important;
+  width: 288px;
+  max-width: calc(100vw - 16px);
+  padding: var(--s4);
+  border: 1px solid var(--hairline-strong);
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+  gap: 2px;
+  transform-origin: top right;
+  backdrop-filter: none;
+  isolation: isolate;
+}
+.admin-user__menu--sheet {
+  left: 0 !important; right: 0 !important; top: auto !important; bottom: 0 !important;
+  width: 100% !important; max-width: 100% !important;
+  border-radius: 18px 18px 0 0;
+  padding: var(--s3) var(--s4) calc(var(--s4) + env(safe-area-inset-bottom, 0px));
+  max-height: 85svh; overflow-y: auto;
+}
+.admin-user__backdrop { position: fixed; inset: 0; z-index: calc(var(--z-popover, 60) - 1); background: color-mix(in oklab, var(--bg) 40%, transparent); }
+.admin-user__grip { width: 40px; height: 4px; border-radius: 999px; background: var(--hairline-strong); margin: 0 auto var(--s3); }
+.admin-user__head { display: flex; align-items: center; gap: var(--s3); padding-bottom: var(--s3); }
+.admin-user__identity { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.admin-user__name { margin: 0; font-weight: 700; overflow-wrap: anywhere; }
+.admin-user__sub { margin: 0; }
+.admin-user__role { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 700; margin-top: 2px; }
+.admin-user__item { display: flex; align-items: center; gap: var(--s2); min-height: 44px; padding: 0 10px; border-radius: 10px; color: var(--text); font-size: 14px; font-weight: 500; width: 100%; text-align: left; }
+.admin-user__item:hover { background: color-mix(in oklab, var(--clay) 14%, transparent); }
+.admin-user__logout { color: var(--status-critical); }
+.admin-user__chevron { transition: transform var(--motion-fast, 180ms) ease; }
+.admin-user__button[aria-expanded='true'] .admin-user__chevron { transform: rotate(180deg); }
+.avatar--lg { width: 44px; height: 44px; font-size: 15px; }

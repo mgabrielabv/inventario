@@ -1,7 +1,7 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import {
-  ArrowUpRight, Boxes, ChevronDown, ClipboardList, Command, LayoutDashboard,
-  LogOut, Menu, PackageSearch, PanelLeftClose, PanelLeftOpen, Search, Settings,
+  ArrowUpRight, Boxes, ClipboardList, Command, LayoutDashboard,
+  Menu, PackageSearch, PanelLeftClose, PanelLeftOpen, Search, Settings,
   TrendingUp, Truck, Users, X,
 } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState, type ComponentType } from 'react'
@@ -12,7 +12,8 @@ import { useInventoryStore } from '../../logic/store/inventory'
 import { useOrdersStore } from '../../logic/store/orders'
 import { needsReplenishment } from '../../logic/services/stock'
 import { ThemeToggle } from '../../components/ui/ThemeToggle'
-import { routeVariants, popover } from '../../motion/variants'
+import { AdminUserMenu } from '../../components/ui/AdminUserMenu'
+import { routeVariants } from '../../motion/variants'
 import { overlayUI, spring } from '../../motion/tokens'
 import type { PermissionAction } from '../../logic/types'
 
@@ -55,7 +56,6 @@ export const AdminLayout = () => {
   const [collapsed, setCollapsed] = useState(false)
   const [drawerOpen, setDrawerOpen] = useState(false)
   const [paletteOpen, setPaletteOpen] = useState(false)
-  const [userOpen, setUserOpen] = useState(false)
   const sidebar = useRef<HTMLElement | null>(null)
   const previousFocus = useRef<HTMLElement | null>(null)
   const skipBack = useRef(false)
@@ -91,7 +91,7 @@ export const AdminLayout = () => {
         if (target?.closest?.('[role="dialog"]')) return
         event.preventDefault(); setPaletteOpen(true)
       }
-      if (event.key === 'Escape') { setPaletteOpen(false); setUserOpen(false) }
+      if (event.key === 'Escape') { setPaletteOpen(false) }
     }
     document.addEventListener('keydown', onKey)
     return () => document.removeEventListener('keydown', onKey)
@@ -196,27 +196,10 @@ export const AdminLayout = () => {
           </button>
           <div className="row">
             <ThemeToggle />
-            <div className="admin-user">
-              <button type="button" className="admin-user__button" aria-expanded={userOpen}
-                aria-label="Menú de usuario" onClick={() => setUserOpen((v) => !v)}>
-                <span className="avatar">{user?.name.slice(0, 1)}</span>
-                {!collapsed && <ChevronDown size={16} strokeWidth={1.5} />}
-              </button>
-              <AnimatePresence>
-                {userOpen && (
-                  <motion.div className="admin-user__menu glass" {...popover}>
-                    <p className="t-min t-muted">Sesión activa</p>
-                    <p className="t-mid">{user?.name}</p>
-                    <p className="t-caption">{user?.role}</p>
-                    <div className="hairline-top" />
-                    <button type="button" className="admin-user__logout"
-                      onClick={() => { logout(); navigate('/ingresar') }}>
-                      <LogOut size={16} strokeWidth={1.5} /> Cerrar sesión
-                    </button>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
+            <AdminUserMenu
+              user={user ? { name: user.name, role: user.role, username: user.username } : null}
+              onLogout={() => { logout(); navigate('/ingresar') }}
+            />
           </div>
         </header>
         <AnimatePresence mode="wait" initial={false}>
