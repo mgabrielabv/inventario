@@ -1,11 +1,10 @@
-import { Bell, Eye, EyeOff, KeyRound, LogOut, Trash2, UserRound } from 'lucide-react'
+import { Eye, EyeOff, KeyRound, LogOut, Trash2, UserRound } from 'lucide-react'
 import { useEffect, useRef, useState, type FormEvent, type RefObject } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useCustomer } from '../../app/providers/customer-provider'
 import { Button } from '../../components/ui/Button'
 import { Field, Input } from '../../components/ui/Field'
 import { Modal } from '../../components/ui/Modal'
-import { Switch } from '../../components/ui/Switch'
 import { useToast } from '../../components/ui/Toast'
 import { errorMessage } from '../../logic/errors'
 import { normalizePhoneVE } from '../../logic/services/customer-auth'
@@ -172,14 +171,6 @@ export const ProfilePage = () => {
                     )}
                   </Field>
                 </div>
-                <div className="eshop-account-preference">
-                  <div>
-                    <p className="t-mid">Quiero recibir ofertas</p>
-                    <p className="t-min">Puedes cambiarlo cuando quieras.</p>
-                  </div>
-                  <Switch checked={form.aceptaOfertas} label="Recibir ofertas"
-                    onChange={(value) => set('aceptaOfertas', value)} />
-                </div>
                 <Button type="submit">Guardar datos</Button>
               </form>
             )}
@@ -240,26 +231,6 @@ export const ProfilePage = () => {
         </div>
 
         <aside className="eshop-account-profile__side">
-          <section className="eshop-account-panel card" aria-labelledby="preferences-title">
-            <h2 id="preferences-title" className="t-ui t-strong">
-              <Bell size={17} strokeWidth={1.7} aria-hidden="true" /> Preferencias
-            </h2>
-            <div className="eshop-account-preference">
-              <div>
-                <p className="t-mid">Ofertas y novedades</p>
-                <p className="t-min">Lo guardamos con tus datos de cuenta.</p>
-              </div>
-              <Switch
-                checked={form?.aceptaOfertas ?? account.aceptaOfertas}
-                label="Recibir ofertas y novedades"
-                onChange={(value) => {
-                  set('aceptaOfertas', value)
-                  update({ aceptaOfertas: value })
-                }}
-              />
-            </div>
-          </section>
-
           <section className="eshop-account-panel eshop-account-panel--danger card" aria-labelledby="delete-title">
             <h2 id="delete-title" className="t-ui t-strong">
               <Trash2 size={17} strokeWidth={1.7} aria-hidden="true" /> Eliminar cuenta
